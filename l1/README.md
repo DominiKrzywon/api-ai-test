@@ -25,7 +25,7 @@ From the repository root:
 ```bash
 cd l1
 npm install
-npx playwright install chromium
+npm init playwright@latest
 ```
 
 ## What To Do Next
