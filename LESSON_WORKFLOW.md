@@ -18,9 +18,19 @@ When a lesson is finished and the next lesson should continue from it:
 
 2. Revert the previous lesson folder to the state it should keep in the repository.
 
-   For the current training setup, `l1` is the starter project. After promoting its finished work to `l2`, remove the generated implementation files from `l1` and keep only its starter files:
+   This step is required when the source lesson should remain as an earlier checkpoint. Do it after the target lesson has been copied, so the completed work is preserved in the next lesson before the source folder is reset.
 
-Example command (will be different for each lesson):
+   If the source lesson should return to its last committed state, restore the tracked files and remove the untracked files that were only created for the promoted work:
+
+   ```bash
+   git restore -- <source-lesson>
+   git clean -fd -- <source-lesson>
+   ```
+
+   If the source lesson should keep a custom starter state instead of its committed state, remove only the files that do not belong to that checkpoint.
+
+   For example, `l1` is the starter project. After promoting its finished work to `l2`, remove the generated implementation files from `l1` and keep only its starter files:
+
    ```bash
    rm -rf \
      l1/.gitignore \
@@ -31,13 +41,15 @@ Example command (will be different for each lesson):
      l1/types
    ```
 
-3. Verify the target lesson still works.
+3. Verify the target lesson still works, then verify the source lesson if it has a runnable test suite.
 
    ```bash
-   cd l2
+   cd <target-lesson>
    npm test
    ```
 
 ## Current Promotion
 
-The current `l2` API testing setup was promoted to `l3`.
+The `l2` API testing setup was promoted to `l3`, and `l2` was reverted to its previous checkpoint after the copy.
+
+The current `l3` API testing setup was promoted to `l4`, and `l3` was reverted to its previous committed checkpoint after the copy.

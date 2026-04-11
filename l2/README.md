@@ -1,6 +1,6 @@
-# l2
+# l1
 
-This folder contains the level 2 Playwright API test suite.
+This folder is the training starting point. It intentionally contains only `package.json` and this README.
 
 ## Prerequisites
 
@@ -23,30 +23,21 @@ If your Node.js version is lower than `22`, upgrade it before continuing. If you
 From the repository root:
 
 ```bash
-cd l2
+cd l1
 npm install
+npm init playwright@latest
 ```
 
-## Environment
+## What To Do Next
 
-Copy the example environment file and fill in the credentials locally:
+After installation, add the project files for the first revision:
 
-```bash
-cp .env.example .env
-```
+- Playwright configuration
+- test files
+- type definitions
+- optional `.gitignore`
 
-Required variables:
-
-- `API_LOGIN_USERNAME`
-- `API_LOGIN_PASSWORD`
-
-Optional variables:
-
-- `API_BASE_URL` defaults to `https://awesome.byst.re`
-
-## Test
-
-Run the suite:
+If you want to verify the setup after adding tests, run:
 
 ```bash
 npm test
