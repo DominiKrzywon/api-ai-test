@@ -3,9 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "playwright test",
-    "test:api": "playwright test tests/api/",
-    "test:ui": "playwright test tests/ui/"
+    "test": "playwright test"
   },
   "keywords": [
     "playwright",
@@ -15,7 +13,7 @@
   ],
   "author": "",
   "license": "ISC",
-  "description": "A modern TypeScript-based test suite for validating both API and UI layers of a Dockerized AWS-like application stack",
+  "description": "Starter package for the Playwright training project",
   "devDependencies": {
     "@playwright/test": "^1.59.1",
     "@types/node": "^25.5.2"
