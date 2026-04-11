@@ -40,4 +40,4 @@ Example command (will be different for each lesson):
 
 ## Current Promotion
 
-The current `l1` API testing setup was promoted to `l2`. The `l1` folder was then restored to its starter state.
+The current `l2` API testing setup was promoted to `l3`.

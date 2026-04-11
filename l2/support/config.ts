@@ -1,6 +1,16 @@
 import type { LoginRequest } from '../types/auth';
 
+function requiredEnv(name: string): string {
+  const value = process.env[name];
+
+  if (!value) {
+    throw new Error(`Missing required environment variable: ${name}`);
+  }
+
+  return value;
+}
+
 export const validLoginCredentials: LoginRequest = {
-  username: process.env.API_LOGIN_USERNAME ?? 'slaweczek',
-  password: process.env.API_LOGIN_PASSWORD ?? 'slaweczek',
+  username: requiredEnv('API_LOGIN_USERNAME'),
+  password: requiredEnv('API_LOGIN_PASSWORD'),
 };

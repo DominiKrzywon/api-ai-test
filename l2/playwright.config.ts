@@ -1,4 +1,9 @@
 import { defineConfig } from '@playwright/test';
+import { config as loadEnv } from 'dotenv';
+import path from 'node:path';
+
+loadEnv({ path: path.resolve(__dirname, '.env'), quiet: true });
+loadEnv({ path: path.resolve(__dirname, '.env.local'), override: true, quiet: true });
 
 /**
  * See https://playwright.dev/docs/test-configuration.
