@@ -26,7 +26,7 @@ Lekcja pokazuje pełny przepływ pracy:
 
 - [transkrypcja-video.srt](transkrypcja-video.srt)
 - [chatgpt-prompt.txt](chatgpt-prompt.txt)
-- [codex-session-summary.md](codex-session-summary.md)
+- [codex-podsumowanie-sesji.md](codex-podsumowanie-sesji.md)
 
 ## Co było punktem startowym?
 

@@ -1,0 +1,468 @@
+1
+00:00:00,001 --> 00:00:04,000
+Cześć, zapraszam Was na kolejną lekcję.
+
+2
+00:00:04,000 --> 00:00:07,000
+Drugą, w której będziemy kodować.
+
+3
+00:00:07,000 --> 00:00:11,000
+I to wszystko co robiliśmy w L1, przerzuciłem na L2.
+
+4
+00:00:11,000 --> 00:00:17,000
+Także taki będzie pattern, że to na czym kończymy, ja przerzucam do kolejnej lekcji.
+
+5
+00:00:17,000 --> 00:00:21,000
+Do kolejnego folderu i tam zaczynamy pracę.
+
+6
+00:00:21,000 --> 00:00:24,000
+Zrobimy sobie do tego skrypt, coś ala skill.
+
+7
+00:00:24,000 --> 00:00:31,000
+Ale to jest coś, z czego ja będę głównie korzystał prawdopodobnie.
+
+8
+00:00:31,000 --> 00:00:40,000
+I tak, pamiętacie, wspomniałem o tym, że nie podoba mi się to, czyli te kredensiale, które mamy w repo.
+
+9
+00:00:40,000 --> 00:00:47,000
+Moja aplikacja oczywiście jest testowa, nie ma tutaj jakiegoś ryzyka, że te kredensiale wrzuciłem.
+
+10
+00:00:47,000 --> 00:00:54,000
+Natomiast Wy w pracy możecie nie móc tak zrobić, możecie mieć systemy lepiej zabezpieczone,
+
+11
+00:00:54,000 --> 00:00:57,000
+możecie mieć poważne aplikacje i pewnie macie.
+
+12
+00:00:57,000 --> 00:01:03,000
+Więc takie coś na pewno nie powinno się tutaj znaleźć.
+
+13
+00:01:03,000 --> 00:01:06,000
+I będziemy to teraz zmieniać.
+
+14
+00:01:06,000 --> 00:01:13,000
+I wykorzystam to, żeby pokazać Wam pewnego rodzaju pattern, czy tam zwyczaj pracy z AI.
+
+15
+00:01:13,000 --> 00:01:22,000
+Polegający na tym, że AI wykorzystujemy jako takiego perprogramista,
+
+16
+00:01:22,000 --> 00:01:28,000
+czyli takiego naszego kumpla, którego możemy o coś zapytać.
+
+17
+00:01:28,000 --> 00:01:31,000
+I na czym polega pattern?
+
+18
+00:01:31,000 --> 00:01:38,000
+Pattern polega na tym, czyli podajemy nazwę pliku,
+
+19
+00:01:38,000 --> 00:01:44,000
+config.ts, bo to jest coś, co mi się nie podoba, i piszemy sobie.
+
+20
+00:01:44,000 --> 00:01:47,000
+Czyli można wkleić kawałek kodu.
+
+21
+00:01:47,000 --> 00:01:56,000
+I have credentials hardcoded in the repo.
+
+22
+00:01:56,000 --> 00:02:03,000
+What are playwright's best practices?
+
+23
+00:02:03,000 --> 00:02:07,000
+How to store them securely?
+
+24
+00:02:07,000 --> 00:02:11,000
+What options do we have?
+
+25
+00:02:11,000 --> 00:02:15,000
+What is your recommendation?
+
+26
+00:02:15,000 --> 00:02:20,000
+Czyli zobaczcie, pattern polega na tym, że konsultujemy rozwiązanie z agentem.
+
+27
+00:02:20,000 --> 00:02:24,000
+Czyli traktujemy agenta jak jakiegoś takiego naszego kolegę,
+
+28
+00:02:24,000 --> 00:02:30,000
+który nam coś doradza, albo wręcz nam coś mówi, jak powinniśmy zrobić.
+
+29
+00:02:30,000 --> 00:02:34,000
+Zobaczcie, że ten pattern wymaga pewnego rodzaju pokory.
+
+30
+00:02:34,000 --> 00:02:42,000
+On wymaga takiego trochę jakby zejścia ze swojej wszechwiedzy na to,
+
+31
+00:02:42,000 --> 00:02:45,000
+że ktoś może wiedzieć lepiej.
+
+32
+00:02:45,000 --> 00:02:50,000
+Także do tego Was zachęcam, warto swoje rozwiązania konsultować z AI-em.
+
+33
+00:02:50,000 --> 00:02:53,000
+I zobaczcie, co tutaj się wydarzy.
+
+34
+00:02:53,000 --> 00:02:57,000
+Wydaje mi się, że użyję .enva.
+
+35
+00:02:57,000 --> 00:03:01,000
+To jest prawdopodobnie najlepsze rozwiązanie.
+
+36
+00:03:01,000 --> 00:03:05,000
+Zobaczcie, co on tutaj robi, czyli szuka w sieci.
+
+37
+00:03:05,000 --> 00:03:12,000
+To jest bardzo ważna funkcjonalność, żeby agent mógł sobie pewnego rodzaju rzeczy wyszukiwać.
+
+38
+00:03:12,000 --> 00:03:17,000
+O, i mamy oficjalną rekomendację od playwrighta, widzę.
+
+39
+00:03:17,000 --> 00:03:29,000
+Czyli, ok, czyli jest coś w rodzaju playwright auth.
+
+40
+00:03:29,000 --> 00:03:32,000
+Ok, ale można też mieć .enva, tak?
+
+41
+00:03:32,000 --> 00:03:36,000
+Environment variable only, local.env file.
+
+42
+00:03:36,000 --> 00:03:40,000
+No to ten .env file mi się podoba, bo to jest pattern, który ja używam.
+
+43
+00:03:40,000 --> 00:03:46,000
+On też jest zbieżny z tym, co robimy w innych projektach.
+
+44
+00:03:46,000 --> 00:03:50,000
+Więc w sumie, o i też widzę, że jest w playwrightie to wspomniane.
+
+45
+00:03:50,000 --> 00:03:54,000
+Także użyjemy tego patternu.
+
+46
+00:03:54,000 --> 00:03:56,000
+Dobra, no i teraz ja użyję tego patternu.
+
+47
+00:03:56,000 --> 00:04:08,000
+Ok, ok, implement.env flow, install.env, etc.
+
+48
+00:04:08,000 --> 00:04:17,000
+Dobra, no i teraz mogę takiego prompta lakonicznego dać, no bo cała historia konwersacji idzie w zapytaniu,
+
+49
+00:04:17,000 --> 00:04:23,000
+więc AI dostaje ten cały kontekst wcześniejszy.
+
+50
+00:04:23,000 --> 00:04:27,000
+I on nam to prawdopodobnie zrobi.
+
+51
+00:04:27,000 --> 00:04:33,000
+Trwa to trochę, chociaż nie tak długo.
+
+52
+00:04:33,000 --> 00:04:37,000
+The root git ignore already ignores.
+
+53
+00:04:37,000 --> 00:04:40,000
+Zainstalował nam paczkę.
+
+54
+00:04:40,000 --> 00:04:43,000
+Możemy już zobaczyć jakiej wersji.
+
+55
+00:04:43,000 --> 00:04:45,000
+17.4.1.
+
+56
+00:04:45,000 --> 00:04:49,000
+To, co warto zweryfikować, to to, czy ta paczka jest najnowsza.
+
+57
+00:04:49,000 --> 00:05:01,000
+Bo często AI instaluje starsze, ale tu akurat jest najnowsza, 17.4.1, także spoko.
+
+58
+00:05:01,000 --> 00:05:09,000
+Dobra, coś mamy tutaj zrobione.
+
+59
+00:05:09,000 --> 00:05:12,000
+Readme też mamy fajny update, widzę.
+
+60
+00:05:12,000 --> 00:05:23,000
+Czyli w Readme mamy informację o tym, że trzeba sobie zrobić .env.
+
+61
+00:05:23,000 --> 00:05:26,000
+Fajnie.
+
+62
+00:05:26,000 --> 00:05:32,000
+Dobra, no i na czym polega w ogóle to bezpieczne przechowywanie?
+
+63
+00:05:32,000 --> 00:05:37,000
+Być może już to wiecie, ale tak dla pewności powiem jeszcze raz.
+
+64
+00:05:37,000 --> 00:05:44,000
+Czyli każda osoba, która korzysta z tego projektu, musi sobie sama stworzyć pliczek .env.
+
+65
+00:05:44,000 --> 00:05:46,000
+I on jest ignorowany.
+
+66
+00:05:46,000 --> 00:05:48,000
+Zobaczcie, on jest na szaro.
+
+67
+00:05:48,000 --> 00:05:53,000
+I zazwyczaj robi się egzampla w repo.
+
+68
+00:05:53,000 --> 00:05:59,000
+I tego egzampla każdy musi sobie sam wypełnić.
+
+69
+00:05:59,000 --> 00:06:03,000
+Czyli każdy, kto pracuje na repozytorium, musi sobie uzupełnić.
+
+70
+00:06:03,000 --> 00:06:05,000
+I wy też będziecie musieli, by the way.
+
+71
+00:06:05,000 --> 00:06:09,000
+Bo tego pliku nie znajdziecie w repo u siebie, musicie go sobie stworzyć.
+
+72
+00:06:09,000 --> 00:06:15,000
+Także to jest bardzo ważne, że musicie taki plik stworzyć.
+
+73
+00:06:15,000 --> 00:06:23,000
+No i teraz mamy tutaj w PlayletConfigu ładowanie z .enva.
+
+74
+00:06:23,000 --> 00:06:29,000
+I w Configu mamy teraz RequiredEnv.
+
+75
+00:06:29,000 --> 00:06:36,000
+I coś takiego. I zobaczmy, czy testy przechodzą.
+
+76
+00:06:36,000 --> 00:06:39,000
+Dobra, myślę, że będą przechodzić.
+
+77
+00:06:39,000 --> 00:06:45,000
+Dobra, mamy to. Zobaczmy, co tam jeszcze agent napisał.
+
+78
+00:06:45,000 --> 00:06:50,000
+Fajnie.
+
+79
+00:06:50,000 --> 00:06:59,000
+OK, jeszcze coś nam tutaj zrobił.
+
+80
+00:06:59,000 --> 00:07:05,000
+Dobra, tu mamy zmiany. Zobaczmy te zmiany.
+
+81
+00:07:05,000 --> 00:07:10,000
+Zmiany wydają się legitne.
+
+82
+00:07:10,000 --> 00:07:16,000
+OK, jak mamy takie zmiany, możemy jeszcze sobie skorzystać z kolejnego patternu.
+
+83
+00:07:16,000 --> 00:07:19,000
+Czyli poprosić agenta o code review.
+
+84
+00:07:19,000 --> 00:07:21,000
+To też jest coś, co warto robić.
+
+85
+00:07:21,000 --> 00:07:27,000
+Także skorzystam z okazji i teraz wam ten pattern wprowadzę.
+
+86
+00:07:27,000 --> 00:07:33,000
+Analyze current git diff changes.
+
+87
+00:07:33,000 --> 00:07:38,000
+Is it safe to commit them?
+
+88
+00:07:38,000 --> 00:07:43,000
+Perform a code review.
+
+89
+00:07:43,000 --> 00:07:49,000
+Can things be simplified?
+
+90
+00:07:49,000 --> 00:07:55,000
+No, czyli piszemy coś i prosimy agenta o review.
+
+91
+00:07:55,000 --> 00:08:00,000
+Niech on spojrzy. To też ma wartość pod kątem bezpieczeństwa, powiem wam.
+
+92
+00:08:00,000 --> 00:08:08,000
+Bo taki agent jak zobaczy jakiekolwiek kredensiale, to on zaraz nam to oflaguje.
+
+93
+00:08:08,000 --> 00:08:15,000
+I zaraz nam to wytknie, że tak powiem.
+
+94
+00:08:15,000 --> 00:08:19,000
+Tutaj nam coś jeszcze zmienił w readme.
+
+95
+00:08:19,000 --> 00:08:22,000
+To jest myślę OK.
+
+96
+00:08:22,000 --> 00:08:24,000
+Sprawdzi nam jeszcze, że testy przechodzą.
+
+97
+00:08:24,000 --> 00:08:28,000
+To też jest fajne.
+
+98
+00:08:28,000 --> 00:08:31,000
+Super. Dobra, mamy to.
+
+99
+00:08:31,000 --> 00:08:38,000
+Widzę, że nam agent to pobłogosławił.
+
+100
+00:08:38,000 --> 00:08:40,000
+Także jest OK.
+
+101
+00:08:40,000 --> 00:08:42,000
+Dobra.
+
+102
+00:08:42,000 --> 00:08:45,000
+Ja tutaj przez przypadek włączyłem sobie kolorki.
+
+103
+00:08:45,000 --> 00:08:48,000
+No i co? No i podsumowując.
+
+104
+00:08:48,000 --> 00:08:57,000
+Dwa patterny nowe, czyli per-programming, czyli pytamy agenta, konwersujemy z nim.
+
+105
+00:08:57,000 --> 00:09:03,000
+Czyli można powiedzieć, że pattern można nazwać jako dyskusja, konwersacja.
+
+106
+00:09:03,000 --> 00:09:09,000
+Drugi pattern, który wprowadziliśmy też to kwestia związana z review.
+
+107
+00:09:09,000 --> 00:09:13,000
+W Cloud Code jest nawet komenda review.
+
+108
+00:09:13,000 --> 00:09:15,000
+W kodeksie chyba nie ma.
+
+109
+00:09:15,000 --> 00:09:18,000
+O jest, zobaczcie jest komenda review.
+
+110
+00:09:18,000 --> 00:09:21,000
+Review against a base branch.
+
+111
+00:09:21,000 --> 00:09:23,000
+Review uncommitted changes.
+
+112
+00:09:23,000 --> 00:09:30,000
+O, zobaczcie, czyli korzystamy albo po prostu prosimy, albo korzystamy z dedykowanej komendy.
+
+113
+00:09:30,000 --> 00:09:34,000
+W Cloud Code też taka komenda jest.
+
+114
+00:09:34,000 --> 00:09:47,000
+No i pamiętajcie jeszcze o trzecim patternie, czyli mówimy agentowi, w sensie umożliwiamy agentowi wykonanie danej pracy, czyli o kontekst engineeringu.
+
+115
+00:09:47,000 --> 00:09:51,000
+I to są już trzy patterny, które poznaliście.
+
+116
+00:09:51,000 --> 00:09:55,000
+A my lecimy dalej.
+
+117
+00:09:55,000 --> 00:09:58,000
+Także dzięki, zapraszam na kolejne lekcje.
+
