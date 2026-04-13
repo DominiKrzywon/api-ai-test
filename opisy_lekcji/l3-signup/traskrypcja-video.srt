@@ -1,0 +1,968 @@
+1
+00:00:00,001 --> 00:00:04,000
+Cześć, zapraszam Was na kolejną lekcję.
+
+2
+00:00:04,000 --> 00:00:08,000
+Trzecią już z kodowania.
+
+3
+00:00:08,000 --> 00:00:12,000
+I tak jak poprzednio zaczynamy w kolejnym folderze.
+
+4
+00:00:12,000 --> 00:00:18,000
+Czyli to na czym skończyłem lekcję L2 trafiło do folderu L3.
+
+5
+00:00:18,000 --> 00:00:22,000
+Więc pracujemy teraz na folderze L3.
+
+6
+00:00:22,000 --> 00:00:26,000
+Także zachęcam Was, żebyście się przepięli.
+
+7
+00:00:26,000 --> 00:00:32,000
+Będziecie mieć dokładnie to co ja, z tym małym wyjątkiem, że nie macie .enva.
+
+8
+00:00:32,000 --> 00:00:36,000
+Także ja specjalnie też tego .enva nie mam.
+
+9
+00:00:36,000 --> 00:00:40,000
+Żebyście pamiętali, że musicie go zrobić.
+
+10
+00:00:40,000 --> 00:00:46,000
+Czyli robicie .enva i tu wpisujecie sławeczek albo swoje kredenszale.
+
+11
+00:00:46,000 --> 00:00:54,000
+Jeszcze tylko na jedną rzecz zwrócę uwagę, że jak wpisujecie swoje kredenszale tutaj.
+
+12
+00:00:54,000 --> 00:00:58,000
+To wywali Wam się test na logowanie.
+
+13
+00:00:58,000 --> 00:01:06,000
+Bo zobaczcie, że ja tutaj dokładnie sprawdzam to jakie tutaj mamy teksty.
+
+14
+00:01:06,000 --> 00:01:12,000
+Czyli będziecie musieli swoje pierwsze i drugie imię wpisać.
+
+15
+00:01:12,000 --> 00:01:14,000
+Także to taki jeden mały detal.
+
+16
+00:01:14,000 --> 00:01:18,000
+Także chciałbym, żebyście o tym pamiętali.
+
+17
+00:01:18,000 --> 00:01:24,000
+Dobra, teraz bierzemy na warsztat testy rejestracji.
+
+18
+00:01:24,000 --> 00:01:30,000
+Czyli bierzemy na warsztat testy sign up.
+
+19
+00:01:30,000 --> 00:01:40,000
+Rejestracja, oczywiście możemy sobie to zobaczyć na przykład na stronce.
+
+20
+00:01:40,000 --> 00:01:42,000
+Jest tutaj strona rejestracji.
+
+21
+00:01:42,000 --> 00:01:46,000
+Ona przyjmuje kilka pól.
+
+22
+00:01:46,000 --> 00:01:52,000
+Pamiętacie też, że mamy już zrobiony Context Engineering i możemy na początku
+
+23
+00:01:52,000 --> 00:01:58,000
+poprosić agenta o testy eksploracyjne.
+
+24
+00:01:58,000 --> 00:02:06,000
+I wish to cover users sign up tests in L3 folder.
+
+25
+00:02:06,000 --> 00:02:18,000
+Now, before my start, please perform some exploratory tests.
+
+26
+00:02:18,000 --> 00:02:28,000
+See, read me and happy dogs on how to perform them.
+
+27
+00:02:28,000 --> 00:02:32,000
+Zobaczcie, czyli ten Context Engineering już mi się sprawdza.
+
+28
+00:02:32,000 --> 00:02:34,000
+Mogę sobie pisać teraz proste prompty.
+
+29
+00:02:34,000 --> 00:02:40,000
+I agent będzie w stanie sam sprytnie wszystko wyczaić.
+
+30
+00:02:40,000 --> 00:02:46,000
+Także to jest już inwestycja, która się realnie zwraca.
+
+31
+00:02:46,000 --> 00:02:52,000
+Dobra, no i co?
+
+32
+00:02:52,000 --> 00:02:54,000
+I lecimy z promptem.
+
+33
+00:02:54,000 --> 00:02:58,000
+Ja sobie tutaj zgodnie z moim patternem, który być może znacie,
+
+34
+00:02:58,000 --> 00:03:04,000
+podyktuję prompta i zaczynam.
+
+35
+00:03:04,000 --> 00:03:08,000
+Pracuję nad testami API w projekcie playwrightowym.
+
+36
+00:03:08,000 --> 00:03:10,000
+Jestem w folderze L3.
+
+37
+00:03:10,000 --> 00:03:16,000
+I chciałbym teraz testami pokryć endpoint do rejestracji.
+
+38
+00:03:16,000 --> 00:03:24,000
+Agent ma dostęp do apidogsów, także agent wie jakie są schematy zapytań.
+
+39
+00:03:24,000 --> 00:03:30,000
+Agent rozumie jakie może dostać response kody, także napisz w prompcie,
+
+40
+00:03:30,000 --> 00:03:34,000
+żeby po prostu agent sobie to sprawdził.
+
+41
+00:03:34,000 --> 00:03:40,000
+I w przypadku rejestracji chciałbym, żebyś zadbał o losowość danych.
+
+42
+00:03:40,000 --> 00:03:47,000
+Chciałbym, żebyś użył Faker.js, chciałbym, żebyś napisał generator danych testowych,
+
+43
+00:03:47,000 --> 00:03:52,000
+żeby te dane były losowe, żeby były realistyczne, żeby były z różnych krajów,
+
+44
+00:03:52,000 --> 00:03:55,000
+to będzie aplikacja międzynarodowa.
+
+45
+00:03:55,000 --> 00:04:00,000
+Także chciałbym, żeby powstał generator w folderze generators,
+
+46
+00:04:00,000 --> 00:04:06,000
+chciałbym, żeby generator był wysokiej jakości, w sensie był dobrze napisany.
+
+47
+00:04:06,000 --> 00:04:10,000
+No i chciałbym, żeby powstały testy rejestracji,
+
+48
+00:04:10,000 --> 00:04:15,000
+chciałbym, żeby też te testy były odpalone i żeby przechodziły.
+
+49
+00:04:15,000 --> 00:04:19,000
+No i ja sobie zrobię później review.
+
+50
+00:04:19,000 --> 00:04:23,000
+Także napisz mi prompta do kodeksa, bo pracuję w kodeksie.
+
+51
+00:04:23,000 --> 00:04:30,000
+Prompta napisz mi po angielsku, niech ten prompt zawiera w sobie tylko to, co powiedziałem,
+
+52
+00:04:30,000 --> 00:04:33,000
+nie dodawaj za wiele od siebie.
+
+53
+00:04:33,000 --> 00:04:36,000
+No i daj mi prompta teraz.
+
+54
+00:04:36,000 --> 00:04:42,000
+Dobra, czyli ja tutaj w międzyczasie generowałem sobie prompta.
+
+55
+00:04:42,000 --> 00:04:44,000
+Zobaczcie, teraz dostanę prompta.
+
+56
+00:04:44,000 --> 00:04:49,000
+A w międzyczasie zrobiłem sobie testy eksploracyjne.
+
+57
+00:04:49,000 --> 00:04:55,000
+I zobaczcie, mamy tutaj wyniki.
+
+58
+00:04:55,000 --> 00:05:00,000
+13 testów aż.
+
+59
+00:05:00,000 --> 00:05:03,000
+Sporo, sporo.
+
+60
+00:05:03,000 --> 00:05:08,000
+Fajnie, fajnie.
+
+61
+00:05:08,000 --> 00:05:15,000
+Eksploratory pass is done.
+
+62
+00:05:15,000 --> 00:05:20,000
+Dobra, no i tu zakładam, że nie ma błędów.
+
+63
+00:05:20,000 --> 00:05:22,000
+Jeszcze dopytam się agenta.
+
+64
+00:05:22,000 --> 00:05:27,000
+Where there any bugs?
+
+65
+00:05:27,000 --> 00:05:30,000
+Można się zapytać, nie?
+
+66
+00:05:30,000 --> 00:05:33,000
+I found no clear product bugs.
+
+67
+00:05:33,000 --> 00:05:38,000
+No dobrze, jeśli nie znalazł to fajnie.
+
+68
+00:05:38,000 --> 00:05:42,000
+No i teraz można mu tego prompta wrzucić.
+
+69
+00:05:42,000 --> 00:05:44,000
+Zobaczmy tego prompta.
+
+70
+00:05:44,000 --> 00:05:51,000
+I am working on API tests, L3 folder, bla, bla, bla.
+
+71
+00:05:51,000 --> 00:05:59,000
+You have access to API docs.
+
+72
+00:05:59,000 --> 00:06:03,000
+Ok, use FakerJS, high quality generator.
+
+73
+00:06:03,000 --> 00:06:04,000
+Fajnie, fajny prompt.
+
+74
+00:06:04,000 --> 00:06:07,000
+Ja Wam go oczywiście wrzucę.
+
+75
+00:06:07,000 --> 00:06:10,000
+I puszczamy sobie, nie?
+
+76
+00:06:10,000 --> 00:06:19,000
+Czyli zakładamy, że będzie to zrobione dobrze.
+
+77
+00:06:19,000 --> 00:06:21,000
+Czyli zobaczcie, jaki...
+
+78
+00:06:21,000 --> 00:06:25,000
+To można powiedzieć, że też pewnego rodzaju pattern znów wprowadziłem, nie?
+
+79
+00:06:25,000 --> 00:06:29,000
+Na początku robię testy eksploracyjne przy pomocy agenta.
+
+80
+00:06:29,000 --> 00:06:35,000
+Później każe agentowi je wygenerować.
+
+81
+00:06:35,000 --> 00:06:43,000
+I patrzę, no i później sobie zrobię oczywiście review.
+
+82
+00:06:43,000 --> 00:06:44,000
+I tak dalej, i tak dalej.
+
+83
+00:06:44,000 --> 00:06:50,000
+No tak pracuje, moim zdaniem jest to bardzo efektywny sposób pracy.
+
+84
+00:06:50,000 --> 00:06:53,000
+Dobra i zobaczmy, dodał nam Fakera.
+
+85
+00:06:53,000 --> 00:06:58,000
+Jak dodawana jest biblioteka, to warto zweryfikować.
+
+86
+00:06:58,000 --> 00:07:00,000
+To jest fajny nawyk.
+
+87
+00:07:00,000 --> 00:07:05,000
+Pamiętacie, to samo robiłem przy okazji dotenwa.
+
+88
+00:07:05,000 --> 00:07:10,000
+Więc weryfikujemy zawsze na npm-ie.
+
+89
+00:07:10,000 --> 00:07:14,000
+FakerJS, Faker, 10.4.0.
+
+90
+00:07:14,000 --> 00:07:17,000
+19 dni temu.
+
+91
+00:07:17,000 --> 00:07:23,000
+10.4.0, no dobrze, fajnie, kodeks nam dodaje najnowsze wersje.
+
+92
+00:07:23,000 --> 00:07:25,000
+Dobra, no i są generowane testy.
+
+93
+00:07:25,000 --> 00:07:31,000
+Ogólnie kodeks ma to do siebie, być może zwróciliście na to uwagę, że on się nie spieszy.
+
+94
+00:07:31,000 --> 00:07:35,000
+To nie jest agent, który działa szybko.
+
+95
+00:07:35,000 --> 00:07:44,000
+Także mam tutaj trochę wyzwanie, żeby gadać, tak żeby was nie zanudzić w czasie, kiedy on generuje.
+
+96
+00:07:44,000 --> 00:07:48,000
+On też może być wolniejszy.
+
+97
+00:07:48,000 --> 00:07:53,000
+Trzeba wtedy włączyć większy resonik, ale to przy okazji wam o tym opowiem.
+
+98
+00:07:53,000 --> 00:07:58,000
+Jak będzie dobry use case do tego.
+
+99
+00:07:58,000 --> 00:08:00,000
+Dobra, no i mamy dane.
+
+100
+00:08:00,000 --> 00:08:03,000
+Mamy generator też.
+
+101
+00:08:03,000 --> 00:08:05,000
+Ale testy widzenia przeszły.
+
+102
+00:08:05,000 --> 00:08:13,000
+Także niech tutaj nam agent się poprawi.
+
+103
+00:08:13,000 --> 00:08:16,000
+No ale w międzyczasie możemy sprawdzić generator.
+
+104
+00:08:16,000 --> 00:08:20,000
+Już mi się nie podoba, że z dużej litery jest folder zrobiony.
+
+105
+00:08:20,000 --> 00:08:23,000
+Zaraz to wytkniemy agentowi.
+
+106
+00:08:23,000 --> 00:08:27,000
+Dobra, czyli mamy kilka krajów supported.
+
+107
+00:08:27,000 --> 00:08:34,000
+W sumie fajnie, bo jeżeli jesteście na tych rynkach, być może wam się to podoba, być może nie.
+
+108
+00:08:34,000 --> 00:08:38,000
+Być może powinniśmy losować w sumie.
+
+109
+00:08:38,000 --> 00:08:47,000
+Trudno powiedzieć, myślę, że ja jako protagoner akceptuję, że tylko te kraje wspieramy.
+
+110
+00:08:47,000 --> 00:08:52,000
+Mamy tutaj typ.
+
+111
+00:08:52,000 --> 00:08:56,000
+I mamy nasz losowacz.
+
+112
+00:08:56,000 --> 00:09:01,000
+Hasło musi mieć 14 znaków.
+
+113
+00:09:01,000 --> 00:09:08,000
+Imię czteroznakowe też fajnie.
+
+114
+00:09:08,000 --> 00:09:13,000
+Username wymuszamy jakoś na ilość znaków.
+
+115
+00:09:13,000 --> 00:09:25,000
+Zastanawiam się, czy zaraz się zapytam agenta, czy username ma wymuszoną ilość znaków.
+
+116
+00:09:25,000 --> 00:09:28,000
+Dobra, no to na początek pytania.
+
+117
+00:09:28,000 --> 00:09:32,000
+Czyli mamy kod, na początku pytamy się, czy wszystko rozumiemy.
+
+118
+00:09:32,000 --> 00:09:35,000
+Czyli tak, jakie ja miałem pytania.
+
+119
+00:09:35,000 --> 00:09:45,000
+Do we enforce that username is at least.
+
+120
+00:09:45,000 --> 00:09:48,000
+Dobra, to jest jedna rzecz.
+
+121
+00:09:48,000 --> 00:09:50,000
+Ok, jest wymuszone.
+
+122
+00:09:50,000 --> 00:09:59,000
+Rename generator z folder to generators.
+
+123
+00:09:59,000 --> 00:10:01,000
+Być może ja w prompcie źle wpisałem.
+
+124
+00:10:01,000 --> 00:10:09,000
+I dlatego, bo to dziwny pattern, żeby w kodzie JS-owym używać dużych liter.
+
+125
+00:10:09,000 --> 00:10:11,000
+Bardzo dziwny pattern.
+
+126
+00:10:11,000 --> 00:10:21,000
+Dobra, no i co? I ten user generator jest.
+
+127
+00:10:21,000 --> 00:10:25,000
+Unable to open. Ojej.
+
+128
+00:10:25,000 --> 00:10:31,000
+To chyba jest bubble w Visual Studio Code.
+
+129
+00:10:31,000 --> 00:10:38,000
+Rename generators to generator.
+
+130
+00:10:38,000 --> 00:10:44,000
+Jest taki błąd Visual Studio Code, a przez to, że kursor jest forkiem Visual Studio Code,
+
+131
+00:10:44,000 --> 00:10:50,000
+jak się zmienia nazwę folderu z dużej na małą literę i odwrotnie,
+
+132
+00:10:50,000 --> 00:10:54,000
+to robi się właśnie taka nieprzyjemna sytuacja.
+
+133
+00:10:54,000 --> 00:10:59,000
+No ale poradziłem sobie, zmieniłem na liczbę pojedynczą.
+
+134
+00:10:59,000 --> 00:11:02,000
+Dobra, i mamy te testy.
+
+135
+00:11:02,000 --> 00:11:12,000
+I to, na co warto zwrócić uwagę, to to, że teraz te testy, zobaczcie, mają podobny pattern.
+
+136
+00:11:12,000 --> 00:11:14,000
+Zobaczcie, mamy given when then.
+
+137
+00:11:14,000 --> 00:11:16,000
+To jest dosyć ciekawe.
+
+138
+00:11:16,000 --> 00:11:20,000
+Mamy też inicjalizację klienta w before each'u.
+
+139
+00:11:20,000 --> 00:11:27,000
+Czyli agent już zastosował się do poprzednich patternów.
+
+140
+00:11:27,000 --> 00:11:29,000
+To jest dosyć fajne.
+
+141
+00:11:29,000 --> 00:11:33,000
+OK, czyli tak.
+
+142
+00:11:33,000 --> 00:11:37,000
+Mamy test na 201, czyli że jest udana rejestracja.
+
+143
+00:11:37,000 --> 00:11:45,000
+I tak, tutaj metoda jest nazwana signUpUser.
+
+144
+00:11:45,000 --> 00:11:49,000
+To mi się nie podoba, bo to sugeruje, że tutaj jest rejestracja.
+
+145
+00:11:49,000 --> 00:11:53,000
+Zmienimy sobie tą nazwę.
+
+146
+00:11:53,000 --> 00:12:01,000
+Rename the method to generateUser, not signUp.
+
+147
+00:12:01,000 --> 00:12:07,000
+Zobacz, od razu sobie tutaj zmienimy tą nazwę, bo mi się nie podoba.
+
+148
+00:12:07,000 --> 00:12:11,000
+Ona sugeruje, że tam rejestracja jest.
+
+149
+00:12:11,000 --> 00:12:14,000
+GeneratorUser, nie, brzydko.
+
+150
+00:12:14,000 --> 00:12:20,000
+GenerateUser.
+
+151
+00:12:20,000 --> 00:12:27,000
+Dobra, niech nam to zmieni.
+
+152
+00:12:27,000 --> 00:12:31,000
+Dobra, generateUser, fajnie.
+
+153
+00:12:31,000 --> 00:12:37,000
+Mamy token.
+
+154
+00:12:37,000 --> 00:12:41,000
+OK.
+
+155
+00:12:41,000 --> 00:12:46,000
+Czyli tak, rejestrujemy się.
+
+156
+00:12:46,000 --> 00:12:52,000
+I później klienta usuwamy, czyli robimy taki clean up.
+
+157
+00:12:52,000 --> 00:13:00,000
+Ja myślę, że na początek lepiej jest tego nie robić.
+
+158
+00:13:00,000 --> 00:13:07,000
+Także pozwolę sobie tutaj ten test trochę ułatwić.
+
+159
+00:13:07,000 --> 00:13:12,000
+Do not clean up the user yet.
+
+160
+00:13:12,000 --> 00:13:18,000
+Czyli mamy taką typową sytuację, gdzie agent jest nadgorliwy.
+
+161
+00:13:18,000 --> 00:13:22,000
+Nadgorliwy, to się zdarza bardzo często.
+
+162
+00:13:22,000 --> 00:13:28,000
+I zachęcam was, żeby z tą nadgorliwością walczyć.
+
+163
+00:13:28,000 --> 00:13:34,000
+Szczególnie na początku, jeżeli robimy jakiś nowy projekt.
+
+164
+00:13:34,000 --> 00:13:38,000
+Nie chcemy tej nadgorliwości, nie chcemy.
+
+165
+00:13:38,000 --> 00:13:43,000
+Dobra, czyli generujemy usera, rejestrujemy.
+
+166
+00:13:43,000 --> 00:13:49,000
+Sprawdzamy, że jest 201, sprawdzamy, że nie ma hedera do cashowania.
+
+167
+00:13:49,000 --> 00:13:53,000
+Sprawdzamy, że jest pusta odpowiedź, to jest fajnie.
+
+168
+00:13:53,000 --> 00:13:58,000
+I teraz pytanie, czy my chcemy się logować i sprawdzać, czy logowanie działa?
+
+169
+00:13:58,000 --> 00:14:06,000
+Możemy, ale już sprawdzanie body, odpowiedzi jest niepotrzebne.
+
+170
+00:14:06,000 --> 00:14:11,000
+Czyli tu mamy asercję, że rejestracja się powiodła.
+
+171
+00:14:11,000 --> 00:14:16,000
+A tu mamy dodatkową asercję, że da się zalogować na tego usera.
+
+172
+00:14:16,000 --> 00:14:20,000
+To jest opcjonalne. Ja tutaj dodam wam komentarz.
+
+173
+00:14:20,000 --> 00:14:25,000
+Optionally check that we can login.
+
+174
+00:14:25,000 --> 00:14:29,000
+Różne są podejścia.
+
+175
+00:14:29,000 --> 00:14:32,000
+Różne są podejścia do tego.
+
+176
+00:14:32,000 --> 00:14:41,000
+Ja osobiście pewnie bym to zostawił, ale jeżeli wy wolicie się tego pozbyć, to śmiało.
+
+177
+00:14:41,000 --> 00:14:50,000
+Dobra, kolejny, że tak powiem, user, czyli 400.
+
+178
+00:14:50,000 --> 00:14:57,000
+Regex Irandem user when the username is already registered.
+
+179
+00:14:57,000 --> 00:14:59,000
+O, fajnie.
+
+180
+00:14:59,000 --> 00:15:03,000
+Dobra, czyli generujemy użytkownika.
+
+181
+00:15:03,000 --> 00:15:13,000
+O, czyli chcemy się zarejestrować jako nasz użytkownik, który już istnieje, czyli ten, którego bierzemy, czyli Umysławeczek.
+
+182
+00:15:13,000 --> 00:15:18,000
+Kiedy się rejestrujemy, sprawdzamy, że dostaliśmy 400.
+
+183
+00:15:18,000 --> 00:15:20,000
+Fajny test.
+
+184
+00:15:20,000 --> 00:15:25,000
+Regex Irandem user when the email is already registered.
+
+185
+00:15:25,000 --> 00:15:29,000
+Czyli logujemy się.
+
+186
+00:15:29,000 --> 00:15:38,000
+Aha, i sprawdzony jest email.
+
+187
+00:15:38,000 --> 00:15:41,000
+To jest brzydkie.
+
+188
+00:15:41,000 --> 00:15:48,000
+To jest brzydkie, powiem wam, bo można by tego logowania uniknąć.
+
+189
+00:15:48,000 --> 00:15:55,000
+Także raczej, raczej to mi się nie podoba.
+
+190
+00:15:55,000 --> 00:16:03,000
+Możemy po prostu ten email wrzucić do enva.
+
+191
+00:16:03,000 --> 00:16:07,000
+To jest myślę, że spoko, spoko opcja.
+
+192
+00:16:07,000 --> 00:16:20,000
+Czyli do env.example'a wrzucamy user.api.user.email.
+
+193
+00:16:20,000 --> 00:16:33,000
+I u mnie ten user.email to jest sławeczek@gmail.com.
+
+194
+00:16:33,000 --> 00:16:38,000
+I do enva też to wrzucamy.
+
+195
+00:16:38,000 --> 00:16:41,000
+Dobra.
+
+196
+00:16:41,000 --> 00:16:47,000
+I teraz jest w konfigu ten, mamy te kredensiale.
+
+197
+00:16:47,000 --> 00:16:54,000
+I tu możemy ten email wyciągnąć.
+
+198
+00:16:54,000 --> 00:17:00,000
+Aha, tylko tu jest login request, tak?
+
+199
+00:17:00,000 --> 00:17:07,000
+Dobra, no to po prostu możemy osobno wziąć valid user email.
+
+200
+00:17:07,000 --> 00:17:18,000
+Dobra i teraz w tym teście na logowanie tu możemy ten email wziąć.
+
+201
+00:17:18,000 --> 00:17:20,000
+I tutaj tak samo.
+
+202
+00:17:20,000 --> 00:17:24,000
+O, teraz będzie ładniej.
+
+203
+00:17:24,000 --> 00:17:29,000
+Czyli generujemy użytkownika i podmieniamy mu email.
+
+204
+00:17:29,000 --> 00:17:37,000
+I zainstruujemy się i sprawdzamy, że jest 400 z takim komunikatem.
+
+205
+00:17:37,000 --> 00:17:45,000
+A tutaj mamy typowy test na 400, czyli jak nie przechodzi walidacji.
+
+206
+00:17:45,000 --> 00:17:49,000
+Bo oczywiście walidacja powinna być na frontendzie i na backendzie.
+
+207
+00:17:49,000 --> 00:17:54,000
+I mamy jeden test na walidację backendową.
+
+208
+00:17:54,000 --> 00:18:00,000
+No, także fajne testy, fajne testy, zadowolony jestem bardzo.
+
+209
+00:18:00,000 --> 00:18:05,000
+No i co, jeszcze review sobie zrobimy zgodnie z patternem.
+
+210
+00:18:05,000 --> 00:18:10,000
+Czyli agent niech nam zrobi review.
+
+211
+00:18:10,000 --> 00:18:13,000
+A my sobie jeszcze odpalimy testy wszystkie.
+
+212
+00:18:13,000 --> 00:18:23,000
+Mpx playwright test, zobaczmy czy wszystko nam dalej przychodzi.
+
+213
+00:18:23,000 --> 00:18:30,000
+Dobra, testy przechodzą, zobaczmy co nam agent jeszcze powie.
+
+214
+00:18:30,000 --> 00:18:32,000
+I myślę, że mamy to.
+
+215
+00:18:32,000 --> 00:18:39,000
+Mamy to także, można powiedzieć, że lecimy.
+
+216
+00:18:39,000 --> 00:18:44,000
+Lecimy ładnie z koksem.
+
+217
+00:18:44,000 --> 00:18:49,000
+Dobra, testy przechodzą, jeszcze niech nam się agent wypowie.
+
+218
+00:18:49,000 --> 00:18:55,000
+Jeżeli stwierdzi, że jest wszystko ok, to komitujemy.
+
+219
+00:18:55,000 --> 00:18:57,000
+Jeżeli nie, to będziemy poprawiać.
+
+220
+00:18:57,000 --> 00:19:01,000
+Także dajmy trochę decyzyjności agentowi.
+
+221
+00:19:01,000 --> 00:19:06,000
+To jest też coś nowego w tym programowaniu AI-owym,
+
+222
+00:19:06,000 --> 00:19:13,000
+że nie polegamy tylko na swoim osądzie, ale też polegamy na osądzie agenta.
+
+223
+00:19:13,000 --> 00:19:15,000
+To jest coś zupełnie nowego.
+
+224
+00:19:15,000 --> 00:19:20,000
+Także warto to wziąć pod uwagę.
+
+225
+00:19:20,000 --> 00:19:28,000
+Dobra, zakładam, że zaraz nam coś powie.
+
+226
+00:19:28,000 --> 00:19:35,000
+Nie będzie tutaj cudował za bardzo z jakimiś testami.
+
+227
+00:19:35,000 --> 00:19:38,000
+Także zrobiliśmy testy eksploracyjne, zautomatyzowaliśmy.
+
+228
+00:19:38,000 --> 00:19:41,000
+Pełna profeska.
+
+229
+00:19:41,000 --> 00:19:46,000
+Mamy tutaj jeden komentarz.
+
+230
+00:19:46,000 --> 00:20:00,000
+Ok, dobra.
+
+231
+00:20:00,000 --> 00:20:09,000
+Zobaczcie, czyli fajnie nam zasugerował, żeby zaktualizować dokumentację.
+
+232
+00:20:09,000 --> 00:20:12,000
+Fajna rzecz myślę.
+
+233
+00:20:12,000 --> 00:20:16,000
+Warto to zrobić.
+
+234
+00:20:16,000 --> 00:20:20,000
+On nam zaktualizuje dokumentację.
+
+235
+00:20:20,000 --> 00:20:22,000
+I mamy to.
+
+236
+00:20:22,000 --> 00:20:33,000
+Mamy to także, można powiedzieć, że lekcja kolejna jest zakończona.
+
+237
+00:20:33,000 --> 00:20:34,000
+Dobra, dobra.
+
+238
+00:20:34,000 --> 00:20:36,000
+Także agent pracuje za nas.
+
+239
+00:20:36,000 --> 00:20:37,000
+Ja nawet nie muszę nic mówić.
+
+240
+00:20:37,000 --> 00:20:41,000
+Zobaczcie jak to wszystko przebiega.
+
+241
+00:20:41,000 --> 00:20:44,000
+Także EJ robi za nas robotę.
+
+242
+00:20:44,000 --> 00:20:46,000
+No i do zobaczenia na kolejnej lekcji.
+

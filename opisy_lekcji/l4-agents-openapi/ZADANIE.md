@@ -30,6 +30,21 @@ Chodzi o przećwiczenie pracy z agentem jako partnerem technicznym:
 - następnie implementacja,
 - na końcu review.
 
+## Curl, jq i eksploracja
+
+Przed implementacją zadania warto poprosić agenta o eksplorację endpointa.
+
+Dobry prompt może zawierać prośbę o użycie:
+
+```text
+curl
+jq
+```
+
+`curl` pozwala szybko sprawdzić odpowiedź HTTP, a `jq` pomaga pracować z JSON-em w terminalu. Dla endpointa `/v3/api-docs` to szczególnie przydatne, bo odpowiedź jest duża i zawiera wiele ścieżek, metod HTTP oraz reguł security.
+
+Warto też zapytać agenta, czy w testach przydadzą się helpery do parsowania i sprawdzania JSON-a. Nie chodzi o tworzenie abstrakcji na siłę, tylko o świadomą decyzję: jeśli helper upraszcza testy, warto go dodać; jeśli zaciemnia prosty test, lepiej zostać przy bezpośrednich asercjach.
+
 ## Wymagania
 
 Napisz test API w Playwright, który:
