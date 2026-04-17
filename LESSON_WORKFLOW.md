@@ -53,3 +53,5 @@ When a lesson is finished and the next lesson should continue from it:
 The `l2` API testing setup was promoted to `l3`, and `l2` was reverted to its previous checkpoint after the copy.
 
 The current `l3` API testing setup was promoted to `l4`, and `l3` was reverted to its previous committed checkpoint after the copy.
+
+The current `l4` OpenAPI testing setup was promoted to `l5`, and `l4` was reverted to its previous committed checkpoint after the copy.

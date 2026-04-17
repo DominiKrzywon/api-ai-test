@@ -1,4 +1,4 @@
-# Lekcja 4: AGENTS.md, CLAUDE.md i zadanie z OpenAPI
+# Lekcja dodatkowa po Lekcji 3: AGENTS.md, CLAUDE.md i zadanie z OpenAPI
 
 ## Cel lekcji
 
@@ -14,7 +14,7 @@ W tej lekcji nie dodajemy kolejnego endpointa razem z agentem krok po kroku. Zat
 
 ## Materiały z lekcji
 
-- [l5agentszadanie.srt](l5agentszadanie.srt)
+- [transkrypcja-video.srt](transkrypcja-video.srt)
 - [ZADANIE.md](ZADANIE.md)
 
 ## Co było punktem startowym?
