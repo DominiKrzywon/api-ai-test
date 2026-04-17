@@ -8,6 +8,8 @@ When a lesson is finished and the next lesson should continue from it:
 
 1. Copy the completed lesson folder into the next lesson folder.
 
+   This copy must include `.env` so the next lesson has the same local environment configuration.
+
    ```bash
    rsync -a --delete \
      --exclude node_modules \
@@ -47,11 +49,3 @@ When a lesson is finished and the next lesson should continue from it:
    cd <target-lesson>
    npm test
    ```
-
-## Current Promotion
-
-The `l2` API testing setup was promoted to `l3`, and `l2` was reverted to its previous checkpoint after the copy.
-
-The current `l3` API testing setup was promoted to `l4`, and `l3` was reverted to its previous committed checkpoint after the copy.
-
-The current `l4` OpenAPI testing setup was promoted to `l5`, and `l4` was reverted to its previous committed checkpoint after the copy.

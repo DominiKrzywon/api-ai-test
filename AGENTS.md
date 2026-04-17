@@ -2,3 +2,5 @@
 - once you confirmed that new tests passed run the whole suite to avoid regressions
 - order tests by response code ascending (200 -> 400 -> 401 -> 404)
 - use given (test setup), when (tested action), then (assertions)
+- while creating a plan never assume anything. In case of doubt, check `api-docs.json` file, explore live app or ask me
+- initialize httpClients in test setup (see example in `l5/tests/api/users/me.spec.ts`)
