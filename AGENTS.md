@@ -4,3 +4,4 @@
 - use given (test setup), when (tested action), then (assertions)
 - while creating a plan never assume anything. In case of doubt, check `api-docs.json` file, explore live app or ask me
 - initialize httpClients in test setup (see example in `l5/tests/api/users/me.spec.ts`)
+- keep updating api-test-plan.md file to reflect the current state of the API (each folder will have its own api-test-plan.md file)
