@@ -1,5 +1,7 @@
 # Lekcja 0: Context engineering
 
+![Lekcja 0 — tytuł](images/l0-title.png)
+
 ## Cel lekcji
 
 Celem tej lekcji jest przygotowanie projektu API tak, żeby agent AI miał warunki do skutecznej pracy. Zanim zaczniemy generować testy, najpierw dostarczamy agentowi najważniejszy kontekst:
@@ -20,6 +22,8 @@ To nie jest jeszcze lekcja o pisaniu testów. To lekcja o przygotowaniu gruntu p
 
 ## Czym jest context engineering?
 
+![Concept — context engineering](images/l0-concept.png)
+
 Context engineering to świadome przygotowanie informacji, narzędzi i ograniczeń, które agent AI dostaje przed wykonaniem zadania.
 
 W praktyce oznacza to tworzenie warunków, w których agent może odnieść sukces. Agent nie powinien zgadywać:
@@ -34,6 +38,8 @@ W praktyce oznacza to tworzenie warunków, w których agent może odnieść sukc
 Dobry kontekst zmniejsza liczbę halucynacji, ogranicza przypadkowe decyzje i zwiększa szanse, że wygenerowany kod będzie zgodny z projektem.
 
 ## Co robimy w tej lekcji?
+
+![Checklist — zadania lekcji](images/l0-checklist.png)
 
 W tej lekcji wykonujemy trzy rzeczy.
 
@@ -56,11 +62,15 @@ W tej lekcji wykonujemy trzy rzeczy.
 
 3. Sprawdzamy, czy agent może użyć `curl`
 
+   ![curl — narzędzie agenta](images/l0-terminal.png)
+
    Dla testera narzędziem do eksploracji API może być Postman, Bruno albo Insomnia. Dla agenta najprostszym i bardzo skutecznym narzędziem jest `curl`, bo agent może uruchomić go bezpośrednio w terminalu.
 
    W tej lekcji prosimy agenta, żeby sprawdził endpoint logowania i dopisał do README przykład użycia `curl`.
 
 ## Dlaczego to jest ważne?
+
+![Porównanie — bez kontekstu vs z kontekstem](images/l0-comparison.png)
 
 Pisanie testów API bez kontekstu prowadzi do zgadywania. Agent może wtedy:
 
@@ -83,6 +93,8 @@ W projektach API szczególnie ważne są:
 
 ## Prompt użyty do wygenerowania README
 
+![Anatomia promptu](images/l0-prompt.png)
+
 Prompt z tej lekcji znajduje się w pliku:
 
 [chatgpt-prompt.txt](chatgpt-prompt.txt)
@@ -92,6 +104,8 @@ Najważniejsza idea promptu: nie prosimy AI o kreatywne wymyślanie dokumentacji
 To jest dobra praktyka: im bardziej konkretny kontekst i im mniej miejsca na dopowiadanie, tym bardziej przewidywalny wynik.
 
 ## Źródła
+
+![Podsumowanie lekcji](images/l0-recap.png)
 
 - [LangChain, Context engineering in agents](https://docs.langchain.com/oss/python/langchain/context-engineering)
 - [Microsoft, Multi-agent Reference Architecture, Context Engineering](https://microsoft.github.io/multi-agent-reference-architecture/docs/context-engineering/Context-Engineering.html)

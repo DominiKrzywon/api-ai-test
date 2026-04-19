@@ -1,0 +1,976 @@
+1
+00:00:00,001 --> 00:00:05,000
+Cześć! Zapraszam na kolejną lekcję.
+
+2
+00:00:05,000 --> 00:00:14,000
+I tym razem na tapetę weźmiemy sobie endpointy, które wymagają zalogowania.
+
+3
+00:00:14,000 --> 00:00:23,000
+Ogólnie w aplikacji mojej jest dosyć standardowy flow,
+
+4
+00:00:23,000 --> 00:00:34,000
+czyli logując się do aplikacji, jeżeli sobie wyślemy request logowania,
+
+5
+00:00:34,000 --> 00:00:41,000
+to w odpowiedzi dostajemy token JWT.
+
+6
+00:00:41,000 --> 00:00:44,000
+To jest standardowe flow JWT.
+
+7
+00:00:44,000 --> 00:00:49,000
+Tym tokenem trzeba się autoryzować, bo jeżeli się nie autoryzujemy,
+
+8
+00:00:49,000 --> 00:00:57,000
+to nie jesteśmy w stanie odpytać żadnego endpointu.
+
+9
+00:00:57,000 --> 00:01:03,000
+Na przykład pytając o produkty dostaniemy 401,
+
+10
+00:01:03,000 --> 00:01:12,000
+a w momencie kiedy się autoryzujemy tym tokenem, to dostaniemy 200.
+
+11
+00:01:12,000 --> 00:01:15,000
+Czyli to jest standardowe flow JWT.
+
+12
+00:01:15,000 --> 00:01:20,000
+Zobaczcie, że przekazywany jest na główek i ten token to jest coś,
+
+13
+00:01:20,000 --> 00:01:23,000
+co przychodzi z requestu logowania.
+
+14
+00:01:23,000 --> 00:01:32,000
+I teraz chcielibyśmy sobie to okodować, chcielibyśmy zrobić jakby framework pod to.
+
+15
+00:01:32,000 --> 00:01:38,000
+I w Playwright'cie istnieje mechanizm fixture'ów.
+
+16
+00:01:38,000 --> 00:01:45,000
+Fixture'y bardzo potężny pattern Playwright'owy.
+
+17
+00:01:45,000 --> 00:01:49,000
+Fixture'y umożliwiają wstrzyknięcie czegoś do testu.
+
+18
+00:01:49,000 --> 00:01:54,000
+My już korzystamy z fixture'ów, tylko korzystamy z fixture'ów budowanych.
+
+19
+00:01:54,000 --> 00:01:57,000
+Może Wam to pokażę dla jasności.
+
+20
+00:01:57,000 --> 00:02:05,000
+Korzystamy z fixture'a o nazwie request, czyli wstrzykujemy sobie klienta HTTP.
+
+21
+00:02:05,000 --> 00:02:11,000
+Wy być może w testach UI wstrzykujecie sobie pager, czyli przeglądarkę.
+
+22
+00:02:11,000 --> 00:02:16,000
+Także to my już korzystamy z fixture'ów budowanych.
+
+23
+00:02:16,000 --> 00:02:23,000
+Natomiast ja bym sobie chciał zrobić fixture, który mi zwróci token JWT do testu
+
+24
+00:02:23,000 --> 00:02:27,000
+i dane użytkownika, którego sobie stworzę per test.
+
+25
+00:02:27,000 --> 00:02:31,000
+Także taki pattern zastosuję.
+
+26
+00:02:31,000 --> 00:02:37,000
+I na początek fajnie jest zacząć na spokojnie.
+
+27
+00:02:37,000 --> 00:02:44,000
+Jak już pewnie wiecie, zachęcam zawsze, żeby na początku agenta trochę zchallenge'ować.
+
+28
+00:02:44,000 --> 00:02:47,000
+W sensie pogadać sobie z nim trochę.
+
+29
+00:02:47,000 --> 00:02:51,000
+Niech nam zrobi plan, niech nam powie jak to zrobić.
+
+30
+00:02:51,000 --> 00:02:57,000
+No i zapytajmy go, żeby nam to zexplorował.
+
+31
+00:02:57,000 --> 00:03:06,000
+Explore how JWT flow works within a map using curl.
+
+32
+00:03:06,000 --> 00:03:25,000
+Tell me if token returned by login request indeed works for endpoints requiring security of
+
+33
+00:03:25,000 --> 00:03:36,000
+Do an assessment on how JWT is implemented within app.
+
+34
+00:03:36,000 --> 00:03:47,000
+Does it work as expected as provided by docs.
+
+35
+00:03:47,000 --> 00:03:50,000
+Czyli na początku się zapytamy agenta.
+
+36
+00:03:50,000 --> 00:03:53,000
+Zapytamy się, niech nam powie czy wszystko działa tak jak trzeba.
+
+37
+00:03:53,000 --> 00:03:56,000
+Niech nam to zexploruje.
+
+38
+00:03:56,000 --> 00:04:01,000
+Przy okazji zobaczcie, że agent sobie sam dociągnie kontekst zadania.
+
+39
+00:04:01,000 --> 00:04:06,000
+On przez to, że zacznie to eksplorować zrozumie o co nam chodzi.
+
+40
+00:04:06,000 --> 00:04:14,000
+I po co my to mamy pisać, jeżeli agent nie dość, że sobie sam zrozumie o co nam chodzi,
+
+41
+00:04:14,000 --> 00:04:22,000
+to jeszcze nam przy okazji coś potestuje, posprawdza, czy dokumentacja jest dobra, czy nie jest dobra.
+
+42
+00:04:22,000 --> 00:04:28,000
+To jest myślę w porządku, żeby tak robić.
+
+43
+00:04:28,000 --> 00:04:31,000
+Ja widzę w tym dużą wartość.
+
+44
+00:04:31,000 --> 00:04:38,000
+Ja tak robię, po prostu tak robię, więc polecam wam też tak robić.
+
+45
+00:04:38,000 --> 00:04:49,000
+Tutaj jakieś mamy errory, ale agent potrafi na pewno się z tego errora wykaraskać, że tak powiem.
+
+46
+00:04:49,000 --> 00:04:53,000
+Co ja bym chciał zrobić?
+
+47
+00:04:53,000 --> 00:05:07,000
+Ogólnie chciałbym mieć fixtura, który mi zarejestruje nowego usera, zaloguje i zwróci do testu token od WT i właśnie nazwę usera.
+
+48
+00:05:07,000 --> 00:05:14,000
+Chciałbym mieć takiego fixtura, który mi wstrzyknie można powiedzieć zalogowanego klienta HTTP.
+
+49
+00:05:14,000 --> 00:05:19,000
+Czyli chcę zrobić takie rozszerzenie do naszego frameworku.
+
+50
+00:05:19,000 --> 00:05:31,000
+I jest to bardzo ważny kod, bo to będzie kod, który będzie używany przez mnóstwo testów.
+
+51
+00:05:31,000 --> 00:05:35,000
+Także jest to kluczowy kod.
+
+52
+00:05:35,000 --> 00:05:54,000
+I jeżeli mamy taki kod, nazwijmy to core'owy, w sensie taki szkieletowy, to bardzo dbamy o to, żeby ten kod był działający, żeby był dobrze napisany, żeby był mocno zreviewowany itd.
+
+53
+00:05:54,000 --> 00:06:00,000
+To jest często kod, który piszemy raz i później do niego nie wracamy.
+
+54
+00:06:00,000 --> 00:06:14,000
+Czyli jest to kod, który jest na tyle ważny, że można powiedzieć nieńczymy go trochę.
+
+55
+00:06:14,000 --> 00:06:20,000
+I mamy assessment.
+
+56
+00:06:20,000 --> 00:06:28,000
+Czyli agent sam sobie dociągnął kontekst zadania i agent już wie, co my robimy.
+
+57
+00:06:28,000 --> 00:06:33,000
+Agent już czuje, że ja chcę coś zrobić z JWT.
+
+58
+00:06:33,000 --> 00:06:38,000
+Przy okazji on mi sprawdził, że jest to consistent with the docs.
+
+59
+00:06:38,000 --> 00:06:42,000
+Coś mi tutaj napisał.
+
+60
+00:06:42,000 --> 00:06:48,000
+Napisał mi odnośnie endpointów adminowych. Nad tym się pochylimy jeszcze w kursie, to będzie.
+
+61
+00:06:48,000 --> 00:06:52,000
+Także nie musicie się martwić.
+
+62
+00:06:52,000 --> 00:07:00,000
+Ja mam już pewność teraz, że agent rozumie, co ja chcę zrobić.
+
+63
+00:07:00,000 --> 00:07:11,000
+Czyli można powiedzieć, że agent zrobił dla mnie robotę, ale też po części agent zrobił robotę dla siebie.
+
+64
+00:07:11,000 --> 00:07:20,000
+Agent sam sobie dociągnął kontekst konwersacji, sam sobie wykminił, co tak naprawdę robimy.
+
+65
+00:07:20,000 --> 00:07:24,000
+I teraz ja mogę mu powiedzieć to, co opowiedziałem wam wcześniej.
+
+66
+00:07:24,000 --> 00:07:38,000
+I wish to create reusable fixture, which would first register a new user and then login it.
+
+67
+00:07:38,000 --> 00:07:50,000
+The fixture should return generated user details, see user generator.
+
+68
+00:07:50,000 --> 00:08:08,000
+And JWT token, which would be required for future tests.
+
+69
+00:08:08,000 --> 00:08:24,000
+As a start cover users.me endpoint. To jest prosty GET, który zwraca dane zalogowanego usera.
+
+70
+00:08:24,000 --> 00:08:28,000
+Czyli to jest takie informacje o mnie. Najprostszy możliwy endpoint właściwie.
+
+71
+00:08:28,000 --> 00:08:32,000
+Więc dlatego od niego zaczynam.
+
+72
+00:08:32,000 --> 00:08:40,000
+Create implementation plan.md for this feature.
+
+73
+00:08:40,000 --> 00:08:44,000
+I wish to review it first.
+
+74
+00:08:44,000 --> 00:08:52,000
+Czyli zobaczcie, chcę na początku stworzyć plan, chcę ten plan zreviewować.
+
+75
+00:08:52,000 --> 00:08:58,000
+Jeżeli macie kogoś jeszcze w zespole, to zobaczcie, że taki plan możemy zreviewować z kimś.
+
+76
+00:08:58,000 --> 00:09:10,000
+Czyli możemy sobie np. pójść do zespołu, zapytać ich o to, przejrzeć, możemy pogadać z innym agentem o tym.
+
+77
+00:09:10,000 --> 00:09:16,000
+Zrobimy sobie takie review, idziemy na spokojnie.
+
+78
+00:09:16,000 --> 00:09:32,000
+Być może się śmiejecie, że mi łatwo przychodzi praca powolna, bo jestem taki dość spokojny.
+
+79
+00:09:32,000 --> 00:09:36,000
+Nie jestem człowiekiem, który lubi się spieszyć na pewno.
+
+80
+00:09:36,000 --> 00:09:44,000
+Ale jeżeli tak nie macie naturalnie, to zachęcam was, żebyście się zmuszyli trochę do tego.
+
+81
+00:09:44,000 --> 00:09:48,000
+W sensie zmusili.
+
+82
+00:09:48,000 --> 00:09:52,000
+Dobra, mamy implementation plan.
+
+83
+00:09:52,000 --> 00:09:58,000
+I teraz tak, jeszcze mamy informację, że to powinno być w L5.
+
+84
+00:09:58,000 --> 00:10:04,000
+No to przejrzyjmy sobie ten plan.
+
+85
+00:10:04,000 --> 00:10:08,000
+Mamy taki plan zrobiony.
+
+86
+00:10:08,000 --> 00:10:12,000
+I zobaczcie, czyli mamy informację przede wszystkim, że to ma być reusable.
+
+87
+00:10:12,000 --> 00:10:14,000
+To jest bardzo istotne.
+
+88
+00:10:14,000 --> 00:10:22,000
+Czyli na początku wygenerujemy nowego usera, rejestrujemy się, logujemy.
+
+89
+00:10:22,000 --> 00:10:28,000
+Dobra, analiza stanu, mamy propozycja zmian, zobaczcie.
+
+90
+00:10:28,000 --> 00:10:32,000
+I fajnie to wygląda.
+
+91
+00:10:32,000 --> 00:10:36,000
+No to mi się nie podoba, zobaczcie, że jest tutaj probably.
+
+92
+00:10:36,000 --> 00:10:40,000
+Czyli tak jakby agent tutaj nie znalazł dokumentacji.
+
+93
+00:10:40,000 --> 00:10:44,000
+Bo to tutaj nie powinno być probably.
+
+94
+00:10:44,000 --> 00:10:50,000
+Bo po prostu agent może sobie zajrzeć do apidoxów, może sobie przez kurla to sprawdzić.
+
+95
+00:10:50,000 --> 00:10:54,000
+Więc nie powinno w planie być probably.
+
+96
+00:10:54,000 --> 00:10:58,000
+Powinniśmy pewnie jeszcze go być może upomnieć.
+
+97
+00:10:58,000 --> 00:11:02,000
+Ja mu po prostu w prompcie powiem.
+
+98
+00:11:02,000 --> 00:11:12,000
+Ok, I like it, except probably part.
+
+99
+00:11:12,000 --> 00:11:22,000
+Check apidox or explore live app for actual app behavior.
+
+100
+00:11:22,000 --> 00:11:26,000
+Czyli taką trochę reprymendę dostał agent ode mnie.
+
+101
+00:11:26,000 --> 00:11:28,000
+Chce, żebym mi sprawdzał rzeczy.
+
+102
+00:11:28,000 --> 00:11:30,000
+Po to zrobiliśmy w pierwszej lekcji kontekst engineering.
+
+103
+00:11:30,000 --> 00:11:34,000
+Żeby właśnie agent się nie domyślał.
+
+104
+00:11:34,000 --> 00:11:38,000
+Więc być może nasz kontekst engineering jest niedokładny.
+
+105
+00:11:38,000 --> 00:11:42,000
+Możemy się później zastanowić, dlaczego tak się wydarzyło.
+
+106
+00:11:42,000 --> 00:11:48,000
+Dobra, i co?
+
+107
+00:11:48,000 --> 00:11:52,000
+Check apidox json or explore live app for actual app behavior.
+
+108
+00:11:52,000 --> 00:12:02,000
+Now implement it, run it, make sure test pass.
+
+109
+00:12:02,000 --> 00:12:12,000
+Cover 200 and 401, both invalid and missing token.
+
+110
+00:12:12,000 --> 00:12:18,000
+And summarize your findings.
+
+111
+00:12:18,000 --> 00:12:22,000
+Dobra, agent niech pracuje.
+
+112
+00:12:22,000 --> 00:12:28,000
+A ja, jeżeli mamy taką sytuację, że agent zrobił coś, co nam się nie podoba.
+
+113
+00:12:28,000 --> 00:12:34,000
+To warto zupdateować agents.md.
+
+114
+00:12:34,000 --> 00:12:36,000
+I piszemy.
+
+115
+00:12:36,000 --> 00:12:50,000
+While creating a plan, never assume anything.
+
+116
+00:12:50,000 --> 00:13:08,000
+In case of doubt, check apidox json file, explore live app or ask me.
+
+117
+00:13:08,000 --> 00:13:10,000
+Czyli reprymenda.
+
+118
+00:13:10,000 --> 00:13:14,000
+Jeżeli widzimy, że coś stało się złego.
+
+119
+00:13:14,000 --> 00:13:16,000
+Coś, czego nie chcemy, żeby się powtórzyło.
+
+120
+00:13:16,000 --> 00:13:18,000
+Napiszmy to.
+
+121
+00:13:18,000 --> 00:13:24,000
+Oczywiście pamiętajcie, to jest zawsze sugestia.
+
+122
+00:13:24,000 --> 00:13:26,000
+Tak trzeba to traktować.
+
+123
+00:13:26,000 --> 00:13:32,000
+I sugestia jest tylko sugestią.
+
+124
+00:13:32,000 --> 00:13:36,000
+Ja nie chcę, żebyście to traktowali jak zasada.
+
+125
+00:13:36,000 --> 00:13:38,000
+Kiedyś to się nazywało rule.
+
+126
+00:13:38,000 --> 00:13:42,000
+I ta nazwa rule, czyli zasada była myląca.
+
+127
+00:13:42,000 --> 00:13:44,000
+Bo to nie jest zasada, to jest tak naprawdę sugestia.
+
+128
+00:13:44,000 --> 00:13:48,000
+Fajnie to się nazywa w narzędziu AWS Kiro.
+
+129
+00:13:48,000 --> 00:13:52,000
+Bo w AWS Kiro to się nazywa agent steering.
+
+130
+00:13:52,000 --> 00:13:54,000
+Czyli taka sugestia.
+
+131
+00:13:54,000 --> 00:13:58,000
+Steering, czyli można powiedzieć, że sterujemy agentem.
+
+132
+00:13:58,000 --> 00:14:00,000
+Dobra.
+
+133
+00:14:00,000 --> 00:14:02,000
+I agent skończył robotę.
+
+134
+00:14:02,000 --> 00:14:04,000
+Agent napisał nam testy.
+
+135
+00:14:04,000 --> 00:14:08,000
+I patrzymy teraz, co nam agent zrobił.
+
+136
+00:14:08,000 --> 00:14:12,000
+Zobaczcie, czyli teraz.
+
+137
+00:14:12,000 --> 00:14:18,000
+Teraz mamy coś takiego.
+
+138
+00:14:18,000 --> 00:14:20,000
+Czyli wstrzykujemy.
+
+139
+00:14:20,000 --> 00:14:24,000
+Ja może tutaj.
+
+140
+00:14:24,000 --> 00:14:28,000
+Chciałem to zamknąć.
+
+141
+00:14:28,000 --> 00:14:30,000
+Ja tutaj.
+
+142
+00:14:30,000 --> 00:14:34,000
+Toggle panel.
+
+143
+00:14:34,000 --> 00:14:36,000
+Dobra, zobaczcie.
+
+144
+00:14:36,000 --> 00:14:40,000
+Mamy teraz dwie rzeczy wstrzyknięte.
+
+145
+00:14:40,000 --> 00:14:44,000
+Czyli mamy wstrzykniętego klienta HTTP.
+
+146
+00:14:44,000 --> 00:14:48,000
+I mamy właśnie wstrzykniętego authenticated usera.
+
+147
+00:14:48,000 --> 00:14:50,000
+I to jest właśnie nasz fixture.
+
+148
+00:14:50,000 --> 00:14:52,000
+To jest ta kluczowa część.
+
+149
+00:14:52,000 --> 00:14:56,000
+Czyli to jest właśnie nasza magia.
+
+150
+00:14:56,000 --> 00:15:02,000
+Swoją drogą, to co teraz zrobiliśmy, nosi nazwę dependency injection.
+
+151
+00:15:02,000 --> 00:15:04,000
+Wstrzykiwanie.
+
+152
+00:15:04,000 --> 00:15:08,000
+Czyli jakby coś jest inicjalizowane, można powiedzieć, bez naszej wiedzy.
+
+153
+00:15:08,000 --> 00:15:12,000
+Przez kod.
+
+154
+00:15:12,000 --> 00:15:16,000
+Czyli my nie inicjalizujemy tego wprost.
+
+155
+00:15:16,000 --> 00:15:24,000
+Tylko inicjalizujemy to przez jakieś mechanizmy języka, z którego korzystamy.
+
+156
+00:15:24,000 --> 00:15:28,000
+Frameworka, z którego korzystamy.
+
+157
+00:15:28,000 --> 00:15:30,000
+Dobra, i mamy trzy testy.
+
+158
+00:15:30,000 --> 00:15:32,000
+Zobaczcie, mamy 200.
+
+159
+00:15:32,000 --> 00:15:36,000
+I mamy 401.
+
+160
+00:15:36,000 --> 00:15:42,000
+I tutaj wołamy getta bez tokena.
+
+161
+00:15:42,000 --> 00:15:48,000
+I tutaj wołamy z invalid tokenem.
+
+162
+00:15:48,000 --> 00:15:52,000
+Czyli mamy aż trzy metody.
+
+163
+00:15:52,000 --> 00:15:58,000
+Ktoś by powiedział, że można by to napisać jedną metodą.
+
+164
+00:15:58,000 --> 00:16:02,000
+Ale ok, zróbmy trzy metody.
+
+165
+00:16:02,000 --> 00:16:06,000
+Może można byłoby zrobić jedną, tylko wtedy byłaby ifologia.
+
+166
+00:16:06,000 --> 00:16:10,000
+Z punktu widzenia czytelności kodu to jest spoko.
+
+167
+00:16:10,000 --> 00:16:14,000
+I zobaczcie, że wysyłamy tylko jeden nagłówek.
+
+168
+00:16:14,000 --> 00:16:16,000
+Bearer i właśnie ten token.
+
+169
+00:16:16,000 --> 00:16:18,000
+To jest to, co widzieliście wcześniej.
+
+170
+00:16:18,000 --> 00:16:22,000
+Czyli dokładnie to, co widzieliśmy w swagerze.
+
+171
+00:16:22,000 --> 00:16:26,000
+Wołając tutaj getta.
+
+172
+00:16:26,000 --> 00:16:30,000
+Musimy dołączyć ten nagłówek.
+
+173
+00:16:30,000 --> 00:16:34,000
+I to widać tutaj właśnie fajnie w kodzie.
+
+174
+00:16:34,000 --> 00:16:38,000
+Natomiast najważniejszy jest fixture.
+
+175
+00:16:38,000 --> 00:16:46,000
+Fixture ogólnie ma taką składnię, która w moim odczuciu jest nieintuicyjna.
+
+176
+00:16:46,000 --> 00:16:48,000
+I tutaj świetnie agent się sprawdza.
+
+177
+00:16:48,000 --> 00:16:56,000
+Bo przez to, że ta składnia jest tak nieintuicyjna, to tworzenie fixture'a, że tak powiem przez człowieka jest często błędogenne.
+
+178
+00:16:56,000 --> 00:17:04,000
+I tutaj zdecydowanie lepiej jest generować.
+
+179
+00:17:04,000 --> 00:17:06,000
+Generować tego typu kod.
+
+180
+00:17:06,000 --> 00:17:08,000
+I co tutaj robimy?
+
+181
+00:17:08,000 --> 00:17:10,000
+Zobaczcie.
+
+182
+00:17:10,000 --> 00:17:12,000
+Inicjalizujemy instancję klienta.
+
+183
+00:17:12,000 --> 00:17:14,000
+Generujemy usera.
+
+184
+00:17:14,000 --> 00:17:16,000
+Naszym generatorem, który już znacie, rejestrujemy.
+
+185
+00:17:16,000 --> 00:17:18,000
+Sprawdzamy, że jest 201.
+
+186
+00:17:18,000 --> 00:17:20,000
+Logujemy się.
+
+187
+00:17:20,000 --> 00:17:24,000
+Sprawdzamy, że logowanie się powiodło.
+
+188
+00:17:24,000 --> 00:17:28,000
+Sprawdzamy, że przyszedł token JOTWT.
+
+189
+00:17:28,000 --> 00:17:34,000
+I ten token JOTWT wysyłamy do testu.
+
+190
+00:17:34,000 --> 00:17:38,000
+To jest to, co jest zwracane przez test.
+
+191
+00:17:38,000 --> 00:17:40,000
+I to jest takiego typu.
+
+192
+00:17:40,000 --> 00:17:53,000
+Czyli w obiekcie tego usera, tutaj, authenticated user, zobaczcie, że mamy właśnie
+
+193
+00:17:53,000 --> 00:17:59,000
+authenticated user i tutaj mamy dostęp do tokena i dostęp do danych usera.
+
+194
+00:17:59,000 --> 00:18:05,000
+I możemy dane usera sobie sczytać, albo możemy wziąć wartość tokena JOTWT.
+
+195
+00:18:05,000 --> 00:18:09,000
+Czyli inicjalizujemy klienta.
+
+196
+00:18:09,000 --> 00:18:15,000
+Wołamy get me, sprawdzamy, że jest 200.
+
+197
+00:18:15,000 --> 00:18:19,000
+Dobra, no i co?
+
+198
+00:18:19,000 --> 00:18:25,000
+Klient powinien być w before each'u, bo tak mieliśmy wcześniej.
+
+199
+00:18:25,000 --> 00:18:29,000
+Więc agent nas trochę zignorował.
+
+200
+00:18:29,000 --> 00:18:49,000
+Initialize client in before each, just like login.
+
+201
+00:18:49,000 --> 00:19:03,000
+Tests API.
+
+202
+00:19:03,000 --> 00:19:11,000
+I co jeszcze? I to może byśmy wyciągnęli do jakiejś funkcji.
+
+203
+00:19:11,000 --> 00:19:19,000
+JSON response, expect no store caching.
+
+204
+00:19:19,000 --> 00:19:25,000
+I to byśmy sobie sprawdzili, to byśmy sobie wyciągnęli.
+
+205
+00:19:25,000 --> 00:19:37,000
+Move this to separate method assert get me response.
+
+206
+00:19:37,000 --> 00:19:41,000
+Czyli review, standardowe review.
+
+207
+00:19:41,000 --> 00:19:49,000
+Pattern review już znacie.
+
+208
+00:19:49,000 --> 00:19:55,000
+No i znów możemy coś dopisać do agents MD.
+
+209
+00:19:55,000 --> 00:20:05,000
+Czyli initialize HTTP clients in test setup.
+
+210
+00:20:05,000 --> 00:20:09,000
+So example in.
+
+211
+00:20:09,000 --> 00:20:13,000
+Czyli damy mu przykład, niech tak robi jak chcemy.
+
+212
+00:20:13,000 --> 00:20:17,000
+Zobaczmy czy jest lepiej.
+
+213
+00:20:17,000 --> 00:20:21,000
+O zobaczcie, mamy teraz before each'a.
+
+214
+00:20:21,000 --> 00:20:27,000
+Ivena tutaj nie potrzebujemy, tak samo tutaj.
+
+215
+00:20:27,000 --> 00:20:37,000
+Od razu możemy testować.
+
+216
+00:20:37,000 --> 00:20:45,000
+Dobra, tu mamy sprawdzenie errorów.
+
+217
+00:20:45,000 --> 00:20:49,000
+No fajnie, fajnie.
+
+218
+00:20:49,000 --> 00:20:56,000
+Tu ewentualnie można by jeszcze zmienić, że expect body.message.
+
+219
+00:20:56,000 --> 00:21:06,000
+To by on authorized taki detal trochę.
+
+220
+00:21:06,000 --> 00:21:10,000
+Jeszcze sprawdzę, że to przechodzi.
+
+221
+00:21:10,000 --> 00:21:12,000
+I mamy to.
+
+222
+00:21:12,000 --> 00:21:14,000
+Mamy to.
+
+223
+00:21:14,000 --> 00:21:17,000
+Także zrobiliśmy bardzo ważną rzecz.
+
+224
+00:21:17,000 --> 00:21:25,000
+Zrobiliśmy fixture'a, który umożliwia nam rozpoczęcie testów jako zalogowany użytkownik.
+
+225
+00:21:25,000 --> 00:21:28,000
+I ten fixture będzie naszym core'em.
+
+226
+00:21:28,000 --> 00:21:31,000
+Bardzo dużo będziemy z niego korzystać.
+
+227
+00:21:31,000 --> 00:21:38,000
+Także to jest też kod, który chciałbym żebyście pisali w pracy.
+
+228
+00:21:38,000 --> 00:21:42,000
+Bo to jest taki kod trochę regular plus.
+
+229
+00:21:42,000 --> 00:21:47,000
+To już jest robienie faktycznie framework'a, robienie czegoś co jest reużywalne.
+
+230
+00:21:47,000 --> 00:21:49,000
+Łatwego w użyciu.
+
+231
+00:21:49,000 --> 00:21:54,000
+Wystarczy to wstrzyknąć w definicji testu.
+
+232
+00:21:54,000 --> 00:21:59,000
+I możemy to wykorzystywać.
+
+233
+00:21:59,000 --> 00:22:05,000
+Także dziękuję za lekcję i w kolejnej zrobimy sobie czyszczenie danych testowych.
+
+234
+00:22:05,000 --> 00:22:08,000
+Później będziemy generować plan.
+
+235
+00:22:08,000 --> 00:22:13,000
+I zobaczycie, że ta praca zacznie się powoli skalować.
+
+236
+00:22:13,000 --> 00:22:17,000
+I ta inwestycja w kontekst engineering, inwestycja w dobre praktyki.
+
+237
+00:22:17,000 --> 00:22:21,000
+Jeszcze sobie zrobimy skill'e do tego wszystkiego.
+
+238
+00:22:21,000 --> 00:22:26,000
+I zobaczycie, że ta inwestycja zacznie powoli się zwracać.
+
+239
+00:22:26,000 --> 00:22:31,000
+Także idziemy na razie dosyć wolno, dosyć spokojnie.
+
+240
+00:22:31,000 --> 00:22:36,000
+Ale bardzo dbamy o jakość kodu.
+
+241
+00:22:36,000 --> 00:22:39,000
+I to się zwróci.
+
+242
+00:22:39,000 --> 00:22:42,000
+Obiecuję Wam, że się to zwróci.
+
+243
+00:22:42,000 --> 00:22:44,000
+I zobaczycie to już wkrótce.
+
+244
+00:22:44,000 --> 00:22:47,000
+Także dziękuję i zapraszam na kolejną lekcję.
+

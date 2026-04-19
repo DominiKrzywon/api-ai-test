@@ -1,0 +1,728 @@
+1
+00:00:00,001 --> 00:00:07,000
+Cześć, z tej strony Sławek i zapraszam Was na kolejną lekcję.
+
+2
+00:00:07,000 --> 00:00:13,000
+Tym razem temat będzie dość nieoczywisty, czyli formalizmy, czyli test plany.
+
+3
+00:00:13,000 --> 00:00:17,000
+Czyli coś co być może znacie z ISTQB.
+
+4
+00:00:17,000 --> 00:00:21,000
+Ogólnie test plany nieco wypadły z mody.
+
+5
+00:00:21,000 --> 00:00:27,000
+Kiedyś zawsze się pisało, jak pracowaliśmy w Waterfallu, zawsze się tworzyło formalny test plan.
+
+6
+00:00:27,000 --> 00:00:35,000
+Później przyszła era Agile i zaczęto kwestionować, czy faktycznie ten test plan warto tworzyć.
+
+7
+00:00:35,000 --> 00:00:40,000
+Głównym argumentem przeciw test planowi był czas.
+
+8
+00:00:40,000 --> 00:00:48,000
+Czyli czas, który jest od nas potrzebny na napisanie tego, zreviewowanie, określenie czy to jest wartościowe czy nie.
+
+9
+00:00:48,000 --> 00:00:58,000
+Ten argument czasowy moim zdaniem został przez AI w pewien sposób zmieniony.
+
+10
+00:00:58,000 --> 00:01:04,000
+Może nie powiem do końca, że zinwalidowany, jak to się ładnie mówi po polsku.
+
+11
+00:01:04,000 --> 00:01:13,000
+Tylko ten argument do mnie już nie trafia, bo w moim odczuciu tworzenie test planu stało się stosunkowo proste.
+
+12
+00:01:13,000 --> 00:01:19,000
+Stało się stosunkowo proste i chciałem Wam właśnie to pokazać.
+
+13
+00:01:19,000 --> 00:01:24,000
+Także zrobimy sobie test plan do API.
+
+14
+00:01:24,000 --> 00:01:30,000
+Taki test plan może być dosyć długi, więc pozwolę sobie posłużyć się chatem GPT.
+
+15
+00:01:30,000 --> 00:01:35,000
+Włączę myślenie, żeby to ładnie przeanalizował.
+
+16
+00:01:35,000 --> 00:01:41,000
+No i pamiętacie, że lubię sobie do chata pogadać, także pozwolę sobie włączyć dyktowanie.
+
+17
+00:01:41,000 --> 00:01:50,000
+Chciałbym, żebyś mi zrobił test plan, który jest trackowalny, który ma jasny status wszystkich endpointów.
+
+18
+00:01:50,000 --> 00:01:53,000
+Chciałem, żebyś trackował pokrycie.
+
+19
+00:01:53,000 --> 00:02:02,000
+I jeżeli chodzi o to, co mam do tej pory zrobione, to mam pokryty endpoint do logowania i rejestracji.
+
+20
+00:02:02,000 --> 00:02:11,000
+To są endpointy niezabezpieczone i mam też zrobiony jeden endpoint wymagający zalogowania się, czyli users.me.
+
+21
+00:02:11,000 --> 00:02:16,000
+Większość endpointów wymaga zalogowania się, dlatego zrobiłem też fixture'a.
+
+22
+00:02:16,000 --> 00:02:29,000
+I prośba, żebyśmy wygenerowały właśnie taki plan, najlepiej podzielony na fazy, żebym mógł taki plan dodać do projektu.
+
+23
+00:02:29,000 --> 00:02:34,000
+No i tak jak mówię, niech to będzie trackowalne, niech będą ładne statusy.
+
+24
+00:02:34,000 --> 00:02:40,000
+Jeśli chcesz, możesz dodać też emotki. Nie mam nic przeciwko.
+
+25
+00:02:40,000 --> 00:02:48,000
+Także zrób mi plan i wspomnij w planie jedną rzecz, że każdy endpoint powinien mieć osobny plik z testami.
+
+26
+00:02:48,000 --> 00:02:54,000
+Czyli jeżeli mamy puta i getta z tym samym url, no to niech to będą osobne pliki.
+
+27
+00:02:54,000 --> 00:02:59,000
+Zaznacz to wyraźnie w planie, żeby nie było niedopowiedzeń.
+
+28
+00:02:59,000 --> 00:03:06,000
+Dobra, dlaczego używam chata GPT?
+
+29
+00:03:06,000 --> 00:03:14,000
+W momencie, gdy tylko napiszę "wygeneruj plan" po angielsku, bo zapomniałem o tym wspomnieć.
+
+30
+00:03:14,000 --> 00:03:18,000
+I dlaczego używam chata GPT?
+
+31
+00:03:18,000 --> 00:03:26,000
+Używam chata GPT, bo to będzie być długi plan, więc chcę trochę przyoszczędzić.
+
+32
+00:03:26,000 --> 00:03:30,000
+Także taka trochę strategia cost savingu.
+
+33
+00:03:30,000 --> 00:03:36,000
+Też mam wrażenie, że te modele webowe często są nieco mocniejsze.
+
+34
+00:03:36,000 --> 00:03:42,000
+Także tak to widzę.
+
+35
+00:03:42,000 --> 00:03:50,000
+No i mamy taki plan. Ja wrzucę draft tego planu do projektu.
+
+36
+00:03:50,000 --> 00:03:56,000
+Czyli damy sobie w folderze L7, bo teraz jesteśmy w L7 taki właśnie test plan.
+
+37
+00:03:56,000 --> 00:04:04,000
+I będziemy sobie go kopiować i update'ować przy każdej lekcji.
+
+38
+00:04:04,000 --> 00:04:08,000
+Także na takim test planie będziemy pracować.
+
+39
+00:04:08,000 --> 00:04:18,000
+I tak, ja jeszcze poproszę kodeksa, żeby mi sformatował ładnie ten test plan.
+
+40
+00:04:18,000 --> 00:04:22,000
+Format the test plan nicely.
+
+41
+00:04:22,000 --> 00:04:32,000
+And perhaps you can take into account backend code.
+
+42
+00:04:32,000 --> 00:04:38,000
+It is available in testsecure backend.
+
+43
+00:04:38,000 --> 00:04:56,000
+Perhaps you can help order me endpoints by difficulty.
+
+44
+00:04:56,000 --> 00:05:04,000
+I wish to start with easiest.
+
+45
+00:05:04,000 --> 00:05:08,000
+Modify the plan now.
+
+46
+00:05:08,000 --> 00:05:14,000
+Dobra. Zobaczmy czy chat GPT jeszcze generuje.
+
+47
+00:05:14,000 --> 00:05:20,000
+Dobra, fajnie.
+
+48
+00:05:20,000 --> 00:05:30,000
+Jeszcze możemy chatowi, jeszcze możemy kodeksowi powiedzieć, żeby to trochę skrócił jeśli potrzeba.
+
+49
+00:05:30,000 --> 00:05:44,000
+Feel free to shorten, modify, extend it if you believe such extension is useful.
+
+50
+00:05:44,000 --> 00:05:50,000
+Dobra, także niech nam to ładnie sformatuje. Zresztą to chyba jest sformatowane, czy nie?
+
+51
+00:05:50,000 --> 00:05:54,000
+Nie, nie jest to ładnie sformatowane.
+
+52
+00:05:54,000 --> 00:05:58,000
+Także fajnie, żeby mi to sformatował.
+
+53
+00:05:58,000 --> 00:06:02,000
+Niech on to wszystko popoprawia.
+
+54
+00:06:02,000 --> 00:06:08,000
+Bo to co tutaj w czacie, to nie ma tego kontekstu backendowego.
+
+55
+00:06:08,000 --> 00:06:14,000
+Także chciałbym żeby właśnie kodeks to teraz ukodekstowił.
+
+56
+00:06:14,000 --> 00:06:24,000
+Tak zazwyczaj robię, że przez weba generuję sobie taki draft, później jeszcze kolejny agent mi to edytuje.
+
+57
+00:06:24,000 --> 00:06:28,000
+No i agent co zrobi?
+
+58
+00:06:28,000 --> 00:06:32,000
+Agent przeanalizuje kod backendowy, przeanalizuje co mamy w projekcie.
+
+59
+00:06:32,000 --> 00:06:42,000
+Jakby zrzuci to wszystko do swojej pamięci ukodekstowi, jak to ładnie często mówię.
+
+60
+00:06:42,000 --> 00:06:56,000
+I powinienem dostać coś co jest actionable po angielsku, czyli coś co jest możliwe do wykorzystania i podjęcia kolejnych akcji.
+
+61
+00:06:56,000 --> 00:07:04,000
+Czyli spodziewam się, że ten test plan powstanie w ten sposób, że on powie mi co powinienem robić dalej.
+
+62
+00:07:04,000 --> 00:07:24,000
+Czyli zobaczcie, wygenerujemy sobie plan i będziemy ten plan śledzić i będziemy w ten sposób widzieć też ile już zrobiliśmy, co nam jeszcze zostało, które endpointy są do pokrycia itd.
+
+63
+00:07:24,000 --> 00:07:28,000
+Więc to jest nasze zadanie.
+
+64
+00:07:28,000 --> 00:07:42,000
+To się wytnie, więc nic nie mówię.
+
+65
+00:07:42,000 --> 00:08:00,000
+Dobra, mamy już plan.
+
+66
+00:08:00,000 --> 00:08:04,000
+Także popatrzmy sobie teraz na ten plan.
+
+67
+00:08:04,000 --> 00:08:08,000
+Co nam to powstało?
+
+68
+00:08:08,000 --> 00:08:12,000
+L7, API test plan.
+
+69
+00:08:12,000 --> 00:08:24,000
+Dobra, czyli current baseline, working rules mamy, suggested file naming, difficulty scale.
+
+70
+00:08:24,000 --> 00:08:32,000
+I mamy podział na trudność.
+
+71
+00:08:32,000 --> 00:08:40,000
+Tu mamy endpoint matrix, mamy też test case rozpisane, zobaczcie, status kody.
+
+72
+00:08:40,000 --> 00:08:46,000
+I mamy nawet zobaczcie, fajny practical next step.
+
+73
+00:08:46,000 --> 00:08:52,000
+I też zachęcam Was, żeby ten plan był update'owany na bieżąco.
+
+74
+00:08:52,000 --> 00:08:58,000
+Czyli robimy coś i właśnie update'ujemy.
+
+75
+00:08:58,000 --> 00:09:06,000
+I może powiedzmy agentowi, żeby nam pokrył powiedzmy dwa kolejne endpointy.
+
+76
+00:09:06,000 --> 00:09:12,000
+I zobaczcie teraz jak stosunkowo łatwo nam iść dalej z pracą.
+
+77
+00:09:12,000 --> 00:09:16,000
+Mamy już przygotowane fixtury, mamy przygotowany projekt.
+
+78
+00:09:16,000 --> 00:09:24,000
+I właściwie jedyne co musimy zrobić to podać agentowi co trzeba zrobić.
+
+79
+00:09:24,000 --> 00:09:38,000
+I piszemy now cover these endpoints, apply practices from the project.
+
+80
+00:09:38,000 --> 00:09:42,000
+I to powinno wystarczyć, to powinno wystarczyć.
+
+81
+00:09:42,000 --> 00:09:52,000
+Być może Was to zaskakuje, ale wspomniałem o tym, że dojdziemy do momentu, gdzie możliwe jest przyspieszenie.
+
+82
+00:09:52,000 --> 00:10:00,000
+I to przyspieszenie teraz moim zdaniem się urzeczywistni.
+
+83
+00:10:00,000 --> 00:10:04,000
+Taką mam nadzieję.
+
+84
+00:10:04,000 --> 00:10:10,000
+Fajnie tutaj agent analizuje co to za endpointy.
+
+85
+00:10:10,000 --> 00:10:16,000
+Sprawdza też w kodzie serwera jak to wszystko działa.
+
+86
+00:10:16,000 --> 00:10:22,000
+Zobaczcie, że nawet takie sprawdzanie w kodzie serwera może wykryć potencjalne błędy.
+
+87
+00:10:22,000 --> 00:10:32,000
+Nawet jeżeli nie puścimy faktycznie requesta to agent może właśnie przez samoczytanie kodu wykryć błąd.
+
+88
+00:10:32,000 --> 00:10:38,000
+Dlatego Was bardzo zachęcam, żeby dać agentowi dostęp do kodu, który testuje.
+
+89
+00:10:38,000 --> 00:10:42,000
+Bo on może wykryć czasem coś, czego się nie spodziewamy.
+
+90
+00:10:42,000 --> 00:10:48,000
+Także to jest fajne wzmocnienie naszego testowania.
+
+91
+00:10:48,000 --> 00:10:52,000
+I stosunkowo tanie też.
+
+92
+00:10:52,000 --> 00:10:54,000
+Zależy jak drogie są tokeny.
+
+93
+00:10:54,000 --> 00:10:56,000
+Ale tanie jeśli chodzi o nasz czas.
+
+94
+00:10:56,000 --> 00:11:00,000
+A w sumie to nasz czas jest jednak najcenniejszy w tym wszystkim.
+
+95
+00:11:00,000 --> 00:11:04,000
+Dobra.
+
+96
+00:11:04,000 --> 00:11:08,000
+Dobra.
+
+97
+00:11:08,000 --> 00:11:10,000
+No i co?
+
+98
+00:11:10,000 --> 00:11:14,000
+I mamy to.
+
+99
+00:11:14,000 --> 00:11:20,000
+I ciekaw jestem jak z tym fixturem.
+
+100
+00:11:20,000 --> 00:11:30,000
+Ok, czyli backend usuwa tylko refresh tokeny, a tokeno nie inwaliduje.
+
+101
+00:11:30,000 --> 00:11:34,000
+To też potencjalnie jest błąd.
+
+102
+00:11:34,000 --> 00:11:38,000
+Możemy swoją drogą podążyć temat tego błędu.
+
+103
+00:11:38,000 --> 00:11:42,000
+Bo być może to jest błąd.
+
+104
+00:11:42,000 --> 00:11:46,000
+Zobaczcie co nam agent napisał.
+
+105
+00:11:46,000 --> 00:11:58,000
+Agent nam napisał, że clean up fixture can keep using the same access token after logout, because the backend logout only removes refresh token.
+
+106
+00:11:58,000 --> 00:12:00,000
+I pytanie czy to nie jest błąd.
+
+107
+00:12:00,000 --> 00:12:04,000
+Dopytamy się zaraz agenta o to.
+
+108
+00:12:04,000 --> 00:12:06,000
+Warto takim tropem podążyć.
+
+109
+00:12:06,000 --> 00:12:08,000
+Warto takim tropem podążyć.
+
+110
+00:12:08,000 --> 00:12:12,000
+Dobra.
+
+111
+00:12:12,000 --> 00:12:14,000
+Wszystko nam działa.
+
+112
+00:12:14,000 --> 00:12:18,000
+Także ja teraz zapytam agenta o ten trop.
+
+113
+00:12:18,000 --> 00:12:22,000
+Isn't that a bug?
+
+114
+00:12:22,000 --> 00:12:26,000
+Should I report that to the team?
+
+115
+00:12:26,000 --> 00:12:30,000
+It sounds strange a bit.
+
+116
+00:12:30,000 --> 00:12:34,000
+Dobra zapytamy się co agent o tym sądzi.
+
+117
+00:12:34,000 --> 00:12:42,000
+Dobra. Czyli refresh token został dodany do fixture.
+
+118
+00:12:42,000 --> 00:12:46,000
+Fajnie, nawet nie musieliśmy o to prosić.
+
+119
+00:12:46,000 --> 00:12:48,000
+Tu mamy trochę endpointów.
+
+120
+00:12:48,000 --> 00:12:50,000
+Mamy test plan.
+
+121
+00:12:50,000 --> 00:12:54,000
+Mamy testy na logout.
+
+122
+00:12:54,000 --> 00:12:58,000
+Mamy 400.
+
+123
+00:12:58,000 --> 00:13:10,000
+Jeżeli kiedy robimy logout to fajnie.
+
+124
+00:13:10,000 --> 00:13:16,000
+Znów taka brzydka asercja, czemu to tak jest robione.
+
+125
+00:13:16,000 --> 00:13:20,000
+Nie podoba mi się to.
+
+126
+00:13:20,000 --> 00:13:24,000
+Dobra refresh.
+
+127
+00:13:24,000 --> 00:13:28,000
+Ok, czyli sprawdzamy.
+
+128
+00:13:28,000 --> 00:13:40,000
+Znów to.
+
+129
+00:13:40,000 --> 00:13:44,000
+Dobra, nie wiem czy czegoś nie zepsułem.
+
+130
+00:13:44,000 --> 00:13:56,000
+Wali tu i refresh token.
+
+131
+00:13:56,000 --> 00:14:02,000
+Dobra odpalimy testy. Nie wiem czy czegoś nie zepsułem przez przypadek.
+
+132
+00:14:02,000 --> 00:14:06,000
+npx playwritetest.
+
+133
+00:14:06,000 --> 00:14:08,000
+Oby nie.
+
+134
+00:14:08,000 --> 00:14:10,000
+Mogłem coś zepsuć.
+
+135
+00:14:10,000 --> 00:14:12,000
+Tabuując w kursorze.
+
+136
+00:14:12,000 --> 00:14:16,000
+I tak chyba się stało niestety.
+
+137
+00:14:16,000 --> 00:14:18,000
+Nie, na szczęście nie.
+
+138
+00:14:18,000 --> 00:14:22,000
+Dobra, czyli zobaczmy jaki mamy cover.
+
+139
+00:14:22,000 --> 00:14:26,000
+Czyli odświeżamy token.
+
+140
+00:14:26,000 --> 00:14:32,000
+Sprawdzamy, że przy pustym tokenie dostajemy 400.
+
+141
+00:14:32,000 --> 00:14:38,000
+401 przy nieznanym tokenie.
+
+142
+00:14:38,000 --> 00:14:46,000
+I sprawdzamy, że drugi raz użycie tego samego tokenu jest rejektowane.
+
+143
+00:14:46,000 --> 00:14:48,000
+Fajnie.
+
+144
+00:14:48,000 --> 00:14:58,000
+A przy log out sprawdzamy, że faktycznie log out usuwa refresh token.
+
+145
+00:14:58,000 --> 00:15:08,000
+I sprawdzamy, że bez JWT i złym tokenie dostajemy 401.
+
+146
+00:15:08,000 --> 00:15:12,000
+To takie typowe testy na kopii w klej.
+
+147
+00:15:12,000 --> 00:15:14,000
+No i zobaczmy tego buga.
+
+148
+00:15:14,000 --> 00:15:28,000
+Ok, zobaczcie.
+
+149
+00:15:28,000 --> 00:15:32,000
+Agent nam fajnie sugeruje, że powinniśmy się zapytać w zespole.
+
+150
+00:15:32,000 --> 00:15:36,000
+I to jest spoko.
+
+151
+00:15:36,000 --> 00:15:46,000
+Jeżeli coś wzbudza nasz niepokój to dopytajmy się o to.
+
+152
+00:15:46,000 --> 00:15:48,000
+Sprawdźmy.
+
+153
+00:15:48,000 --> 00:15:52,000
+I to nie jest błąd.
+
+154
+00:15:52,000 --> 00:15:58,000
+Ja tutaj jestem też projektantem, więc jest to zamierzone.
+
+155
+00:15:58,000 --> 00:16:06,000
+Natomiast fajnie jest podążyć za taką rzeczą, która wzbudza nasz niepokój.
+
+156
+00:16:06,000 --> 00:16:12,000
+Dobra, jeszcze możemy poprosić agenta o review.
+
+157
+00:16:12,000 --> 00:16:16,000
+Now review the code.
+
+158
+00:16:16,000 --> 00:16:18,000
+Improve if needed.
+
+159
+00:16:18,000 --> 00:16:22,000
+Make it beautiful.
+
+160
+00:16:22,000 --> 00:16:26,000
+Dobra, agent niech sobie tutaj zreviewuje.
+
+161
+00:16:26,000 --> 00:16:28,000
+Tymczasem jeszcze dopiszę do agents.md.
+
+162
+00:16:28,000 --> 00:16:40,000
+Keep updating API test plan to reflect the current state of the API.
+
+163
+00:16:40,000 --> 00:16:48,000
+Each folder will have its own API test plan MD5.
+
+164
+00:16:48,000 --> 00:16:50,000
+Czyli takie rzeczy nieoczywiste też warto dodać.
+
+165
+00:16:50,000 --> 00:16:58,000
+I to w sumie tyle.
+
+166
+00:16:58,000 --> 00:17:04,000
+I to w sumie tyle, aż mi kamerka zadrżała z wrażenia.
+
+167
+00:17:04,000 --> 00:17:08,000
+Jeszcze mamy jakiś mały refaktor.
+
+168
+00:17:08,000 --> 00:17:12,000
+Także agent za nas pracuje ładnie.
+
+169
+00:17:12,000 --> 00:17:18,000
+Pięknie za nas pracuje.
+
+170
+00:17:18,000 --> 00:17:28,000
+Dobra, fajnie.
+
+171
+00:17:28,000 --> 00:17:32,000
+Czyli mamy trochę lepszą implementację fixtura.
+
+172
+00:17:32,000 --> 00:17:42,000
+Będziemy mieć relogging.
+
+173
+00:17:42,000 --> 00:17:44,000
+Czyli to jest bardziej resilient cleanup.
+
+174
+00:17:44,000 --> 00:17:50,000
+Agent nam zrobił tak, że próbujemy usunąć uzera.
+
+175
+00:17:50,000 --> 00:17:56,000
+Jeżeli się nie uda to próbujemy jeszcze raz.
+
+176
+00:17:56,000 --> 00:18:00,000
+Taki typowy resiliency hardening.
+
+177
+00:18:00,000 --> 00:18:08,000
+Dobra, fajnie, fajnie.
+
+178
+00:18:08,000 --> 00:18:12,000
+Czyli agent powoli przejmuje władzę nad naszym projektem.
+
+179
+00:18:12,000 --> 00:18:16,000
+Wiem, że mam kontrolę nad nim.
+
+180
+00:18:16,000 --> 00:18:24,000
+I powoli jesteśmy w stanie przyspieszyć naszą pracę.
+
+181
+00:18:24,000 --> 00:18:32,000
+Dobra, to tyle. Dziękuję i do usłyszenia.
+
+182
+00:18:32,000 --> 00:18:33,000
+Dziękuję.
+
