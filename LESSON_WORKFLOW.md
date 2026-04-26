@@ -2,6 +2,30 @@
 
 Each lesson folder is an independent project. A new lesson should start from the completed state of the previous lesson.
 
+## Lesson descriptions and images
+
+The lesson description files in `opisy_lekcji/` are maintained in the sibling repository `../visuals-ai-testers`.
+
+Use that repository as the single source of truth for:
+- `opis_lekcji.md`
+- `codex-podsumowanie-sesji.md`
+- transcripts and prompts
+- rendered lesson images in `opisy_lekcji/<lesson>/images/`
+
+This repository consumes those files as published course materials. After updating a lesson in `visuals-ai-testers`, sync it here with:
+
+```bash
+cd ../visuals-ai-testers
+./sync-opisy-do-ai-testers-api.sh
+```
+
+If you only want one lesson:
+
+```bash
+cd ../visuals-ai-testers
+./sync-opisy-do-ai-testers-api.sh l1-signin
+```
+
 ## Promote a Lesson
 
 When a lesson is finished and the next lesson should continue from it:

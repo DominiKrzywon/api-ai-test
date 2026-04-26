@@ -1,5 +1,7 @@
 # Lekcja 1: Testy API dla endpointu signin
 
+![Lekcja 1 — tytuł](images/l1-title.png)
+
 ## Cel lekcji
 
 Celem tej lekcji jest użycie agenta Codex do przygotowania pierwszego zestawu testów API w projekcie Playwright.
@@ -56,9 +58,25 @@ Dzięki temu Codex nie musiał zgadywać endpointu ani struktury requestu. Móg�
 
 ## Prompt wygenerowany przez ChatGPT
 
+![Prompt dla agenta](images/l1-prompt.png)
+
 Najpierw został przygotowany prompt po angielsku dla Codex. Prompt powstał w ChatGPT na podstawie polskiego opisu zadania.
 
 W promptcie znalazły się najważniejsze wymagania. To jest ważny element pracy z agentem: prompt nie mówi tylko "napisz testy", ale opisuje sposób pracy, kryteria jakości i oczekiwany wynik.
+
+![Dyktowanie jako źródło prompta](images/l1-dictation.png)
+
+W tej lekcji pojawia się też praktyczny motyw dyktowania polecenia. To nie jest tylko wygodna alternatywa dla klawiatury. Dyktowanie ma trzy konkretne zalety:
+
+- jest szybsze niż ręczne pisanie,
+- łatwiej pozwala przekazać bogatszy kontekst w jednej wypowiedzi,
+- dobrze nadaje się do zebrania surowych wymagań, które LLM może potem uporządkować.
+
+Przy mówieniu naturalnie dokładamy więcej niuansów: cel zadania, priorytety, ograniczenia, kolejność kroków, oczekiwany poziom jakości i rzeczy, których agent ma unikać. To wszystko zwiększa szansę, że agent nie zacznie zgadywać architektury ani zachowania endpointu.
+
+Jednocześnie na początku trzeba bardzo dbać o jakość takiej wypowiedzi. Agent bardzo często kopiuje strukturę prompta, kolejność kroków i standard precyzji bezpośrednio do implementacji. Jeżeli polecenie jest ogólne albo chaotyczne, podobny chaos łatwo pojawia się w wygenerowanym kodzie.
+
+W praktyce LLM świetnie sprawdza się też jako warstwa pośrednia: z dyktowanego, czasem chaotycznego opisu potrafi wygenerować znacznie lepszy prompt dla agenta. Może uporządkować wymagania, doprecyzować rezultat, ustawić kolejność pracy i zamienić luźne oczekiwania w instrukcję operacyjną.
 
 ## Eksploracja przez curl
 
@@ -75,6 +93,8 @@ Agent potwierdził:
 Codex zauważył też, że niektóre nieobsługiwane kształty requestu mogą zwracać `401`, ale główne testy oparł na scenariuszach zgodnych z dokumentacją endpointu.
 
 ## Implementacja testów
+
+![Struktura testów signin](images/l1-folder.png)
 
 Wygenerowany kod został podzielony na kilka części:
 
@@ -99,6 +119,23 @@ Wprowadzone poprawki:
 
 To pokazuje ważną praktykę: z agentem warto pracować iteracyjnie. Pierwszy wynik może być dobry, ale często da się go szybko uporządkować przez krótkie, konkretne uwagi.
 
+Tutaj lepiej pasuje analogia do few-shot promptingu. Po review zostaje w projekcie kod, który ma być czytelny, uporządkowany i rozszerzalny. Ten kod staje się później kontekstem dla kolejnych agentów. Jeżeli pierwsze testy są byle jakie, agent w następnych zadaniach będzie je traktował jak przykład do naśladowania. Jeżeli natomiast pierwsza struktura jest mocna, reviewed i sensownie podzielona, to działa jak zestaw dobrych przykładów wejściowych dla dalszej pracy.
+
+## Dodatkowy wniosek z lekcji
+
+Warto zapamiętać jeszcze jedną rzecz:
+
+- dyktowanie przyspiesza pracę, ale wymaga precyzji,
+- dyktowanie pozwala łatwiej przekazać bogatszy kontekst niż krótka, pisana komenda,
+- LLM może uporządkować surowe wymagania i wygenerować z nich lepszy prompt dla agenta,
+- agent często kopiuje standard prompta do kodu,
+- na początku szczególnie warto pilnować jakości instrukcji,
+- reviewed kod z pierwszej iteracji staje się przykładem dla kolejnych agentów.
+
 ## Materiały dodatkowe
 
 - [Playwright, API testing](https://playwright.dev/docs/api-testing)
+- [OpenAI Academy: Prompting fundamentals](https://openai.com/academy/prompting/)
+- [OpenAI Academy: Using voice](https://academy.openai.com/public/clubs/work-users-ynjqu/resources/using-voice)
+- [OpenAI Help: How do I create a good prompt for an AI model?](https://help.openai.com/en/articles/4936848-how-do-i-create-a-good-prompt)
+- [OpenAI Help: Prompt management in Playground](https://help.openai.com/en/articles/9824968)

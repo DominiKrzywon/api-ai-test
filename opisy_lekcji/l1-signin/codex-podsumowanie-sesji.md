@@ -73,6 +73,36 @@ what curl exploration confirmed,
 and the final test run result.
 ```
 
+## Co wynika z jakości prompta?
+
+W tej sesji dobrze widać, że jakość polecenia ma bardzo duże znaczenie już na samym początku pracy z agentem.
+
+Autor lekcji dyktował wymagania głosowo, a potem wkleił gotowy prompt do Codex. To wygodne, ale wymaga precyzji, bo agent bardzo często kopiuje:
+
+- kolejność kroków,
+- poziom szczegółowości,
+- standard jakości,
+- sposób organizacji pracy.
+
+Samo dyktowanie daje też konkretne korzyści:
+
+- jest szybsze niż ręczne pisanie,
+- łatwiej pozwala przekazać bogatszy kontekst,
+- pomaga uchwycić naturalny tok myślenia: cel, ograniczenia, wyjątki i priorytety.
+
+To ważne, bo agent kodujący działa lepiej wtedy, gdy dostaje nie tylko sam cel, ale też logikę dojścia do rozwiązania.
+
+Jeżeli prompt mówi:
+
+- najpierw przeczytaj dokumentację,
+- potem sprawdź endpoint przez `curl`,
+- potem usuń starterowe testy UI,
+- a dopiero potem wygeneruj kod,
+
+to agent ma dużą tendencję do wykonania właśnie takiego workflow.
+
+LLM jest tu też bardzo dobrym narzędziem pośrednim. Z surowego, mówionego opisu potrafi wygenerować znacznie lepszy prompt dla agenta: uporządkować wymagania, doprecyzować ograniczenia, nazwać oczekiwane deliverables i zamienić ogólną intencję w instrukcję operacyjną.
+
 ## Co sprawdził Codex przed implementacją?
 
 Codex najpierw zebrał kontekst z projektu:
@@ -146,6 +176,10 @@ Po pierwszej wersji kodu wykonano review i doprecyzowano strukturę:
 - kod pomocniczy został przeniesiony do folderu `support`,
 - testy zostały zostawione w katalogu `tests/api/users`.
 
+Ten etap review jest szczególnie ważny, bo pierwsza wersja testów bardzo łatwo staje się wzorcem dla kolejnych zadań. Gdy później agent dostaje następny endpoint do przetestowania, czyta istniejący kod i traktuje go jako przykład tego, jak projekt powinien wyglądać.
+
+Właśnie tutaj dobrze działa analogia do few-shot promptingu. Nie chodzi o samo dyktowanie, tylko o to, że reviewed kod z pierwszej iteracji działa jak zestaw przykładów dla następnych agentów. Jeżeli zostawimy słabą strukturę, duplikację i przypadkowe decyzje, agent będzie to powielał. Jeżeli dopracujemy pierwszy slice projektu, to kolejne generacje zwykle podążają za tym standardem.
+
 ## Wynik testów
 
 Po implementacji Codex uruchomił testy i doprowadził je do stanu przechodzącego.
@@ -158,3 +192,12 @@ Po tej sesji projekt miał działające testy API dla logowania:
 - endpoint signin został wcześniej sprawdzony przez `curl`,
 - kod testów został podzielony na klienta API, konfigurację, typy, asercje i specyfikację,
 - testy były uporządkowane według kodów odpowiedzi.
+
+Dodatkowy wniosek z tej lekcji:
+
+- dyktowanie przyspiesza pracę,
+- pomaga przekazać bogatszy kontekst niż krótka komenda tekstowa,
+- LLM może zamienić taki surowy opis w lepszy prompt dla agenta,
+- reviewed kod z pierwszej iteracji staje się przykładem dla kolejnych agentów,
+- ale nadal trzeba pilnować jakości i precyzji,
+- bo agent bardzo często kopiuje sposób sformułowania prompta do kodu i do całego workflow.
