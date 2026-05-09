@@ -1,5 +1,7 @@
 # Lekcja 2: Dotenv i bezpieczniejsze credentiale
 
+![Lekcja 2 — tytuł](images/l2-title.png)
+
 ## Cel lekcji
 
 Celem tej lekcji jest usunięcie danych logowania z kodu i zastąpienie ich konfiguracją opartą o zmienne środowiskowe.
@@ -41,6 +43,8 @@ To jest dobry moment na kolejną lekcję, bo pokazuje realny problem jakościowy
 
 ## Pattern 1: konsultacja z agentem
 
+![Najpierw discovery z agentem](images/l2-pair-programming.png)
+
 W tej lekcji nie zaczynamy od polecenia "zaimplementuj".
 
 Najpierw pytamy agenta:
@@ -59,6 +63,8 @@ W praktyce wygląda to tak:
 3. Pytamy o opcje.
 4. Prosimy o rekomendację.
 5. Dopiero po wyborze rozwiązania prosimy o implementację.
+
+![Discovery, decyzja, dopiero kod](images/l2-prompt.png)
 
 ## Wybrane rozwiązanie
 
@@ -81,21 +87,26 @@ To jest dobry kompromis dla projektu szkoleniowego:
 
 W większych projektach można użyć CI/CD secrets albo secret managera. W tej lekcji chcemy jednak pattern, który kursant może łatwo zrozumieć i uruchomić lokalnie.
 
-## Co zmieniło się między `l2` i `l3`?
+## Co zmieniło się w kodzie?
 
-Folder `l3` jest kolejnym inkrementem po `l2`.
+W tej sesji zmiana dotyczyła nie tylko jednego miejsca w konfiguracji. Agent musiał dotknąć kilku plików, bo `.env` flow ma sens dopiero wtedy, gdy jest spójny z testami, dokumentacją i lokalnym uruchomieniem.
 
-Najważniejsze różnice:
+Najważniejsze elementy zmiany:
 
-- dodano `l3/.env.example`,
+- dodano `.env.example`,
 - dodano `dotenv` do `package.json`,
 - `playwright.config.ts` ładuje `.env` i `.env.local`,
 - `support/config.ts` wymaga `API_LOGIN_USERNAME` i `API_LOGIN_PASSWORD`,
+- `tests/api/users/signin.spec.ts` korzysta z credentiali przez `validLoginCredentials`,
 - `README.md` opisuje konfigurację lokalnego `.env`.
 
-W `l2` credentiale miały fallbacki w kodzie.
+To ważne, bo test także jest częścią zmiany. W scenariuszu `200` oczekiwany `username` nie powinien być ukrytym stringiem oderwanym od konfiguracji. Test powinien korzystać z tego samego źródła danych, które podajemy do requestu.
 
-W `l3` brakujące credentiale powodują jasny błąd:
+![Zmiany w L2](images/l2-folder.png)
+
+Przed zmianą credentiale miały fallbacki w kodzie.
+
+Po zmianie brakujące credentiale powodują jasny błąd:
 
 ```text
 Missing required environment variable: API_LOGIN_USERNAME
@@ -143,6 +154,8 @@ Fail fast jest szczególnie ważny przy testach API, bo błędna konfiguracja mo
 
 ## Pattern 2: review zmian przez agenta
 
+![AI-generated code zawsze przechodzi review](images/l2-review.png)
+
 Po implementacji prosimy agenta o review:
 
 ```text
@@ -160,6 +173,15 @@ Agent może sprawdzić:
 - czy testy przechodzą.
 
 Warto robić taki review przed commitem, szczególnie gdy zmiana dotyczy konfiguracji i sekretów.
+
+## Dodatkowy wniosek z lekcji
+
+![Dwa nowe patterny pracy z AI](images/l2-recap.png)
+
+W tej lekcji najważniejsze są dwa patterny pracy z AI:
+
+- przed implementacją robimy discovery: dyskutujemy z agentem o opcjach i dobrych praktykach,
+- po implementacji robimy review: prosimy agenta o sprawdzenie diffu, uproszczenia i ryzyka.
 
 ## Źródła
 
