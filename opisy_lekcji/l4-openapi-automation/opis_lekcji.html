@@ -1,0 +1,408 @@
+<h2 lid='ait2api1s01l06' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 4: Automatyzacja testów OpenAPI i Swagger UI</h2>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
+<strong>Prompty użyte w Codex</strong>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+Pierwszy prompt dotyczył analizy podejścia przed implementacją:
+
+Napisz test API w Playwright, który:
+
+Wysyła GET /v3/api-docs.
+Sprawdza, że status odpowiedzi to 200.
+Sprawdza, że odpowiedź jest JSON-em.
+Parsuje body odpowiedzi jako JSON.
+Sprawdza, że pole openapi istnieje i zaczyna się od 3..
+Sprawdza, że info.title istnieje.
+Sprawdza, że paths[&quot;/api/v1/users/signin&quot;] istnieje.
+Sprawdza, że paths[&quot;/api/v1/users/password/forgot&quot;] istnieje.
+Sprawdza, że endpointy chronione deklarują bearerAuth.
+Sprawdza, że endpointy publiczne, takie jak signin i forgot password, nie wymagają bearerAuth.
+This is unique project which has weird structure, see README.md. Work in l4. I wish to automated such tests. How would you approach it? Analyse the project and tell me how to do it in best way. Use English
+
+Następnie użytkownik poprosił o formalny plan:
+
+Formalise this approach in some kind of formal implementation-plan.md I wish tor eview it first?
+
+Po akceptacji planu użytkownik zlecił implementację:
+
+Now implement it
+
+Po implementacji użytkownik poprosił o review i refaktoryzację:
+
+Now perform code review, feels like we can split this part of the code for short methods...
+
+Na końcu dodano rozszerzenie:
+
+Opcjonalne rozszerzenie
+Dodaj osobny smoke test dla Swagger UI:
+
+GET /swagger-ui/index.html
+
+Sprawdź, że:
+
+status HTTP to 200,
+odpowiedź jest HTML-em,
+body odpowiedzi zawiera Swagger UI. Automate this test as well. This is UI so just check that it is html returning 200
+</pre>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Cel lekcji</h4>
+
+Celem tej lekcji jest zamiana zadania z poprzedniego modułu w realne, utrzymywalne testy API.
+
+Pracujemy na dwóch publicznych endpointach dokumentacyjnych:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+GET /v3/api-docs
+GET /swagger-ui/index.html
+</pre>
+
+Lekcja pokazuje dwa ważne patterny pracy z agentem:
+
+<ul>
+<li>nie zaczynamy od implementacji, tylko od wymagań i analizy podejścia,</li>
+<li>formalizujemy plan w <code>implementation-plan.md</code>, zanim pozwolimy agentowi pisać kod.</li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
+
+<ul>
+<li><a href="implementation-plan.md" target="_blank" rel="noopener">implementation-plan.md</a></li>
+<li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Co było punktem startowym?</h4>
+
+Punktem startowym był folder <code>l4</code>, w którym mieliśmy już:
+
+<ul>
+<li>testy <code>signin</code> i <code>signup</code>,</li>
+<li>wspólne asercje HTTP,</li>
+<li>konfigurację Playwright pod testy API,</li>
+<li>publiczny kontrakt OpenAPI w <code>api-docs.json</code>,</li>
+<li>zadanie z poprzedniej lekcji opisujące, co warto sprawdzać w <code>GET /v3/api-docs</code>.</li>
+</ul>
+
+Zamiast kopiować całe rozwiązanie albo zbyt dokładnie prowadzić agenta za rękę, w lekcji startujemy tylko od wymagań. To jest celowe: agent ma dostać wystarczający kontekst, ale nie gotową odpowiedź.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Pattern 1: najpierw podejście, potem kod</h4>
+
+W tej lekcji nie piszemy od razu:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+implement it
+</pre>
+
+Najpierw prosimy agenta, żeby przeanalizował projekt i zaproponował najlepsze podejście.
+
+To ma kilka zalet:
+
+<ul>
+<li>agent musi przeczytać istniejący kod i strukturę projektu,</li>
+<li>agent sam odkrywa, jakie helpery już istnieją,</li>
+<li>możemy ocenić, czy jego pomysł jest sensowny, zanim zacznie edytować pliki,</li>
+<li>łatwiej wychwycić, czy proponuje zbyt dużą logikę bezpośrednio w teście.</li>
+</ul>
+
+To jest bardzo praktyczny pattern pracy z AI: najpierw rozmowa o rozwiązaniu, potem dopiero implementacja.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego publiczna dokumentacja też zasługuje na testy?</h4>
+
+<code>GET /v3/api-docs</code> nie jest &quot;biznesowym&quot; endpointem w takim sensie jak <code>signin</code> czy <code>signup</code>, ale nadal ma dużą wartość testową.
+
+Jeśli ten endpoint przestanie działać albo zacznie zwracać zły format:
+
+<ul>
+<li>Swagger może przestać działać,</li>
+<li>integracje oparte o kontrakt mogą się posypać,</li>
+<li>zespół może stracić szybki wgląd w aktualne API,</li>
+<li>dokumentacja przestaje być wiarygodna.</li>
+</ul>
+
+W praktyce dokumentacja OpenAPI jest częścią kontraktu systemu. Dlatego warto ją potraktować jak coś, co również podlega automatycznej weryfikacji.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Pattern 2: plan implementacji przed zmianą</h4>
+
+Po pierwszej analizie prosimy agenta o sformalizowanie podejścia w pliku:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+implementation-plan.md
+</pre>
+
+To jest pattern, który bardzo dobrze sprawdza się w pracy z agentami:
+
+<ol>
+<li>agent najpierw myśli nad rozwiązaniem,</li>
+<li>zapisuje strukturę plików i odpowiedzialności,</li>
+<li>człowiek reviewuje plan,</li>
+<li>dopiero potem zlecamy implementację.</li>
+</ol>
+
+Dzięki temu łatwiej utrzymać kontrolę nad kodem i uniknąć sytuacji, w której agent od razu wytwarza działające, ale trudne do utrzymania rozwiązanie.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jakie testy powstały?</h4>
+
+W tej lekcji powstały dwa osobne testy.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'><code>GET /v3/api-docs</code></h4>
+
+Test sprawdza:
+
+<ul>
+<li>status <code>200</code>,</li>
+<li>JSON w <code>content-type</code>,</li>
+<li>możliwość sparsowania body,</li>
+<li>obecność pola <code>openapi</code>,</li>
+<li>obecność <code>info.title</code>,</li>
+<li>obecność kluczowych ścieżek publicznych,</li>
+<li>deklarację <code>bearerAuth</code> dla endpointów chronionych,</li>
+<li>brak <code>bearerAuth</code> dla endpointów publicznych.</li>
+</ul>
+
+To nie jest test całego dokumentu linia po linii. To świadomie dobrany zestaw asercji, który daje wysoką wartość przy relatywnie niskim koszcie utrzymania.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'><code>GET /swagger-ui/index.html</code></h4>
+
+To osobny smoke test, który sprawdza:
+
+<ul>
+<li>status <code>200</code>,</li>
+<li>HTML w <code>content-type</code>.</li>
+</ul>
+
+Ważna decyzja z lekcji: nie uruchamiamy przeglądarki i nie robimy pełnego testu UI Swaggera. Sprawdzamy tylko, czy strona dokumentacji jest dostępna jako HTML. To wystarczy dla lekkiego smoke testu.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jakość struktury ma znaczenie</h4>
+
+W pierwszym podejściu agent chciał upchnąć zbyt dużo logiki bezpośrednio w teście. To częsta sytuacja przy pracy z AI.
+
+W review doprowadzamy do podziału na:
+
+<ul>
+<li>czytanie dokumentu OpenAPI,</li>
+<li>asercje OpenAPI,</li>
+<li>jawne oczekiwania kontraktowe,</li>
+<li>krótki scenariusz testowy.</li>
+</ul>
+
+To jest ważne, bo testy API szybko stają się projektem samym w sobie. Jeśli wszystko zostanie w jednym pliku spec, kolejne lekcje będą coraz trudniejsze do rozwijania.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego to jest ważne?</h4>
+
+Ta lekcja pokazuje, że agent nie musi być tylko &quot;maszyną do generowania testów&quot;.
+
+Może być użyty jako:
+
+<ul>
+<li>partner do analizy rozwiązania,</li>
+<li>autor draftu planu implementacji,</li>
+<li>wykonawca po zatwierdzeniu planu,</li>
+<li>obiekt review, którego kod nadal czytamy i porządkujemy.</li>
+</ul>
+
+To jest dojrzały sposób pracy z AI. Szczególnie wtedy, gdy testujemy coś pozornie prostego, ale chcemy to zrobić w sposób, który będzie sensowny także za kilka kolejnych lekcji.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła</h4>
+
+<ul>
+<li><a href="https://playwright.dev/docs/api-testing" target="_blank" rel="noopener">Playwright, API testing</a></li>
+<li><a href="https://playwright.dev/docs/test-fixtures" target="_blank" rel="noopener">Playwright, Fixtures</a></li>
+<li><a href="https://spec.openapis.org/oas/latest.html" target="_blank" rel="noopener">OpenAPI Specification</a></li>
+<li><a href="https://swagger.io/tools/swagger-ui/" target="_blank" rel="noopener">Swagger UI documentation</a></li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Plan implementacji</h4>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Cel</h4>
+
+Dodać w <code>l4</code> testy API w Playwright, które sprawdzają publiczną dokumentację OpenAPI oraz podstawową dostępność Swagger UI.
+
+Zakres automatyzacji:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+GET /v3/api-docs
+GET /swagger-ui/index.html
+</pre>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Punkt startowy</h4>
+
+Folder <code>l4</code> jest osobnym projektem Playwright.
+
+Konfiguracja <code>l4/playwright.config.ts</code> zawiera już:
+
+<ul>
+<li>katalog testów <code>./tests</code>,</li>
+<li><code>baseURL</code> ustawiane przez <code>API_BASE_URL</code> albo domyślnie <code>https://awesome.byst.re</code>,</li>
+<li>nagłówek <code>Accept: application/json</code>,</li>
+<li>projekt testowy <code>api</code>.</li>
+</ul>
+
+Istniejące testy stosują:
+
+<ul>
+<li>grupowanie po endpointach,</li>
+<li>grupowanie po kodach odpowiedzi,</li>
+<li>komentarze <code>given</code>, <code>when</code>, <code>then</code>,</li>
+<li>wspólne asercje HTTP w <code>support/assertions/http.ts</code>.</li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Potwierdzenie endpointa przed implementacją</h4>
+
+Przed napisaniem testu sprawdzono live endpoint:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+GET https://awesome.byst.re/v3/api-docs
+</pre>
+
+Wynik:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+status: 200
+content-type: application/json
+body: poprawny JSON
+openapi: 3.1.0
+info.title: JWT Authentication API
+</pre>
+
+Potwierdzono też:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+paths[&quot;/api/v1/users/signin&quot;] istnieje
+paths[&quot;/api/v1/users/password/forgot&quot;] istnieje
+
+GET /api/v1/users/me deklaruje bearerAuth
+GET /api/v1/users deklaruje bearerAuth
+GET /api/v1/cart deklaruje bearerAuth
+GET /api/v1/orders deklaruje bearerAuth
+
+POST /api/v1/users/signin nie wymaga bearerAuth
+POST /api/v1/users/password/forgot nie wymaga bearerAuth
+</pre>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Struktura plików</h4>
+
+Docelowa struktura:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+l4/
+  support/
+    assertions/
+      http.ts
+    openapi/
+      expected-api-contract.ts
+      openapi-assertions.ts
+      openapi-document.ts
+  tests/
+    api/
+      openapi/
+        api-docs.spec.ts
+        swagger-ui.spec.ts
+</pre>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Podział odpowiedzialności</h4>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'><code>openapi-document.ts</code></h4>
+
+Niskopoziomowe typy i funkcje do czytania dokumentu OpenAPI:
+
+<ul>
+<li>typy <code>OpenApiDocument</code>, <code>OpenApiEndpoint</code>, <code>OpenApiOperation</code>,</li>
+<li>pobieranie operacji po metodzie i ścieżce,</li>
+<li>sprawdzanie istnienia ścieżki,</li>
+<li>sprawdzanie, czy operacja efektywnie wymaga danego schematu security.</li>
+</ul>
+
+Security powinno być liczone zgodnie z OpenAPI:
+
+<ol>
+<li>najpierw <code>operation.security</code>,</li>
+<li>jeśli go nie ma, fallback do <code>root security</code>.</li>
+</ol>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'><code>expected-api-contract.ts</code></h4>
+
+Projektowe oczekiwania kontraktowe:
+
+<ul>
+<li>nazwa schematu <code>bearerAuth</code>,</li>
+<li>publiczne ścieżki,</li>
+<li>endpointy chronione,</li>
+<li>endpointy publiczne.</li>
+</ul>
+
+Te dane są jawne, bo dokument OpenAPI jest przedmiotem testu. Nie należy automatycznie wnioskować oczekiwań z tego samego dokumentu.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'><code>openapi-assertions.ts</code></h4>
+
+Czytelne asercje Playwright:
+
+<ul>
+<li>metadane OpenAPI,</li>
+<li>obecność wymaganych ścieżek,</li>
+<li>wymaganie <code>bearerAuth</code> dla endpointów chronionych,</li>
+<li>brak <code>bearerAuth</code> dla endpointów publicznych.</li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'><code>http.ts</code></h4>
+
+Rozszerzenie istniejących asercji HTTP o:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+expectHtmlResponse
+</pre>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Test <code>GET /v3/api-docs</code></h4>
+
+Test powinien sprawdzać:
+
+<ol>
+<li>status <code>200</code>,</li>
+<li>JSON w <code>content-type</code>,</li>
+<li>możliwość sparsowania body jako JSON,</li>
+<li><code>openapi</code> zaczyna się od <code>3.</code>,</li>
+<li><code>info.title</code> istnieje,</li>
+<li>wymagane ścieżki publiczne istnieją,</li>
+<li>endpointy chronione wymagają <code>bearerAuth</code>,</li>
+<li>endpointy publiczne nie wymagają <code>bearerAuth</code>.</li>
+</ol>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Test <code>GET /swagger-ui/index.html</code></h4>
+
+Osobny smoke test powinien sprawdzać:
+
+<ol>
+<li>status <code>200</code>,</li>
+<li>HTML w <code>content-type</code>.</li>
+</ol>
+
+Nie trzeba uruchamiać przeglądarki ani testować UI wizualnie. To smoke test dostępności dokumentacji HTML.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Weryfikacja</h4>
+
+Najpierw uruchomić nowe testy:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+cd l4
+npx playwright test tests/api/openapi/api-docs.spec.ts
+npx playwright test tests/api/openapi/swagger-ui.spec.ts
+</pre>
+
+Po ich przejściu uruchomić pełny zestaw:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+cd l4
+npm test
+</pre>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Oczekiwany efekt</h4>
+
+Po implementacji projekt powinien mieć automatyczne pokrycie:
+
+<ul>
+<li>dostępności dokumentu OpenAPI,</li>
+<li>poprawnego typu odpowiedzi JSON,</li>
+<li>podstawowych metadanych OpenAPI,</li>
+<li>obecności kluczowych publicznych ścieżek,</li>
+<li>deklaracji <code>bearerAuth</code> dla endpointów chronionych,</li>
+<li>braku <code>bearerAuth</code> dla endpointów publicznych,</li>
+<li>dostępności Swagger UI jako HTML.</li>
+</ul>

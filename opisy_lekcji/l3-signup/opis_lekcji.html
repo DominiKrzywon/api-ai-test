@@ -1,0 +1,265 @@
+<h2 lid='ait2api1s01l04' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 3: Testy API dla endpointu signup</h2>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
+<strong>Prompty użyte w Codex</strong>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+I wish to cover /users/signup tests now. Before I start please perform some exploratory tests, see README.md and api-docs.json on how to perform them
+
+where there any bugs?
+
+I’m working on API tests in a Playwright project. I want to cover the registration endpoint with tests. You have access to the API docs, so check the request schemas there. You also understand what response codes can be returned, so verify that as well based on the docs. For registration, make sure the test data is random. Use Faker.js. Create a high-quality test data generator in the Generators folder. The generator should be well written, produce realistic random data, and support users from different countries because this is an international application. Create the registration tests as well. Run the tests and make sure they pass. I’ll review everything afterwards.
+
+Do we enforce that username is at least 4 chars?
+
+Rename Generators folder to generators
+
+rename generators to generator
+
+Rename the method to generatorUser, not signup const user = UserGenerator.signupUser();
+
+generateUser
+
+do not cleanup the user yet
+
+ok, update docs
+</pre>
+
+<strong>Obraz:</strong> Lekcja 3 — tytuł
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Cel lekcji</h4>
+
+Celem tej lekcji jest przygotowanie testów API dla rejestracji użytkownika.
+
+Pracujemy na endpointcie:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+POST /api/v1/users/signup
+</pre>
+
+Lekcja pokazuje kolejny praktyczny pattern pracy z agentem:
+
+<ul>
+<li>najpierw prosimy agenta o eksplorację endpointa,</li>
+<li>potem pytamy, czy podczas eksploracji znalazł błędy,</li>
+<li>dopiero później prosimy o implementację testów,</li>
+<li>po wygenerowaniu kodu robimy review,</li>
+<li>poprawiamy nazwy, strukturę i nadmiarowe zachowania agenta,</li>
+<li>na końcu uruchamiamy testy.</li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
+
+<ul>
+<li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Co było punktem startowym?</h4>
+
+Punktem startowym był folder <code>l3</code>.
+
+Na początku lekcji projekt miał już:
+
+<ul>
+<li>testy API dla <code>POST /api/v1/users/signin</code>,</li>
+<li>klienta HTTP,</li>
+<li>typy requestów i response&#39;ów,</li>
+<li>wspólne asercje HTTP,</li>
+<li>konfigurację opartą o <code>.env</code>,</li>
+<li>działające testy logowania.</li>
+</ul>
+
+Przed pracą trzeba było odtworzyć lokalny <code>.env</code>, ponieważ prawdziwy plik <code>.env</code> nie jest commitowany do repozytorium. Warto też pamiętać, że jeśli używamy własnych credentiali zamiast danych szkoleniowych, test logowania może wymagać aktualizacji oczekiwanych danych profilu.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Pattern: najpierw eksploracja, potem implementacja</h4>
+
+<strong>Obraz:</strong> Najpierw eksploracja endpointa
+
+W tej lekcji nie zaczynamy od prompta &quot;napisz testy&quot;.
+
+Najpierw prosimy agenta, żeby sprawdził endpoint rejestracji eksploracyjnie:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+I wish to cover /users/signup tests now. Before I start please perform some exploratory tests, see README.md and api-docs.json on how to perform them
+</pre>
+
+To wykorzystuje wcześniejszy context engineering. Agent ma już w projekcie README i dokumentację API, więc może sam znaleźć endpoint, request schema, kody odpowiedzi i przykłady uruchomienia zapytań.
+
+Po eksploracji warto zadać krótkie pytanie:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+where there any bugs?
+</pre>
+
+W tej sesji agent nie znalazł blokujących błędów produktu. Dopiero wtedy przechodzimy do implementacji testów.
+
+<strong>Obraz:</strong> Prompt dla agenta
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego rejestracja wymaga losowych danych?</h4>
+
+Signin można testować na stałym użytkowniku, ale signup działa inaczej.
+
+Rejestracja tworzy nowego użytkownika, więc używanie stałych danych szybko prowadziłoby do konfliktów:
+
+<ul>
+<li>username może być już zajęty,</li>
+<li>email może być już zajęty,</li>
+<li>test może przechodzić tylko raz,</li>
+<li>kolejne uruchomienie może zwracać <code>400</code> zamiast <code>201</code>.</li>
+</ul>
+
+Dlatego w tej lekcji prosimy agenta o generator danych testowych i użycie Faker.js.
+
+Generator powinien tworzyć dane:
+
+<ul>
+<li>losowe,</li>
+<li>realistyczne,</li>
+<li>zgodne ze schematem API,</li>
+<li>wystarczająco unikalne,</li>
+<li>możliwe do nadpisania w konkretnych testach negatywnych.</li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Faker.js i generator użytkowników</h4>
+
+<strong>Obraz:</strong> Generator danych testowych
+
+W lekcji pojawia się nowy element projektu: generator użytkowników.
+
+Zamiast tworzyć payload rejestracji ręcznie w każdym teście, wydzielamy generator:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+generator/user-generator.ts
+</pre>
+
+Generator odpowiada za przygotowanie poprawnego <code>SignupRequest</code>. Dzięki temu testy mogą skupiać się na scenariuszu, a nie na szczegółach budowania danych.
+
+Ważny detal z lekcji: jeśli agent dodaje nową bibliotekę, warto zweryfikować ją samodzielnie. W tym przypadku sprawdzamy Faker.js i jego wersję w npm. To dobry nawyk przy pracy z agentami, bo agent może dobrać zależność poprawnie, ale nadal warto świadomie zaakceptować nową bibliotekę w projekcie.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jakość nazw i struktury</h4>
+
+Po pierwszej implementacji agent stworzył folder z nazwą zaczynającą się wielką literą. W projekcie JavaScript/TypeScript taki pattern wyglądał niespójnie, więc został poprawiony.
+
+Finalnie używamy folderu:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+generator
+</pre>
+
+Poprawiona została też nazwa metody generatora.
+
+Nazwa w stylu <code>signupUser</code> sugeruje, że metoda wykonuje rejestrację. To nie jest prawda: metoda tylko generuje dane użytkownika.
+
+Lepsza nazwa to:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+generateUser
+</pre>
+
+To jest ważny przykład review kodu wygenerowanego przez agenta. Kod może działać, ale nadal warto poprawić nazwy, bo nazwy budują zrozumienie projektu.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Nadgorliwość agenta</h4>
+
+Agent dodał cleanup utworzonego użytkownika. To technicznie może mieć sens, ale w tej lekcji było zbyt wcześnie na taki poziom złożoności.
+
+Na tym etapie usuwamy cleanup, żeby test był prostszy i łatwiejszy do omówienia.
+
+To jest ważny pattern pracy z AI:
+
+<ul>
+<li>agent często chce zrobić &quot;więcej&quot;,</li>
+<li>nie każde &quot;więcej&quot; jest lepsze,</li>
+<li>czasem warto uprościć rozwiązanie,</li>
+<li>szczególnie w projekcie szkoleniowym.</li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jakie testy powstały?</h4>
+
+Testy zostały ułożone według kodów odpowiedzi.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'><code>201</code></h4>
+
+Pozytywny test rejestruje losowego użytkownika i sprawdza:
+
+<ul>
+<li>status <code>201</code>,</li>
+<li>brak cache&#39;owania,</li>
+<li>pustą odpowiedź,</li>
+<li>opcjonalnie: czy nowo utworzony użytkownik może się zalogować.</li>
+</ul>
+
+Logowanie po rejestracji jest dodatkowym potwierdzeniem, że konto działa. Nie trzeba jednak ponownie szczegółowo sprawdzać całej odpowiedzi logowania, bo ten zakres był już testowany w lekcji o signin.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'><code>400</code></h4>
+
+Negatywne testy sprawdzają między innymi:
+
+<ul>
+<li>zajęty username,</li>
+<li>zajęty email,</li>
+<li>dane niespełniające schematu rejestracji.</li>
+</ul>
+
+Dla zajętego emaila lepszym rozwiązaniem było dodanie znanego emaila użytkownika do konfiguracji, zamiast wykonywać dodatkowe logowanie tylko po to, żeby go odczytać.
+
+To pokazuje ważną zasadę: test powinien robić tylko tyle setupu, ile naprawdę potrzebuje.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Given, when, then</h4>
+
+W testach zachowujemy czytelny układ:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+given - przygotowanie danych
+when  - wykonywana akcja
+then  - asercje
+</pre>
+
+Ten pattern był już obecny wcześniej i agent zastosował go również w testach rejestracji. To dobry znak: kolejne lekcje budują spójny styl projektu.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Review po implementacji</h4>
+
+<strong>Obraz:</strong> Review kodu wygenerowanego przez agenta
+
+Po wygenerowaniu kodu robimy review razem z agentem.
+
+W tej lekcji review dotyczyło między innymi:
+
+<ul>
+<li>nazw folderów,</li>
+<li>nazw metod,</li>
+<li>tego, czy cleanup jest potrzebny,</li>
+<li>tego, czy dane testowe są tworzone w dobrym miejscu,</li>
+<li>tego, czy dodatkowe logowanie w testach jest potrzebne,</li>
+<li>tego, czy testy są uporządkowane i czytelne.</li>
+</ul>
+
+Na końcu uruchamiamy testy i dopiero wtedy uznajemy zmianę za gotową.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego to jest ważne?</h4>
+
+<strong>Obraz:</strong> Workflow lekcji
+
+Ta lekcja pokazuje, że praca z agentem nie polega tylko na wygenerowaniu kodu.
+
+Dobry workflow wygląda tak:
+
+<ol>
+<li>Dajemy agentowi kontekst.</li>
+<li>Prosimy o eksplorację.</li>
+<li>Dopytujemy o obserwacje i potencjalne bugi.</li>
+<li>Prosimy o implementację.</li>
+<li>Czytamy kod.</li>
+<li>Poprawiamy nazwy, strukturę i nadmiarowe elementy.</li>
+<li>Uruchamiamy testy.</li>
+<li>Robimy review przed commitem.</li>
+</ol>
+
+To jest szczególnie ważne przy testach API, bo testy szybko stają się dokumentacją zachowania systemu. Jeśli generator, klient API i asercje są dobrze wydzielone, projekt łatwiej rozwijać w kolejnych lekcjach.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła</h4>
+
+<ul>
+<li><a href="https://playwright.dev/docs/api-testing" target="_blank" rel="noopener">Playwright, API testing</a></li>
+<li><a href="https://fakerjs.dev/guide/" target="_blank" rel="noopener">Faker, Getting Started</a></li>
+<li><a href="https://fakerjs.dev/guide/localization" target="_blank" rel="noopener">Faker, Localization</a></li>
+<li><a href="https://martinfowler.com/articles/reduce-friction-ai/" target="_blank" rel="noopener">Martin Fowler, Patterns for Reducing Friction in AI-Assisted Development</a></li>
+</ul>

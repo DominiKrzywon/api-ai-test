@@ -1,0 +1,220 @@
+<h2 lid='ait2api1s01l09' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 7: Test plan, refresh token i logout</h2>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
+<strong>Prompty użyte w Codex</strong>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+Użytkownik najpierw poprosił o uporządkowanie planu testów i uwzględnienie backendu:
+
+l7/api-test-plan.md Format the test plan nicely and perhaps you can take into account backend code (it is available in ../test-secure-backend). Perhaps you can help order me endpoints by difficulty. I wish to start with easiest. Modify the plan now. Feel free to shorten/modify/extend it if you believe such extension is useful
+
+Następnie zlecił implementację dwóch endpointów:
+
+POST /api/v1/users/refresh
+POST /api/v1/users/logout. Now cover these endpoints, apply practices from the project
+
+Po implementacji użytkownik zapytał o zachowanie logout:
+
+I’m going to update the auth client and shared auth types first, then add separate specs for refresh and logout. The cleanup fixture can keep using the access token after logout
+  because the backend logout only removes refresh tokens. - isn&#39;t that a bug? Should I report that to the team? It sounds strange a bit
+
+Na końcu użytkownik poprosił o review i wygładzenie kodu:
+
+Now review the code, improve if needed, make it beautiful
+</pre>
+<strong>chatgpt-prompt.txt</strong>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+Chciałbym, żebyś mi zrobił test plan, który jest trackowalny, który ma jasny status wszystkich endpointów. Chciałem, żebyś trackował pokrycie i jeżeli chodzi o to, co mam do tej pory zrobione, to mam pokryty endpoint do logowania i rejestracji. To są endpointy niezabezpieczone i mam też zrobiony jeden endpoint wymagający zalogowania się, czyli users me. Większość endpointów wymaga zalogowania się, dlatego zrobiłem też fixture. I prośba, żebyś mi wygenerował właśnie taki plan, najlepiej podzielony na fazy, żebym mógł taki plan dodać do projektu. No i tak jak mówię, niech to będzie trackowalne, niech będą ładne statusy. Jeśli chcesz, możesz dodać też emotki. Nie mam nic przeciwko. Także zrób mi plan i wspomnij w planie jedną rzecz, że każdy endpoint powinien mieć osobny plik z testami. Czyli jeżeli mamy puta i getta na z tym samym URL-em, no to niech to będą osobne pliki, zaznacz to wyraźnie w planie, żeby nie było niedopowiedzeń. Wygeneruj plan po angielsku teraz. Mention that api-docs.json were attached
+</pre>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Cel lekcji</h4>
+
+Celem tej lekcji są tak naprawdę dwa powiązane tematy:
+
+<ul>
+<li>uporządkowanie dalszej pracy przez test plan API,</li>
+<li>pokrycie testami endpointów sesyjnych:</li>
+</ul>
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+POST /api/v1/users/refresh
+POST /api/v1/users/logout
+</pre>
+
+Lekcja pokazuje, że AI nie służy tylko do generowania pojedynczych testów. Może też pomóc uporządkować roadmapę, status pokrycia i kolejność dalszych działań.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
+
+<ul>
+<li><a href="chatgpt-prompt.txt" target="_blank" rel="noopener">chatgpt-prompt.txt</a></li>
+<li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Co było punktem startowym?</h4>
+
+Punktem startowym był folder <code>l7</code>, w którym mieliśmy już:
+
+<ul>
+<li>testy <code>signin</code> i <code>signup</code>,</li>
+<li>test <code>users/me</code>,</li>
+<li>fixture zalogowanego użytkownika,</li>
+<li>cleanup danych testowych,</li>
+<li>testy OpenAPI i Swagger UI.</li>
+</ul>
+
+Projekt był już na etapie, w którym pojedyncze testy przestają wystarczać. Potrzebujemy też widzieć:
+
+<ul>
+<li>co mamy już pokryte,</li>
+<li>co jeszcze zostało,</li>
+<li>które endpointy są łatwiejsze,</li>
+<li>które wymagają głębszego wejścia w backend i autoryzację.</li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Pattern 1: test plan wraca dzięki AI</h4>
+
+W lekcji pojawia się temat, który wielu osobom kojarzy się z bardziej formalnym testowaniem: test plan.
+
+Tradycyjnie test plany bywały krytykowane za koszt czasowy. Trzeba było je napisać, utrzymać, reviewować i aktualizować.
+
+W tym workflow ten argument staje się słabszy, bo draft planu może przygotować AI. Człowiek nie traci czasu na pisanie wszystkiego od zera, tylko:
+
+<ul>
+<li>formułuje oczekiwania,</li>
+<li>reviewuje wynik,</li>
+<li>poprawia i doprecyzowuje plan,</li>
+<li>aktualizuje go przy kolejnych lekcjach.</li>
+</ul>
+
+To jest ważna zmiana: AI obniża koszt formalizacji pracy, więc niektóre praktyki, które wcześniej wydawały się za ciężkie, znów stają się opłacalne.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego plan musi być trackowalny?</h4>
+
+W tej lekcji plan nie ma być tylko ładnym dokumentem.
+
+Ma być narzędziem pracy, które:
+
+<ul>
+<li>pokazuje status endpointów,</li>
+<li>pomaga decydować, co robić dalej,</li>
+<li>rozdziela pracę na fazy,</li>
+<li>podpowiada kolejność od łatwiejszych do trudniejszych,</li>
+<li>przypomina zasady projektu, na przykład że każdy endpoint ma mieć osobny plik testowy.</li>
+</ul>
+
+To jest bardzo dobry pattern dla większego zestawu testów API. W pewnym momencie nie wystarczy już &quot;mieć coś w głowie&quot;. Potrzebny jest artefakt, do którego można wracać i który można kopiować do kolejnych lekcji.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Pattern 2: hybrydowy workflow z różnymi modelami</h4>
+
+W materiale pojawia się też praktyczny workflow:
+
+<ul>
+<li>draft długiego planu może powstać w narzędziu webowym,</li>
+<li>potem inny agent, już w repozytorium, porządkuje go z uwzględnieniem realnego kodu i backendu.</li>
+</ul>
+
+To jest sensowny pattern cost savingu i pracy wieloetapowej:
+
+<ul>
+<li>jeden model generuje szkic,</li>
+<li>drugi model osadza go w konkretnym projekcie,</li>
+<li>człowiek zachowuje kontrolę nad wynikiem.</li>
+</ul>
+
+Nie chodzi tu o &quot;wybór najlepszego modelu raz na zawsze&quot;, tylko o praktyczne wykorzystanie mocnych stron różnych narzędzi.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Refresh token jako osobny kontrakt</h4>
+
+Po uporządkowaniu planu przechodzimy do testów endpointu:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+POST /api/v1/users/refresh
+</pre>
+
+To ważny moment, bo pojawia się drugi rodzaj tokena: <code>refreshToken</code>.
+
+Testy sprawdzają nie tylko pozytywny scenariusz, ale też zachowania kontraktowe:
+
+<ul>
+<li>poprawne odświeżenie tokenu,</li>
+<li>walidację pustego refresh tokena,</li>
+<li>odrzucenie nieznanego tokena,</li>
+<li>odrzucenie starego tokena po rotacji.</li>
+</ul>
+
+To pokazuje, że testy API nie muszą kończyć się na &quot;czy działa happy path&quot;. Warto sprawdzać też zasady sesji i rotacji, bo to właśnie one często niosą największe ryzyka bezpieczeństwa i regresji.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Logout i granica odpowiedzialności testu</h4>
+
+Drugim endpointem jest:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+POST /api/v1/users/logout
+</pre>
+
+Tutaj lekcja robi się szczególnie ciekawa, bo pojawia się pytanie:
+
+czy logout powinien natychmiast unieważniać także access token?
+
+Na pierwszy rzut oka mogłoby się wydawać, że tak. Ale po analizie backendu i zachowania aplikacji okazuje się, że system działa w modelu stateless JWT:
+
+<ul>
+<li>logout usuwa refresh tokeny,</li>
+<li>access token może pozostać ważny aż do wygaśnięcia,</li>
+<li>natychmiastowe unieważnianie access tokenów wymagałoby dodatkowego mechanizmu po stronie serwera.</li>
+</ul>
+
+To bardzo ważna lekcja testerska. Nie każdy zaskakujący detal jest od razu bugiem. Czasem to po prostu decyzja architektoniczna, którą trzeba potwierdzić z zespołem i jasno udokumentować.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Test kontraktu, a nie test domysłów</h4>
+
+Jednym z najważniejszych wniosków tej lekcji jest rozróżnienie:
+
+<ul>
+<li>testujemy potwierdzony kontrakt,</li>
+<li>nie testujemy własnych domysłów o tym, jak system &quot;powinien&quot; działać.</li>
+</ul>
+
+Dlatego test <code>logout</code> skupia się na tym, co jest realnie potwierdzone:
+
+<ul>
+<li>endpoint działa,</li>
+<li>brak JWT daje <code>401</code>,</li>
+<li>błędny JWT daje <code>401</code>,</li>
+<li>refresh token staje się nieważny po logout.</li>
+</ul>
+
+Z kolei zachowanie access tokena po logout nie zostaje zakodowane jako twarde wymaganie, dopóki zespół tego jednoznacznie nie potwierdzi.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Fixture też musi być ostrożny</h4>
+
+W review poprawiono również cleanup fixture, żeby nie opierał się bezwarunkowo na założeniu, że access token po logout zawsze będzie działał.
+
+To dobra praktyka. Kod wspólny powinien być odporny na niejednoznaczności kontraktu i nie powinien utrwalać założeń, których nie mamy potwierdzonych.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego to jest ważne?</h4>
+
+Ta lekcja pokazuje dwa poziomy dojrzałości projektu testowego.
+
+Pierwszy poziom to same testy endpointów.
+
+Drugi poziom to:
+
+<ul>
+<li>planowanie pokrycia,</li>
+<li>śledzenie statusu,</li>
+<li>praca z backendem jako źródłem prawdy,</li>
+<li>odróżnianie kontraktu od implementacyjnych szczegółów,</li>
+<li>aktualizowanie wspólnego artefaktu, takiego jak <code>api-test-plan.md</code>.</li>
+</ul>
+
+To właśnie na tym etapie automatyzacja zaczyna przypominać świadomie rozwijany produkt, a nie zbiór przypadkowych testów.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła</h4>
+
+<ul>
+<li><a href="https://playwright.dev/docs/api-testing" target="_blank" rel="noopener">Playwright, API testing</a></li>
+<li><a href="https://playwright.dev/docs/test-fixtures" target="_blank" rel="noopener">Playwright, Fixtures</a></li>
+<li><a href="https://jwt.io/introduction" target="_blank" rel="noopener">JWT Introduction</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP, REST Security Cheat Sheet</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP, Session Management Cheat Sheet</a></li>
+</ul>

@@ -1,0 +1,403 @@
+<h2 lid='ait2api1s01l07' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 5: Fixture zalogowanego użytkownika</h2>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
+<strong>Prompty użyte w Codex</strong>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+Użytkownik najpierw poprosił o eksplorację JWT:
+
+api-docs.json Explore how jwt flow works within an app using curl. Tell me if token returned by login requests indeed works for endpoints requiring security auth. Do an assessment on how jwt is implemented within app. Does it work as expected? I.e. as provided by docs
+
+Następnie poprosił o plan:
+
+I wish to create reusable fixture which would first register a new user and then login it. The fixture should return generated user details (see l5/generator/user-generator.ts ) and jwt token which would be required for future tests. As a start cover /users/me endpoint. Create implementation-plan.md for this feature, I wish to review it first
+
+Po review planu użytkownik zaakceptował kierunek i doprecyzował zakres:
+
+Ok, I like it except probably part. Check api-docs.json or explore live app for actual app behaviour. Now implement it, run it, make sure tests pass, cover 200 and 401 (both invalid and missing token) and summarise your findings
+
+Po implementacji użytkownik zlecił refaktoryzację testu:
+
+initialize client in beforeEach, just like l5/tests/api. Move this to separate method assertGetMeResponse const body = (await response.json()) as UserResponse;
+      expect(body).toMatchObject({
+        username: authenticatedUser.user.username,
+        email: authenticatedUser.user.email,
+        firstName: authenticatedUser.user.firstName,
+        lastName: authenticatedUser.user.lastName,
+        roles: [&#39;ROLE_CLIENT&#39;],
+      });
+      expect(body.id).toEqual(expect.any(Number));
+
+Na końcu użytkownik poprosił o materiały lekcyjne i utworzenie kolejnego folderu:
+
+$lesson-docs-pl create lesson description (do not create opis-lekcji as we have no transcript yet). Once done follow the pattern from LESSON_WORKFLOW.md and create l6
+</pre>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Cel lekcji</h4>
+
+Celem tej lekcji jest przygotowanie reużywalnego fixture Playwright dla testów endpointów wymagających zalogowania.
+
+Punktem wejścia jest standardowy flow JWT:
+
+<ol>
+<li>użytkownik się rejestruje,</li>
+<li>użytkownik się loguje,</li>
+<li>aplikacja zwraca token JWT,</li>
+<li>token trafia do nagłówka <code>Authorization: Bearer ...</code>,</li>
+<li>dopiero wtedy można odpytywać endpointy chronione.</li>
+</ol>
+
+W tej lekcji budujemy pod to mały framework testowy i zaczynamy od endpointu:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+GET /api/v1/users/me
+</pre>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
+
+<ul>
+<li><a href="implementation-plan.md" target="_blank" rel="noopener">implementation-plan.md</a></li>
+<li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Co było punktem startowym?</h4>
+
+Punktem startowym był folder <code>l5</code>, w którym były już:
+
+<ul>
+<li>testy <code>signin</code> i <code>signup</code>,</li>
+<li>generator użytkowników,</li>
+<li>klient auth,</li>
+<li>konfiguracja przez <code>.env</code>,</li>
+<li>testy OpenAPI i Swagger UI.</li>
+</ul>
+
+Brakowało jednak wspólnego mechanizmu dla endpointów wymagających JWT. Bez takiego mechanizmu każdy kolejny test musiałby ręcznie:
+
+<ul>
+<li>tworzyć użytkownika,</li>
+<li>logować go,</li>
+<li>wyciągać token,</li>
+<li>przygotowywać dane do asercji.</li>
+</ul>
+
+To szybko prowadziłoby do duplikacji i chaotycznego setupu.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Pattern 1: najpierw eksploracja JWT</h4>
+
+Zanim prosimy agenta o implementację fixture, najpierw każemy mu sprawdzić, jak naprawdę działa JWT flow w aplikacji.
+
+To jest bardzo ważny krok. Sam fakt, że <code>api-docs.json</code> deklaruje security, nie oznacza jeszcze, że wszystko działa dokładnie tak samo na żywym środowisku.
+
+W tej lekcji agent potwierdza, że:
+
+<ul>
+<li>login rzeczywiście zwraca token JWT,</li>
+<li>token ma poprawny format,</li>
+<li>token działa na endpointach wymagających autoryzacji,</li>
+<li>brak tokena daje <code>401</code>,</li>
+<li>błędny token też daje <code>401</code>, ale z innym komunikatem.</li>
+</ul>
+
+To daje nam dwa zyski naraz:
+
+<ul>
+<li>sprawdzamy produkt,</li>
+<li>agent sam dociąga sobie kontekst przed implementacją.</li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego fixture jest tu tak ważny?</h4>
+
+Fixture w Playwright pozwala wstrzykiwać do testu przygotowany stan.
+
+Do tej pory korzystaliśmy głównie z wbudowanych fixture, takich jak:
+
+<ul>
+<li><code>request</code>,</li>
+<li><code>page</code> w projektach UI.</li>
+</ul>
+
+W tej lekcji tworzymy własny fixture projektowy, który zwraca:
+
+<ul>
+<li>dane świeżo utworzonego użytkownika,</li>
+<li>token JWT gotowy do użycia w kolejnych testach.</li>
+</ul>
+
+To jest bardzo ważny fragment frameworku testowego, bo będzie używany przez wiele kolejnych speców. Właśnie dlatego warto podejść do niego ostrożnie, iteracyjnie i z review.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Pattern 2: ważny kod najpierw planujemy</h4>
+
+Ponieważ fixture staje się elementem &quot;core&quot; naszego testowego frameworku, nie przechodzimy od razu do implementacji.
+
+Najpierw:
+
+<ul>
+<li>prosimy agenta o eksplorację,</li>
+<li>prosimy o ocenę zachowania JWT,</li>
+<li>tworzymy <code>implementation-plan.md</code>,</li>
+<li>reviewujemy plan,</li>
+<li>dopiero potem zlecamy implementację.</li>
+</ul>
+
+To bardzo dobry pattern przy kodzie, który później będzie wykorzystywany w wielu miejscach. Im bardziej centralny element systemu, tym bardziej opłaca się spędzić chwilę na analizie przed pisaniem.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak działa fixture?</h4>
+
+Fixture przygotowuje użytkownika per test:
+
+<ol>
+<li>generuje dane użytkownika,</li>
+<li>wykonuje <code>signup</code>,</li>
+<li>wykonuje <code>signin</code>,</li>
+<li>waliduje odpowiedź logowania,</li>
+<li>zwraca do testu użytkownika i JWT.</li>
+</ol>
+
+To daje testom prosty interfejs:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+authenticatedUser.user
+authenticatedUser.token
+</pre>
+
+Dzięki temu test scenariusza może skupić się na tym, co sprawdza endpoint, zamiast za każdym razem budować cały setup autoryzacji od zera.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Pierwszy endpoint chroniony: <code>/users/me</code></h4>
+
+Na początku pokrywamy:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+GET /api/v1/users/me
+</pre>
+
+Testy są uporządkowane według kodów odpowiedzi:
+
+<ul>
+<li><code>200</code> dla poprawnego JWT,</li>
+<li><code>401</code> dla braku tokena,</li>
+<li><code>401</code> dla błędnego tokena.</li>
+</ul>
+
+To jest ważne, bo endpoint nie ma sensownego <code>400</code> ani <code>404</code> wynikającego z parametrów czy body. Nie tworzymy sztucznych scenariuszy tylko po to, żeby mieć więcej przypadków.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Review i dopasowanie do stylu projektu</h4>
+
+Po pierwszej implementacji kod został jeszcze dopracowany.
+
+Najważniejsze poprawki:
+
+<ul>
+<li><code>UsersClient</code> został inicjalizowany w <code>beforeEach</code>,</li>
+<li>asercje odpowiedzi <code>200</code> zostały wydzielone do osobnej metody.</li>
+</ul>
+
+To pokazuje ważny pattern: agent może dostarczyć działające rozwiązanie, ale my nadal dbamy o lokalny styl projektu i o to, żeby testy były czytelne.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego to jest ważne?</h4>
+
+Ta lekcja buduje fundament pod całą dalszą część projektu.
+
+Gdy mamy fixture zalogowanego użytkownika:
+
+<ul>
+<li>łatwiej pisać testy endpointów chronionych,</li>
+<li>testy stają się krótsze,</li>
+<li>setup jest spójny,</li>
+<li>łatwiej utrzymać porządek przy kolejnych lekcjach.</li>
+</ul>
+
+To jest też dobry przykład pracy z AI przy ważnym kodzie infrastrukturalnym: dużo eksploracji, plan, implementacja, refaktoryzacja i dopiero potem uznanie zmiany za gotową.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła</h4>
+
+<ul>
+<li><a href="https://playwright.dev/docs/test-fixtures" target="_blank" rel="noopener">Playwright, Fixtures</a></li>
+<li><a href="https://playwright.dev/docs/api-testing" target="_blank" rel="noopener">Playwright, API testing</a></li>
+<li><a href="https://jwt.io/introduction" target="_blank" rel="noopener">JWT Introduction</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc6750" target="_blank" rel="noopener">RFC 6750, Bearer Token Usage</a></li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Plan implementacji</h4>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Cel</h4>
+
+Dodać w <code>l5</code> reużywalny fixture Playwright, który przygotowuje świeżego użytkownika do testów endpointów wymagających JWT.
+
+Fixture ma:
+
+<ul>
+<li>wygenerować dane użytkownika przez <code>UserGenerator.generateUser()</code>,</li>
+<li>zarejestrować użytkownika przez <code>POST /api/v1/users/signup</code>,</li>
+<li>zalogować tego samego użytkownika przez <code>POST /api/v1/users/signin</code>,</li>
+<li>zwrócić dane wygenerowanego użytkownika oraz token JWT,</li>
+<li>posłużyć jako start do pokrycia <code>GET /api/v1/users/me</code>.</li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Punkt startowy</h4>
+
+Folder <code>l5</code> zawierał już:
+
+<ul>
+<li>generator użytkowników w <code>generator/user-generator.ts</code>,</li>
+<li>klienta auth z metodami <code>signUp()</code> i <code>signIn()</code>,</li>
+<li>typy dla loginu i rejestracji,</li>
+<li>testy <code>signin</code>, <code>signup</code>, OpenAPI i Swagger UI,</li>
+<li>wspólne asercje HTTP.</li>
+</ul>
+
+Brakowało wspólnego mechanizmu przygotowania użytkownika zalogowanego dla testów wymagających <code>Authorization: Bearer &lt;token&gt;</code>.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Sprawdzenie zachowania API</h4>
+
+Przed implementacją sprawdzono dokumentację i live API dla:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+GET /api/v1/users/me
+</pre>
+
+<code>api-docs.json</code> deklaruje:
+
+<ul>
+<li><code>security: bearerAuth</code>,</li>
+<li>odpowiedź <code>200</code> dla poprawnego JWT,</li>
+<li>odpowiedź <code>401</code> dla braku lub niepoprawnej autoryzacji.</li>
+</ul>
+
+Live API pokazało dwie różne odpowiedzi <code>401</code>:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+{ &quot;message&quot;: &quot;Unauthorized&quot; }
+</pre>
+
+dla braku tokena oraz:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+{ &quot;message&quot;: &quot;Invalid or expired token&quot; }
+</pre>
+
+dla niepoprawnego tokena Bearer.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Planowane pliki</h4>
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+l5/fixtures/authenticated-user.ts
+l5/httpclients/users-client.ts
+l5/types/users.ts
+l5/tests/api/users/me.spec.ts
+</pre>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Fixture</h4>
+
+<code>authenticated-user.ts</code> powinien rozszerzać bazowy <code>test</code> z Playwrighta.
+
+Docelowy typ:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+interface AuthenticatedUser {
+  user: SignupRequest;
+  token: string;
+}
+</pre>
+
+Fixture powinien:
+
+<ol>
+<li>utworzyć <code>AuthClient</code>,</li>
+<li>wygenerować użytkownika,</li>
+<li>wykonać signup,</li>
+<li>sprawdzić <code>201</code>,</li>
+<li>wykonać signin,</li>
+<li>sprawdzić <code>200</code>,</li>
+<li>sparsować <code>LoginResponse</code>,</li>
+<li>zwrócić <code>{ user, token }</code>.</li>
+</ol>
+
+Scope fixture: testowy, nie workerowy.
+
+Uzasadnienie:
+
+<ul>
+<li>każdy test ma niezależnego użytkownika,</li>
+<li><code>fullyParallel: true</code> nie powoduje współdzielenia stanu,</li>
+<li>przyszłe testy mogą mutować dane użytkownika bez wpływu na inne testy.</li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Klient <code>UsersClient</code></h4>
+
+Nowy klient ma obsłużyć początkowo tylko <code>GET /api/v1/users/me</code>.
+
+Metody:
+
+<ul>
+<li><code>getMe(token)</code> dla poprawnego JWT,</li>
+<li><code>getMeWithoutAuth()</code> dla braku nagłówka <code>Authorization</code>,</li>
+<li><code>getMeWithInvalidToken()</code> dla niepoprawnego Bearer tokena.</li>
+</ul>
+
+Oddzielne metody dla przypadków negatywnych są celowo jawne: test od razu pokazuje, jaki wariant autoryzacji sprawdza.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Testy <code>/users/me</code></h4>
+
+Testy powinny być ułożone według kodów odpowiedzi:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+200
+401
+</pre>
+
+Nie dodajemy sztucznych przypadków <code>400</code> ani <code>404</code>, bo endpoint <code>/users/me</code> nie ma sensownego parametru ani body, które uzasadniałyby takie scenariusze.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'><code>200</code></h4>
+
+Scenariusz:
+
+<ul>
+<li>given: fixture przygotowuje użytkownika i JWT,</li>
+<li>when: test wywołuje <code>GET /api/v1/users/me</code> z tokenem,</li>
+<li>then: odpowiedź ma status <code>200</code>, JSON, no-store cache oraz dane zgodne z wygenerowanym użytkownikiem.</li>
+</ul>
+
+Asercje body powinny być wydzielone do metody pomocniczej <code>assertGetMeResponse</code>.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'><code>401</code></h4>
+
+Scenariusze:
+
+<ul>
+<li>brak tokena zwraca <code>401</code> i <code>message: Unauthorized</code>,</li>
+<li>niepoprawny token zwraca <code>401</code> i <code>message: Invalid or expired token</code>.</li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Korekta po review</h4>
+
+Po implementacji użytkownik poprosił o:
+
+<ul>
+<li>inicjalizację <code>UsersClient</code> w <code>beforeEach</code>, tak jak w istniejących testach <code>l5/tests/api</code>,</li>
+<li>wydzielenie asercji odpowiedzi <code>GET /users/me</code> do osobnej metody <code>assertGetMeResponse</code>.</li>
+</ul>
+
+Te korekty zostały uwzględnione w finalnym kodzie.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Weryfikacja</h4>
+
+Najpierw należy uruchomić nowy test:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+cd l5
+npm test -- tests/api/users/me.spec.ts
+</pre>
+
+Po jego przejściu należy uruchomić pełny zestaw:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+cd l5
+npm test
+</pre>
+
+Oczekiwany wynik:
+
+<ul>
+<li>spec <code>/users/me</code> przechodzi,</li>
+<li>pełny suite <code>l5</code> przechodzi bez regresji.</li>
+</ul>

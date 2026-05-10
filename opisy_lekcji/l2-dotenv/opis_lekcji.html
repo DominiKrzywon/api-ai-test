@@ -1,0 +1,239 @@
+<h2 lid='ait2api1s01l03' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 2: Dotenv i bezpieczniejsze credentiale</h2>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
+<strong>Prompty użyte w Codex</strong>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+l2/support/config.ts I have crentials harcoded in the repo   username: process.env.API_LOGIN_USERNAME ?? &#39;slaweczek&#39;,
+  password: process.env.API_LOGIN_PASSWORD ?? &#39;slaweczek&#39;,. What are playwright best practices how to store them securely? What options do we have? What is your recommendation?
+
+Ok, implement .env flow, install dotenev, etc.
+
+Analyse current git diff changes, is it safe to commit them? Perform a code review. Can things be simplified?
+</pre>
+
+<strong>Obraz:</strong> Lekcja 2 — tytuł
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Cel lekcji</h4>
+
+Celem tej lekcji jest usunięcie danych logowania z kodu i zastąpienie ich konfiguracją opartą o zmienne środowiskowe.
+
+W poprzednim inkremencie testy API dla signin działały, ale credentiale nadal były zapisane jako fallback w kodzie. W tej lekcji zmieniamy ten pattern na bezpieczniejszy:
+
+<ul>
+<li>realne wartości trafiają do lokalnego <code>.env</code>,</li>
+<li>repo zawiera tylko <code>.env.example</code>,</li>
+<li>testy wymagają zmiennych środowiskowych,</li>
+<li>brakujące zmienne powodują czytelny błąd,</li>
+<li>Playwright ładuje <code>.env</code> przez <code>dotenv</code>.</li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
+
+<ul>
+<li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Co było punktem startowym?</h4>
+
+Punktem startowym był stan z poprzedniej lekcji przeniesiony z <code>l1</code> do <code>l2</code>.
+
+W <code>l2</code> mieliśmy już:
+
+<ul>
+<li>testy API dla <code>POST /api/v1/users/signin</code>,</li>
+<li>klienta HTTP,</li>
+<li>typy,</li>
+<li>config,</li>
+<li>wspólne asercje,</li>
+<li>działające testy.</li>
+</ul>
+
+Problem był w <code>l2/support/config.ts</code>: dane logowania były nadal obecne w kodzie jako fallback.
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+username: process.env.API_LOGIN_USERNAME ?? &#39;slaweczek&#39;,
+password: process.env.API_LOGIN_PASSWORD ?? &#39;slaweczek&#39;,
+</pre>
+
+To jest dobry moment na kolejną lekcję, bo pokazuje realny problem jakościowy po wygenerowaniu pierwszej wersji testów.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Pattern 1: konsultacja z agentem</h4>
+
+<strong>Obraz:</strong> Najpierw discovery z agentem
+
+W tej lekcji nie zaczynamy od polecenia &quot;zaimplementuj&quot;.
+
+Najpierw pytamy agenta:
+
+<ul>
+<li>jakie są dobre praktyki Playwrighta,</li>
+<li>jak bezpiecznie przechowywać credentiale,</li>
+<li>jakie mamy opcje,</li>
+<li>co agent rekomenduje.</li>
+</ul>
+
+To jest ważny pattern pracy z AI. Agent może być używany jak partner techniczny do konsultacji, a nie tylko jako narzędzie do generowania kodu.
+
+W praktyce wygląda to tak:
+
+<ol>
+<li>Pokazujemy agentowi konkretny plik i problem.</li>
+<li>Wklejamy fragment kodu, który nam się nie podoba.</li>
+<li>Pytamy o opcje.</li>
+<li>Prosimy o rekomendację.</li>
+<li>Dopiero po wyborze rozwiązania prosimy o implementację.</li>
+</ol>
+
+<strong>Obraz:</strong> Discovery, decyzja, dopiero kod
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Wybrane rozwiązanie</h4>
+
+Wybraliśmy prosty <code>.env</code> flow:
+
+<ul>
+<li><code>dotenv</code> jako dev dependency,</li>
+<li><code>.env.example</code> commitowany do repo,</li>
+<li><code>.env</code> tworzony lokalnie przez każdego developera,</li>
+<li>prawdziwe credentiale poza repo,</li>
+<li><code>requiredEnv</code> zamiast fallbacków,</li>
+<li>dokumentacja w README.</li>
+</ul>
+
+To jest dobry kompromis dla projektu szkoleniowego:
+
+<ul>
+<li>jest proste,</li>
+<li>łatwe do wyjaśnienia,</li>
+<li>działa lokalnie,</li>
+<li>dobrze przygotowuje pod CI/CD,</li>
+<li>usuwa credentiale z kodu.</li>
+</ul>
+
+W większych projektach można użyć CI/CD secrets albo secret managera. W tej lekcji chcemy jednak pattern, który kursant może łatwo zrozumieć i uruchomić lokalnie.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Co zmieniło się w kodzie?</h4>
+
+W tej sesji zmiana dotyczyła nie tylko jednego miejsca w konfiguracji. Agent musiał dotknąć kilku plików, bo <code>.env</code> flow ma sens dopiero wtedy, gdy jest spójny z testami, dokumentacją i lokalnym uruchomieniem.
+
+Najważniejsze elementy zmiany:
+
+<ul>
+<li>dodano <code>.env.example</code>,</li>
+<li>dodano <code>dotenv</code> do <code>package.json</code>,</li>
+<li><code>playwright.config.ts</code> ładuje <code>.env</code> i <code>.env.local</code>,</li>
+<li><code>support/config.ts</code> wymaga <code>API_LOGIN_USERNAME</code> i <code>API_LOGIN_PASSWORD</code>,</li>
+<li><code>tests/api/users/signin.spec.ts</code> korzysta z credentiali przez <code>validLoginCredentials</code>,</li>
+<li><code>README.md</code> opisuje konfigurację lokalnego <code>.env</code>.</li>
+</ul>
+
+To ważne, bo test także jest częścią zmiany. W scenariuszu <code>200</code> oczekiwany <code>username</code> nie powinien być ukrytym stringiem oderwanym od konfiguracji. Test powinien korzystać z tego samego źródła danych, które podajemy do requestu.
+
+<strong>Obraz:</strong> Zmiany w L2
+
+Przed zmianą credentiale miały fallbacki w kodzie.
+
+Po zmianie brakujące credentiale powodują jasny błąd:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+Missing required environment variable: API_LOGIN_USERNAME
+</pre>
+
+To jest lepsze niż ciche użycie wartości zapisanej w repo.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego nie commitujemy <code>.env</code>?</h4>
+
+<code>.env</code> jest plikiem lokalnym. Może zawierać:
+
+<ul>
+<li>loginy,</li>
+<li>hasła,</li>
+<li>tokeny,</li>
+<li>klucze API,</li>
+<li>adresy środowisk,</li>
+<li>dane specyficzne dla developera.</li>
+</ul>
+
+Taki plik nie powinien trafiać do repozytorium.
+
+Do repo trafia tylko <code>.env.example</code>, czyli szablon:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+API_BASE_URL=https://awesome.byst.re
+API_LOGIN_USERNAME=
+API_LOGIN_PASSWORD=
+</pre>
+
+Szablon dokumentuje wymagane zmienne, ale nie zawiera sekretów.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego fail fast?</h4>
+
+W <code>support/config.ts</code> dodajemy <code>requiredEnv</code>.
+
+Jeśli zmienna nie istnieje, testy kończą się jasnym błędem już na początku.
+
+To jest celowe. Dzięki temu:
+
+<ul>
+<li>developer od razu wie, czego brakuje,</li>
+<li>testy nie korzystają przypadkiem z ukrytego fallbacku,</li>
+<li>CI/CD nie przechodzi na przypadkowych danych,</li>
+<li>konfiguracja projektu jest jawna.</li>
+</ul>
+
+Fail fast jest szczególnie ważny przy testach API, bo błędna konfiguracja może wyglądać jak błąd aplikacji.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Pattern 2: review zmian przez agenta</h4>
+
+<strong>Obraz:</strong> AI-generated code zawsze przechodzi review
+
+Po implementacji prosimy agenta o review:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+Analyse current git diff changes, is it safe to commit them? Perform a code review. Can things be simplified?
+</pre>
+
+To jest bardzo praktyczny pattern.
+
+Agent może sprawdzić:
+
+<ul>
+<li>czy credentiale nie zostały w kodzie,</li>
+<li>czy <code>.env.example</code> nie zawiera sekretów,</li>
+<li>czy README opisuje wymagane zmienne,</li>
+<li>czy zmiana nie jest zbyt skomplikowana,</li>
+<li>czy testy przechodzą.</li>
+</ul>
+
+Warto robić taki review przed commitem, szczególnie gdy zmiana dotyczy konfiguracji i sekretów.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dodatkowy wniosek z lekcji</h4>
+
+<strong>Obraz:</strong> Dwa nowe patterny pracy z AI
+
+W tej lekcji najważniejsze są dwa patterny pracy z AI:
+
+<ul>
+<li>przed implementacją robimy discovery: dyskutujemy z agentem o opcjach i dobrych praktykach,</li>
+<li>po implementacji robimy review: prosimy agenta o sprawdzenie diffu, uproszczenia i ryzyka.</li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła</h4>
+
+Źródła do patternu pracy z agentem jako partnerem technicznym i do znaczenia review:
+
+<ul>
+<li><a href="https://github.blog/ai-and-ml/github-copilot/responsible-ai-pair-programming-with-github-copilot/" target="_blank" rel="noopener">GitHub Blog, Responsible AI pair programming with GitHub Copilot</a></li>
+<li><a href="https://github.blog/ai-and-ml/github-copilot/beyond-prompt-crafting-how-to-be-a-better-partner-for-your-ai-pair-programmer/" target="_blank" rel="noopener">GitHub Blog, Beyond prompt crafting: How to be a better partner for your AI pair programmer</a></li>
+<li><a href="https://docs.github.com/en/copilot/responsible-use/code-review" target="_blank" rel="noopener">GitHub Docs, Responsible use of GitHub Copilot code review</a></li>
+<li><a href="https://martinfowler.com/articles/reduce-friction-ai/" target="_blank" rel="noopener">Martin Fowler, Patterns for Reducing Friction in AI-Assisted Development</a></li>
+<li><a href="https://research.google/blog/resolving-code-review-comments-with-ml/" target="_blank" rel="noopener">Google Research, Resolving code review comments with ML</a></li>
+</ul>
+
+Źródła techniczne do <code>.env</code>, sekretów i konfiguracji:
+
+<ul>
+<li><a href="https://playwright.dev/docs/test-parameterize#env-files" target="_blank" rel="noopener">Playwright, Environment variables and <code>.env</code> files</a></li>
+<li><a href="https://github.com/motdotla/dotenv#readme" target="_blank" rel="noopener">dotenv, README and configuration options</a></li>
+<li><a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets" target="_blank" rel="noopener">GitHub Actions, Using secrets in workflows</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP, Secrets Management Cheat Sheet</a></li>
+</ul>
