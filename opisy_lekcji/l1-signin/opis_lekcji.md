@@ -26,7 +26,6 @@ Lekcja pokazuje pełny przepływ pracy:
 
 ## Materiały z lekcji
 
-- [transkrypcja-video.srt](transkrypcja-video.srt)
 - [chatgpt-prompt.txt](chatgpt-prompt.txt)
 - [codex-podsumowanie-sesji.md](codex-podsumowanie-sesji.md)
 

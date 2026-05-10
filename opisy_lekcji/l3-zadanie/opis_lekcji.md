@@ -14,7 +14,6 @@ W tej lekcji nie dodajemy kolejnego endpointa razem z agentem krok po kroku. Zat
 
 ## Materiały z lekcji
 
-- [transkrypcja-video.srt](transkrypcja-video.srt)
 - [ZADANIE.md](ZADANIE.md)
 
 ## Co było punktem startowym?

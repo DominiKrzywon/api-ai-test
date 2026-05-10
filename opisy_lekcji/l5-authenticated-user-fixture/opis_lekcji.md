@@ -20,7 +20,6 @@ GET /api/v1/users/me
 
 ## Materiały z lekcji
 
-- [l5fixture.srt](l5fixture.srt)
 - [implementation-plan.md](implementation-plan.md)
 - [codex-podsumowanie-sesji.md](codex-podsumowanie-sesji.md)
 

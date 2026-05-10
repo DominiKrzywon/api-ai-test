@@ -21,7 +21,6 @@ Lekcja pokazuje kolejny praktyczny pattern pracy z agentem:
 
 ## Materiały z lekcji
 
-- [traskrypcja-video.srt](traskrypcja-video.srt)
 - [codex-podsumowanie-sesji.md](codex-podsumowanie-sesji.md)
 
 ## Co było punktem startowym?

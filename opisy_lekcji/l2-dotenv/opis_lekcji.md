@@ -16,7 +16,6 @@ W poprzednim inkremencie testy API dla signin działały, ale credentiale nadal 
 
 ## Materiały z lekcji
 
-- [transkrypcja-video.srt](transkrypcja-video.srt)
 - [codex-podsumowanie-sesji.md](codex-podsumowanie-sesji.md)
 
 ## Co było punktem startowym?

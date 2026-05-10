@@ -18,7 +18,6 @@ register -> login -> use in test -> cleanup
 
 ## Materiały z lekcji
 
-- [l6cleanup.srt](l6cleanup.srt)
 - [codex-podsumowanie-sesji.md](codex-podsumowanie-sesji.md)
 
 ## Co było punktem startowym?

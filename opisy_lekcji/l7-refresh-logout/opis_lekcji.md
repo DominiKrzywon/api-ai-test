@@ -16,7 +16,6 @@ Lekcja pokazuje, że AI nie służy tylko do generowania pojedynczych testów. M
 
 ## Materiały z lekcji
 
-- [l7plan.srt](l7plan.srt)
 - [chatgpt-prompt.txt](chatgpt-prompt.txt)
 - [codex-podsumowanie-sesji.md](codex-podsumowanie-sesji.md)
 

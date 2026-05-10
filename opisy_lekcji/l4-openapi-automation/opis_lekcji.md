@@ -18,7 +18,6 @@ Lekcja pokazuje dwa ważne patterny pracy z agentem:
 
 ## Materiały z lekcji
 
-- [l4zadanierozwiazanie.srt](l4zadanierozwiazanie.srt)
 - [implementation-plan.md](implementation-plan.md)
 - [codex-podsumowanie-sesji.md](codex-podsumowanie-sesji.md)
 

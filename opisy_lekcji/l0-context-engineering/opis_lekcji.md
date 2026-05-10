@@ -17,7 +17,6 @@ To nie jest jeszcze lekcja o pisaniu testów. To lekcja o przygotowaniu gruntu p
 
 ## Materiały z lekcji
 
-- [transkrypcja-video.srt](transkrypcja-video.srt)
 - [chatgpt-prompt.txt](chatgpt-prompt.txt)
 
 ## Czym jest context engineering?
