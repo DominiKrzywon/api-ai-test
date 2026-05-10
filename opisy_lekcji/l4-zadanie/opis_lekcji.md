@@ -1,4 +1,4 @@
-# Lekcja dodatkowa po Lekcji 3: AGENTS.md, CLAUDE.md i zadanie z OpenAPI
+# Lekcja 4: AGENTS.md, CLAUDE.md i zadanie z OpenAPI
 
 ## Cel lekcji
 
@@ -101,18 +101,20 @@ W skrócie: chodzi o napisanie testów API dla publicznej dokumentacji OpenAPI:
 
 ```text
 GET /v3/api-docs
+GET /swagger-ui/index.html
 ```
 
 To jest dobre zadanie na koniec dnia, bo:
 
 - używa `GET`, a wcześniejsze testy dotyczyły głównie `POST`,
-- endpoint jest publiczny,
+- endpointy są publiczne,
 - nie wymaga JWT,
-- wymaga parsowania JSON-a,
-- pozwala sprawdzić publiczne i chronione endpointy w kontrakcie API,
+- wymaga podstawowego parsowania JSON-a,
+- pozwala przećwiczyć pracę z dużą odpowiedzią przez `curl` i `jq`,
+- zostawia zakres techniczny prosty, żeby głównym celem była praca z agentem,
 - zachęca do użycia agenta jako partnera: najpierw rozmowa, potem eksploracja, implementacja i review.
 
-Szczegóły wymagań, sugerowany workflow z agentem, eksploracja przez `curl` / `jq` oraz opcjonalny smoke test Swagger UI znajdują się w [ZADANIE.md](ZADANIE.md).
+Szczegóły wymagań, sugerowany workflow z agentem oraz eksploracja przez `curl` / `jq` znajdują się w [ZADANIE.md](ZADANIE.md).
 
 ## Źródła
 
