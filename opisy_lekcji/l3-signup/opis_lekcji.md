@@ -1,5 +1,7 @@
 # Lekcja 3: Testy API dla endpointu signup
 
+![Lekcja 3 — tytuł](images/l3-title.png)
+
 ## Cel lekcji
 
 Celem tej lekcji jest przygotowanie testów API dla rejestracji użytkownika.
@@ -40,6 +42,8 @@ Przed pracą trzeba było odtworzyć lokalny `.env`, ponieważ prawdziwy plik `.
 
 ## Pattern: najpierw eksploracja, potem implementacja
 
+![Najpierw eksploracja endpointa](images/l3-exploration.png)
+
 W tej lekcji nie zaczynamy od prompta "napisz testy".
 
 Najpierw prosimy agenta, żeby sprawdził endpoint rejestracji eksploracyjnie:
@@ -57,6 +61,8 @@ where there any bugs?
 ```
 
 W tej sesji agent nie znalazł blokujących błędów produktu. Dopiero wtedy przechodzimy do implementacji testów.
+
+![Prompt dla agenta](images/l3-prompt.png)
 
 ## Dlaczego rejestracja wymaga losowych danych?
 
@@ -80,6 +86,8 @@ Generator powinien tworzyć dane:
 - możliwe do nadpisania w konkretnych testach negatywnych.
 
 ## Faker.js i generator użytkowników
+
+![Generator danych testowych](images/l3-generator.png)
 
 W lekcji pojawia się nowy element projektu: generator użytkowników.
 
@@ -169,6 +177,8 @@ Ten pattern był już obecny wcześniej i agent zastosował go również w testa
 
 ## Review po implementacji
 
+![Review kodu wygenerowanego przez agenta](images/l3-review.png)
+
 Po wygenerowaniu kodu robimy review razem z agentem.
 
 W tej lekcji review dotyczyło między innymi:
@@ -183,6 +193,8 @@ W tej lekcji review dotyczyło między innymi:
 Na końcu uruchamiamy testy i dopiero wtedy uznajemy zmianę za gotową.
 
 ## Dlaczego to jest ważne?
+
+![Workflow lekcji](images/l3-recap.png)
 
 Ta lekcja pokazuje, że praca z agentem nie polega tylko na wygenerowaniu kodu.
 
