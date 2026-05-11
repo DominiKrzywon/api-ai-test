@@ -66,7 +66,9 @@ and the final test run result.
 Chciałbym, żebyś napisał mi prompta po angielsku dla kodeksa, także pamiętaj, że w odpowiedzi oczekuję tylko prompta do kodeksa, którego chcę sobie skopiować i wkleić w kodeksie. I tak, mam projekt playwrightowy, nowy projekt. Obecnie jestem w folderze L1. Także napisz tam w promcie, że jesteśmy w folderze L1. I chciałbym wygenerować testy API dla endpointa user signing, czyli do endpointa logowania. Mamy kredensiale, slaweczek, slaweczek. To są poprawne dane do logowania, więc możesz ich użyć. I chciałbym, żeby w promcie była instrukcja, żeby na początku użyć kurla, czyli eksplorować trochę ten endpoint, sprawdzić, że działa, że odpowiada tak jak w dokumentacji. Chciałbym też usunąć testy UI, bo mam takie śmieciowe, startowe testy UI, których nie potrzebuję. Chciałbym, żeby te testy nie tylko zostały napisane, wygenerowane, ale też uruchomione. Chciałbym, żeby one przechodziły. I co też istotne, chciałbym, żeby te testy były uszeregowane względem response code&#39;u, czyli idziemy od dwusetki, czterystatka, 401, czyli posegregowane od response code&#39;u rosnąco. Chciałbym, żeby kod był ładny, żeby były użyte dobre praktyki playwrita, żeby po prostu projekt był rozszerzalny, żeby to nie było zrobione wszystko w jednym pliku. Można porobić jakieś utilsy, jakieś klienty HTTP, co tam uważasz za słuszne. Chciałbym dostać kod wysokiej jakości, także wspomnij o tym wszystkim w promcie. Wspomnij, że dokumentacja jest w projekcie. No i daj mi prompta teraz.
 </pre>
 
-<strong>Obraz:</strong> Lekcja 1 — tytuł
+<div align="center">
+<img class="aligncenter" src="imgpath/l1-title.png" alt=""  />
+</div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Cel lekcji</h4>
 
@@ -131,13 +133,17 @@ Dzięki temu Codex nie musiał zgadywać endpointu ani struktury requestu. Móg�
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Prompt wygenerowany przez ChatGPT</h4>
 
-<strong>Obraz:</strong> Prompt dla agenta
+<div align="center">
+<img class="aligncenter" src="imgpath/l1-prompt.png" alt=""  />
+</div>
 
 Najpierw został przygotowany prompt po angielsku dla Codex. Prompt powstał w ChatGPT na podstawie polskiego opisu zadania.
 
 W promptcie znalazły się najważniejsze wymagania. To jest ważny element pracy z agentem: prompt nie mówi tylko &quot;napisz testy&quot;, ale opisuje sposób pracy, kryteria jakości i oczekiwany wynik.
 
-<strong>Obraz:</strong> Dyktowanie jako źródło prompta
+<div align="center">
+<img class="aligncenter" src="imgpath/l1-dictation.png" alt=""  />
+</div>
 
 W tej lekcji pojawia się też praktyczny motyw dyktowania polecenia. To nie jest tylko wygodna alternatywa dla klawiatury. Dyktowanie ma trzy konkretne zalety:
 
@@ -171,7 +177,9 @@ Codex zauważył też, że niektóre nieobsługiwane kształty requestu mogą zw
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Implementacja testów</h4>
 
-<strong>Obraz:</strong> Struktura testów signin
+<div align="center">
+<img class="aligncenter" src="imgpath/l1-folder.png" alt=""  />
+</div>
 
 Wygenerowany kod został podzielony na kilka części:
 
