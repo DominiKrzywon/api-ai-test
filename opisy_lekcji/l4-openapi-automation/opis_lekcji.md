@@ -1,4 +1,4 @@
-# Lekcja 4: Automatyzacja testów OpenAPI i Swagger UI
+# Lekcja 5: Rozwiązanie zadania: testy OpenAPI i Swagger UI
 
 ## Cel lekcji
 

@@ -1,4 +1,4 @@
-# Lekcja 6: Cleanup danych testowych
+# Lekcja 7: Cleanup danych testowych
 
 ## Cel lekcji
 

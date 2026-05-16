@@ -1,4 +1,4 @@
-# Lekcja 5: Fixture zalogowanego użytkownika
+# Lekcja 6: Fixture zalogowanego użytkownika
 
 ## Cel lekcji
 

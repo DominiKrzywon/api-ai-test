@@ -1,4 +1,4 @@
-# Lekcja 7: Test plan, refresh token i logout
+# Lekcja 8: Test plan, refresh token i logout
 
 ## Cel lekcji
 
