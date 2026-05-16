@@ -51,7 +51,7 @@ node scripts/lesson-html.mjs validate visuals-ai-testers/opisy_lekcji/l1-signin/
 The validator enforces the platform fragment shape:
 
 - centered first `<h2>` with `lid`, `url`, and exact style
-- lesson ID convention such as `ait2api1s01l02`
+- lesson ID convention such as `ait2api1s01l00`
 - centered prompt `<h4>` with the platform spacing style
 - prompt code blocks as `<pre class="EnlighterJSRAW" data-enlighter-language="generic">`
 - Markdown images converted to the platform image placeholder:
