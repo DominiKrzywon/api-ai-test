@@ -1,4 +1,6 @@
-# Lekcja 4: AGENTS.md, CLAUDE.md i zadanie z OpenAPI
+# Lekcja 4: Instrukcje dla agenta i zadanie OpenAPI
+
+![Lekcja 4 — tytuł](images/l4-title.png)
 
 ## Cel lekcji
 
@@ -34,11 +36,15 @@ Agent zaczął już te wzorce rozpoznawać, ale lekcja pokazuje, że warto zapis
 
 ## Po co nam `AGENTS.md`?
 
+![AGENTS.md jako krótka instrukcja pracy](images/l4-agents.png)
+
 `AGENTS.md` to plik z instrukcjami dla agentów programistycznych.
 
 Można o nim myśleć jak o README dla AI: nie opisuje aplikacji dla człowieka, tylko mówi agentowi, jak ma pracować w repozytorium.
 
 W tej lekcji zapisujemy krótkie reguły:
+
+![Reguły, które warto zapisać](images/l4-rules.png)
 
 ```text
 - always run newly created tests to make sure they pass
@@ -50,6 +56,8 @@ W tej lekcji zapisujemy krótkie reguły:
 To są konkretne, praktyczne instrukcje. Nie próbujemy opisać całego projektu od nowa. Zapisujemy tylko te rzeczy, które agent powinien stosować regularnie.
 
 ## Dlaczego krótko?
+
+![Krótkie instrukcje projektowe](images/l4-short-instructions.png)
 
 W lekcji pojawia się ważna zasada: `AGENTS.md` powinien być krótki i utrzymywany świadomie.
 
@@ -78,6 +86,8 @@ To jest szczególnie przydatne, gdy w zespole używane są różne narzędzia: C
 
 ## Człowiek nadal odpowiada za kod
 
+![Review kodu wygenerowanego przez agenta](images/l4-review.png)
+
 W tej lekcji mocno podkreślamy review.
 
 Agent może wygenerować kod, ale to człowiek bierze odpowiedzialność za każdą linię, która trafia do projektu. Dlatego po implementacji warto:
@@ -93,11 +103,15 @@ Komenda review w narzędziach agentowych jest w praktyce opakowaniem prompta. Je
 
 ## Zadanie z OpenAPI
 
+![Workflow zadania dla kursanta](images/l4-assignment-workflow.png)
+
 Zadanie dla kursantów jest opisane osobno:
 
 [ZADANIE.md](ZADANIE.md)
 
 W skrócie: chodzi o napisanie testów API dla publicznej dokumentacji OpenAPI:
+
+![Endpointy zadania](images/l4-openapi.png)
 
 ```text
 GET /v3/api-docs
