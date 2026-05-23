@@ -1,0 +1,4 @@
+interface:
+  display_name: "API Testing Skill"
+  short_description: "Exploratory API regression workflow"
+  default_prompt: "Use $api-testing-skill to explore an API endpoint, update the test plan, and add regression tests."
