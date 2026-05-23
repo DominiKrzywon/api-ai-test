@@ -1,0 +1,218 @@
+# API Test Plan
+
+This is the working plan for `l12`. Keep it short and action-oriented.
+Historical notes live in `api-test-plan-history.md`.
+
+## Baseline
+
+Current `l12` coverage already includes:
+
+- Auth: signup, signin, refresh, logout.
+- Users: me, users list, user detail.
+- Prompts: chat prompt get/update, tool prompt get/update.
+- Products: list, detail.
+- Cart: get, clear.
+- QR: create PNG, blank-text validation, unauthenticated rejection.
+- Traffic: info, paginated logs.
+- OpenAPI: docs and Swagger UI smoke checks.
+
+Before adding new coverage, run:
+
+```bash
+npm test
+```
+
+## How To Split The Work
+
+Use two main threads.
+
+### Thread A: Non-Admin
+
+Can start now with the existing `authenticatedUser` fixture.
+
+Do next:
+
+1. `GET /api/v1/users/me/email-events`
+2. `GET /api/v1/ollama/chat/tools/definitions`
+3. `GET /api/v1/traffic/logs/{correlationId}`
+4. Explore `POST /api/v1/users/password/forgot`
+5. Explore `POST /api/v1/users/password/reset`
+6. Spike an Ollama streaming helper for `generate`, `chat`, and `chat/tools`
+
+Wait on cart/order mutations until product test data is decided.
+
+### Thread B: Admin
+
+Can start once admin login is verified for the active backend profile.
+
+Do next:
+
+1. Verify admin sign-in.
+2. Add admin auth fixture/client.
+3. `POST /api/v1/products`
+4. `PUT /api/v1/products/{id}`
+5. `DELETE /api/v1/products/{id}`
+6. Decide product test data strategy for Thread A.
+
+Then continue:
+
+1. `PUT /api/v1/users/{username}` owner/admin/forbidden cases.
+2. `DELETE /api/v1/users/{username}`.
+3. `GET /api/v1/orders/admin`.
+4. `PUT /api/v1/orders/{id}/status`.
+
+## Blocked Until
+
+| Work | Blocker |
+| --- | --- |
+| Admin product/user/order tests | Admin fixture/client. |
+| Cart item tests | Stable product test data. |
+| Order tests | Product data plus cart item setup. |
+| Order detail/cancel/admin tests | Created-order helper. |
+| Password reset assertions | Reset token or local outbox visibility. |
+| Email-event assertions | Async email/event polling helper. |
+| Ollama streaming tests | Streaming response collector and mock availability check. |
+| Traffic correlation lookup | Controlled request with unique `X-Client-Session-Id`. |
+
+## Shared Decisions
+
+Decide these early:
+
+- Product data: prefer disposable admin-created products with cleanup. If that is not reliable, use seeded products read-only.
+- Cleanup: generated names only; never delete seeded users/products.
+- Email/password reset: use exposed local token, local outbox, or email-event polling only after live verification.
+- Ollama: mock accepts deterministic prompts; model `404` behavior is Needs verification.
+- Traffic: find correlation ids by generating a controlled request, then polling `/traffic/logs`.
+
+## Delivery Order
+
+1. Confirm baseline: `npm test`.
+2. Thread A and Thread B start in parallel.
+3. Thread B unblocks product data.
+4. Thread A picks up cart item tests.
+5. Cart setup unblocks order creation.
+6. Created orders unblock order detail, cancel, admin list, and status tests.
+7. Finish high-risk work: password reset, email side effects, traffic correlation, Ollama streaming/tool-calling.
+8. Run narrow new tests, then full `npm test`.
+
+## Test Rules
+
+- One spec file per endpoint operation.
+- Same URL with different HTTP methods means separate files.
+- Initialize HTTP clients in `test.beforeEach`.
+- Use `// given`, `// when`, `// then`.
+- Order tests by response code ascending: `200`, `201`, `202`, `204`, then `400`, `401`, `403`, `404`, `409`, `422`, `429`.
+- Check `api-docs.json`, backend code, and live behavior when unsure.
+- Run new tests first, then the full suite.
+
+## Backend Facts To Remember
+
+- Public: signin, signup, refresh, password reset, traffic, docs, local email outbox.
+- Everything else requires bearer auth.
+- Product create/update/delete require `ROLE_ADMIN`.
+- User delete requires `ROLE_ADMIN`.
+- User edit allows admin or the same username.
+- Right-to-be-forgotten allows admin or the same username.
+- Admin order list/status require `ROLE_ADMIN`.
+- Orders are created from the current cart and clear the cart after success.
+- Order cancellation is allowed only from `PENDING` or `PAID`.
+- QR returns `image/png`; use `Accept: image/png` for validation tests.
+- Backend Ollama endpoints return `text/event-stream`; the mock streams deterministic NDJSON.
+
+## Ollama Streaming Notes
+
+Explored against `https://awesome.byst.re` on 2026-05-23 with generated users and cleanup:
+
+- `GET /api/v1/ollama/chat/tools/definitions`: `200 application/json`, returns `get_product_snapshot` and `list_products`; unauthenticated coverage added.
+- `POST /api/v1/ollama/generate`: `200 text/event-stream`; each token is emitted as an SSE `data:` JSON object, with `response` carrying token text and `done=false` until the terminal chunk.
+- `POST /api/v1/ollama/chat`: `200 text/event-stream`; each token is emitted in `message.content` on an assistant message.
+- `POST /api/v1/ollama/chat/tools`: `200 text/event-stream`; can emit assistant `tool_calls`, backend executes supported tools, then continues the streamed answer. Sample tool call requested `list_products` with dynamic tool call id.
+- Curl commands used `Accept: text/event-stream`, bearer auth, and deterministic mock prompts. Regression coverage now uses the local SSE collector helper.
+
+Second exploration pass on 2026-05-23:
+
+- `GET /api/v1/ollama/chat/tools/definitions`: `200 application/json`, no-store cache headers, stable tool names `get_product_snapshot` and `list_products`; `401 application/json;charset=UTF-8` with `{ "message": "Unauthorized" }` without JWT.
+- `POST /api/v1/ollama/generate`: prompt `Provide a motivational quote` returns `200 text/event-stream`, 16 SSE JSON events, one terminal `done=true`; aggregate response starts `Keep shipping mock services` and ends `momentum beats perfection.`.
+- `POST /api/v1/ollama/generate`: blank `model` and `prompt` returns `400 application/json` with `{ "model": "must not be blank", "prompt": "must not be blank" }`; malformed JSON returns `400` with `status`, `message`, `timestamp`.
+- `POST /api/v1/ollama/generate`: no JWT returns `401`; model `missing-model-for-test` currently returns `200 text/event-stream` in the controlled mock, not documented `404`.
+- `POST /api/v1/ollama/chat`: prompt `Give me a quick status update on the Ollama mock` returns `200 text/event-stream`, 46 SSE JSON events, one terminal `done=true`; aggregate content is deterministic for the mock.
+- `POST /api/v1/ollama/chat`: empty `messages` returns `400 application/json` with `{ "messages": "At least one message is required" }`; blank message content returns field path `messages[0].contentOrThinkingOrToolCallPresent`; no JWT returns `401`.
+- `POST /api/v1/ollama/chat`: model `missing-model-for-test` currently returns `200 text/event-stream` in the controlled mock, not documented `404`.
+- `POST /api/v1/ollama/chat/tools`: prompt `What Beauty products do we have available?` returns `200 text/event-stream`, 47 SSE JSON events, two `done=true` chunks across backend tool loop; first assistant event contains dynamic `toolcall-*` id and `list_products` arguments `{ category: "beauty", inStockOnly: true, limit: 25 }`; stream includes a backend `role=tool`, `tool_name=list_products` message and deterministic final assistant content.
+- `POST /api/v1/ollama/chat/tools`: empty or missing `tools` returns `400 application/json` with `{ "error": "At least one tool definition is required" }`; no JWT returns `401`.
+
+## Ollama Implementation Status
+
+Implemented on 2026-05-23.
+
+1. Added `l12/types/ollama.ts`.
+   - Define request/response DTOs for generate, chat messages, chat responses, tool definitions, and tool calls.
+   - Model dynamic fields structurally: `created_at`, tool call `id`, timestamps, and optional `thinking`.
+
+2. Added `l12/httpclients/ollama-client.ts`.
+   - Initialize in each spec `test.beforeEach`, matching existing l12 client pattern.
+   - Methods: `getToolDefinitions`, `getToolDefinitionsWithoutAuth`, `generateText`, `generateTextWithoutAuth`, `chat`, `chatWithoutAuth`, `chatWithTools`, `chatWithToolsWithoutAuth`.
+   - POST methods send `Accept: text/event-stream` and `Content-Type: application/json`.
+
+3. Added focused SSE helper `l12/support/sse.ts`.
+   - Parse Spring SSE output by grouping events on blank lines, stripping each `data:` prefix, joining the JSON payload, and `JSON.parse`-ing each event.
+   - Add small aggregation helpers in tests or support: join `GenerateResponseDto.response` tokens; join assistant `ChatResponseDto.message.content` tokens; find terminal `done=true`; find first tool call.
+
+4. Added shared test support.
+   - `l12/support/assertions/http.ts`: `expectEventStreamResponse` for repeated `200 text/event-stream` + no-store checks.
+   - `l12/support/ollama-test-data.ts`: controlled mock model, prompts, expected responses, and `list_products` tool definition.
+
+5. Added `l12/tests/api/ollama/chat-tools-definitions.get.spec.ts`.
+   - `200`: authenticated request returns JSON, no-store cache headers, exactly the two tool names, function type, and expected parameter keys.
+   - `401`: unauthenticated request returns JSON no-store response with `message: Unauthorized`.
+
+6. Added `l12/tests/api/ollama/generate.post.spec.ts`.
+   - `200`: authenticated deterministic prompt streams multiple events, `text/event-stream`, no-store cache headers, terminal `done=true`, all model fields match request model, aggregate response matches stable mock text.
+   - `400`: blank model/prompt returns exact validation object.
+   - `401`: unauthenticated request returns `message: Unauthorized`.
+   - Do not add `404` yet: controlled mock currently returns `200` for unknown model despite OpenAPI documenting `404`.
+
+7. Added `l12/tests/api/ollama/chat.post.spec.ts`.
+   - `200`: authenticated deterministic prompt streams multiple assistant content events, terminal `done=true`, aggregate content matches stable mock text.
+   - `400`: empty messages returns exact validation object.
+   - `401`: unauthenticated request returns `message: Unauthorized`.
+   - Do not add `404` yet for the same controlled-mock discrepancy.
+
+8. Added `l12/tests/api/ollama/chat-tools.post.spec.ts`.
+   - `200`: authenticated deterministic beauty prompt streams a tool call, backend tool result, and final assistant content.
+   - Assert tool call structurally: dynamic `toolcall-*` id, function `list_products`, arguments `category=beauty`, `inStockOnly=true`, `limit=25`.
+   - Assert backend tool message structurally: `role=tool`, `tool_name=list_products`, JSON content parseable as catalog payload.
+   - `400`: empty tools returns exact `{ "error": "At least one tool definition is required" }`.
+   - `401`: unauthenticated request returns `message: Unauthorized`.
+
+9. Validation completed.
+   - Installed l12 dependencies with `npm ci` because `playwright` was missing locally.
+   - New tests first: `npm test -- tests/api/ollama/chat-tools-definitions.get.spec.ts tests/api/ollama/generate.post.spec.ts tests/api/ollama/chat.post.spec.ts tests/api/ollama/chat-tools.post.spec.ts` -> 11 passed.
+   - Full l12 suite: `npm test` -> 59 passed.
+   - After refactoring shared event-stream assertions and static Ollama mock data, reran new tests -> 11 passed; reran full suite -> 59 passed.
+   - After extracting long tool-chat and tool-definition assertions behind business-named helpers, reran new tests -> 11 passed; reran full suite -> 59 passed.
+
+## Dependency Map
+
+```mermaid
+flowchart TD
+  baseline[Baseline suite]
+  auth[Authenticated user fixture]
+  admin[Admin fixture]
+  product[Product test data]
+  cart[Cart item setup]
+  order[Created order]
+  email[Email/outbox visibility]
+  stream[Streaming helper]
+  traffic[Controlled traffic request]
+
+  baseline --> auth
+  baseline --> admin
+  admin --> product
+  product --> cart
+  cart --> order
+  order --> orderAdmin[Order detail/cancel/admin/status]
+  email --> password[Password reset and email-event tests]
+  stream --> ollama[Ollama streaming/tool tests]
+  traffic --> correlation[Traffic correlation lookup]
+```
