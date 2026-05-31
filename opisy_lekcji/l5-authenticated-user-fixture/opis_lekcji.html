@@ -32,6 +32,10 @@ Na końcu użytkownik poprosił o materiały lekcyjne i utworzenie kolejnego fol
 $lesson-docs-pl create lesson description (do not create opis-lekcji as we have no transcript yet). Once done follow the pattern from LESSON_WORKFLOW.md and create l6
 </pre>
 
+<div align="center">
+<img class="aligncenter" src="imgpath/l6-title.png" alt=""  />
+</div>
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Cel lekcji</h4>
 
 Celem tej lekcji jest przygotowanie reużywalnego fixture Playwright dla testów endpointów wymagających zalogowania.
@@ -55,6 +59,7 @@ GET /api/v1/users/me
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
 
 <ul>
+<li><a href="https://vimeo.com/1197153037" target="_blank" rel="noopener">Wideo na Vimeo</a></li>
 <li><a href="implementation-plan.md" target="_blank" rel="noopener">implementation-plan.md</a></li>
 <li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
 </ul>
@@ -84,6 +89,10 @@ To szybko prowadziłoby do duplikacji i chaotycznego setupu.
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Pattern 1: najpierw eksploracja JWT</h4>
 
+<div align="center">
+<img class="aligncenter" src="imgpath/l6-jwt-flow.jpg" alt=""  />
+</div>
+
 Zanim prosimy agenta o implementację fixture, najpierw każemy mu sprawdzić, jak naprawdę działa JWT flow w aplikacji.
 
 To jest bardzo ważny krok. Sam fakt, że <code>api-docs.json</code> deklaruje security, nie oznacza jeszcze, że wszystko działa dokładnie tak samo na żywym środowisku.
@@ -107,6 +116,10 @@ To daje nam dwa zyski naraz:
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego fixture jest tu tak ważny?</h4>
 
+<div align="center">
+<img class="aligncenter" src="imgpath/l6-fixture.jpg" alt=""  />
+</div>
+
 Fixture w Playwright pozwala wstrzykiwać do testu przygotowany stan.
 
 Do tej pory korzystaliśmy głównie z wbudowanych fixture, takich jak:
@@ -127,6 +140,10 @@ To jest bardzo ważny fragment frameworku testowego, bo będzie używany przez w
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Pattern 2: ważny kod najpierw planujemy</h4>
 
+<div align="center">
+<img class="aligncenter" src="imgpath/l6-plan.jpg" alt=""  />
+</div>
+
 Ponieważ fixture staje się elementem &quot;core&quot; naszego testowego frameworku, nie przechodzimy od razu do implementacji.
 
 Najpierw:
@@ -142,6 +159,10 @@ Najpierw:
 To bardzo dobry pattern przy kodzie, który później będzie wykorzystywany w wielu miejscach. Im bardziej centralny element systemu, tym bardziej opłaca się spędzić chwilę na analizie przed pisaniem.
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak działa fixture?</h4>
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l6-implementation.jpg" alt=""  />
+</div>
 
 Fixture przygotowuje użytkownika per test:
 

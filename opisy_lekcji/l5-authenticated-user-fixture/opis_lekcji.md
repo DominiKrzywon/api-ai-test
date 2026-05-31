@@ -1,5 +1,7 @@
 # Lekcja 6: Fixture zalogowanego użytkownika
 
+![Lekcja 6 — Fixture zalogowanego użytkownika](images/l6-title.png)
+
 ## Cel lekcji
 
 Celem tej lekcji jest przygotowanie reużywalnego fixture Playwright dla testów endpointów wymagających zalogowania.
@@ -20,6 +22,7 @@ GET /api/v1/users/me
 
 ## Materiały z lekcji
 
+- [Wideo na Vimeo](https://vimeo.com/1197153037)
 - [implementation-plan.md](implementation-plan.md)
 - [codex-podsumowanie-sesji.md](codex-podsumowanie-sesji.md)
 
@@ -44,6 +47,8 @@ To szybko prowadziłoby do duplikacji i chaotycznego setupu.
 
 ## Pattern 1: najpierw eksploracja JWT
 
+![Flow JWT w testach API](images/l6-jwt-flow.jpg)
+
 Zanim prosimy agenta o implementację fixture, najpierw każemy mu sprawdzić, jak naprawdę działa JWT flow w aplikacji.
 
 To jest bardzo ważny krok. Sam fakt, że `api-docs.json` deklaruje security, nie oznacza jeszcze, że wszystko działa dokładnie tak samo na żywym środowisku.
@@ -63,6 +68,8 @@ To daje nam dwa zyski naraz:
 
 ## Dlaczego fixture jest tu tak ważny?
 
+![Fixture jako wspólny setup zalogowanego użytkownika](images/l6-fixture.jpg)
+
 Fixture w Playwright pozwala wstrzykiwać do testu przygotowany stan.
 
 Do tej pory korzystaliśmy głównie z wbudowanych fixture, takich jak:
@@ -79,6 +86,8 @@ To jest bardzo ważny fragment frameworku testowego, bo będzie używany przez w
 
 ## Pattern 2: ważny kod najpierw planujemy
 
+![Eksploracja, plan, implementacja i review](images/l6-plan.jpg)
+
 Ponieważ fixture staje się elementem "core" naszego testowego frameworku, nie przechodzimy od razu do implementacji.
 
 Najpierw:
@@ -92,6 +101,8 @@ Najpierw:
 To bardzo dobry pattern przy kodzie, który później będzie wykorzystywany w wielu miejscach. Im bardziej centralny element systemu, tym bardziej opłaca się spędzić chwilę na analizie przed pisaniem.
 
 ## Jak działa fixture?
+
+![Implementacja fixture w projekcie testowym](images/l6-implementation.jpg)
 
 Fixture przygotowuje użytkownika per test:
 
