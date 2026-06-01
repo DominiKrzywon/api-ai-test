@@ -20,6 +20,10 @@ Na końcu użytkownik poprosił o obsługę kolejnej lekcji zgodnie z workflow:
 $lesson-docs-pl LESSON_WORKFLOW.md handle next lesson, do not create opis_lekcji (I&#39;d like to do that once transcript is ready)
 </pre>
 
+<div align="center">
+<img class="aligncenter" src="imgpath/l7-discovery.jpg" alt=""  />
+</div>
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Cel lekcji</h4>
 
 Celem tej lekcji jest dodanie cleanupu do fixture <code>authenticatedUser</code>, tak aby testy sprzątały po sobie na współdzielonym środowisku.
@@ -41,6 +45,7 @@ register -&gt; login -&gt; use in test -&gt; cleanup
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
 
 <ul>
+<li><a href="https://vimeo.com/1197435114" target="_blank" rel="noopener">Wideo na Vimeo</a></li>
 <li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
 </ul>
 
@@ -99,6 +104,10 @@ To kolejny praktyczny wniosek: dobra struktura i dobre nazwy pomagają nie tylko
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak wybrano właściwy mechanizm cleanupu?</h4>
 
+<div align="center">
+<img class="aligncenter" src="imgpath/l7-endpoint.jpg" alt=""  />
+</div>
+
 Nie wystarczyło znaleźć endpoint w dokumentacji. Trzeba było jeszcze sprawdzić, jak zachowuje się live API.
 
 Eksploracja pokazała, że:
@@ -114,6 +123,10 @@ To oznacza, że drugi endpoint rzeczywiście nadaje się do cleanupu testowego.
 To ważny moment lekcji: agent nie zgaduje wyłącznie na podstawie nazwy endpointu, tylko weryfikuje jego realne zachowanie.
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Cleanup w fixture</h4>
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l7-fixture.jpg" alt=""  />
+</div>
 
 Po implementacji fixture działa według bardziej kompletnego scenariusza:
 

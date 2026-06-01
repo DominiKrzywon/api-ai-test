@@ -1,5 +1,7 @@
 # Lekcja 7: Cleanup danych testowych
 
+![Lekcja 7 - Cleanup danych testowych](images/l7-discovery.jpg)
+
 ## Cel lekcji
 
 Celem tej lekcji jest dodanie cleanupu do fixture `authenticatedUser`, tak aby testy sprzątały po sobie na współdzielonym środowisku.
@@ -18,6 +20,7 @@ register -> login -> use in test -> cleanup
 
 ## Materiały z lekcji
 
+- [Wideo na Vimeo](https://vimeo.com/1197435114)
 - [codex-podsumowanie-sesji.md](codex-podsumowanie-sesji.md)
 
 ## Co było punktem startowym?
@@ -67,6 +70,8 @@ To kolejny praktyczny wniosek: dobra struktura i dobre nazwy pomagają nie tylko
 
 ## Jak wybrano właściwy mechanizm cleanupu?
 
+![Endpoint cleanupu użytkownika](images/l7-endpoint.jpg)
+
 Nie wystarczyło znaleźć endpoint w dokumentacji. Trzeba było jeszcze sprawdzić, jak zachowuje się live API.
 
 Eksploracja pokazała, że:
@@ -80,6 +85,8 @@ To oznacza, że drugi endpoint rzeczywiście nadaje się do cleanupu testowego.
 To ważny moment lekcji: agent nie zgaduje wyłącznie na podstawie nazwy endpointu, tylko weryfikuje jego realne zachowanie.
 
 ## Cleanup w fixture
+
+![Pełny cykl fixture](images/l7-fixture.jpg)
 
 Po implementacji fixture działa według bardziej kompletnego scenariusza:
 
