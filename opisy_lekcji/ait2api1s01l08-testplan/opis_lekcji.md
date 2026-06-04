@@ -1,4 +1,6 @@
-# Lekcja 8: Test plan, refresh token i logout
+# Lekcja 8: Testplan
+
+![Lekcja 8 - Testplan](images/l8-test-plan.jpg)
 
 ## Cel lekcji
 
@@ -16,6 +18,7 @@ Lekcja pokazuje, że AI nie służy tylko do generowania pojedynczych testów. M
 
 ## Materiały z lekcji
 
+- [Wideo na Vimeo](https://vimeo.com/1198400829)
 - [chatgpt-prompt.txt](chatgpt-prompt.txt)
 - [codex-podsumowanie-sesji.md](codex-podsumowanie-sesji.md)
 
@@ -53,6 +56,8 @@ To jest ważna zmiana: AI obniża koszt formalizacji pracy, więc niektóre prak
 
 ## Dlaczego plan musi być trackowalny?
 
+![Trackowalny plan testów API](images/l8-trackable-plan.jpg)
+
 W tej lekcji plan nie ma być tylko ładnym dokumentem.
 
 Ma być narzędziem pracy, które:
@@ -81,6 +86,8 @@ To jest sensowny pattern cost savingu i pracy wieloetapowej:
 Nie chodzi tu o "wybór najlepszego modelu raz na zawsze", tylko o praktyczne wykorzystanie mocnych stron różnych narzędzi.
 
 ## Refresh token jako osobny kontrakt
+
+![Endpointy testowane w lekcji](images/l8-endpoints.jpg)
 
 Po uporządkowaniu planu przechodzimy do testów endpointu:
 

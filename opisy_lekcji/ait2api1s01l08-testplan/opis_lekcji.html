@@ -1,4 +1,4 @@
-<h2 lid='ait2api1s01l08' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 8: Test plan, refresh token i logout</h2>
+<h2 lid='ait2api1s01l08' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 8: Testplan</h2>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
 <strong>Prompty użyte w Codex</strong>
@@ -26,6 +26,10 @@ Now review the code, improve if needed, make it beautiful
 Chciałbym, żebyś mi zrobił test plan, który jest trackowalny, który ma jasny status wszystkich endpointów. Chciałem, żebyś trackował pokrycie i jeżeli chodzi o to, co mam do tej pory zrobione, to mam pokryty endpoint do logowania i rejestracji. To są endpointy niezabezpieczone i mam też zrobiony jeden endpoint wymagający zalogowania się, czyli users me. Większość endpointów wymaga zalogowania się, dlatego zrobiłem też fixture. I prośba, żebyś mi wygenerował właśnie taki plan, najlepiej podzielony na fazy, żebym mógł taki plan dodać do projektu. No i tak jak mówię, niech to będzie trackowalne, niech będą ładne statusy. Jeśli chcesz, możesz dodać też emotki. Nie mam nic przeciwko. Także zrób mi plan i wspomnij w planie jedną rzecz, że każdy endpoint powinien mieć osobny plik z testami. Czyli jeżeli mamy puta i getta na z tym samym URL-em, no to niech to będą osobne pliki, zaznacz to wyraźnie w planie, żeby nie było niedopowiedzeń. Wygeneruj plan po angielsku teraz. Mention that api-docs.json were attached
 </pre>
 
+<div align="center">
+<img class="aligncenter" src="imgpath/l8-test-plan.jpg" alt=""  />
+</div>
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Cel lekcji</h4>
 
 Celem tej lekcji są tak naprawdę dwa powiązane tematy:
@@ -45,6 +49,7 @@ Lekcja pokazuje, że AI nie służy tylko do generowania pojedynczych testów. M
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
 
 <ul>
+<li><a href="https://vimeo.com/1198400829" target="_blank" rel="noopener">Wideo na Vimeo</a></li>
 <li><a href="chatgpt-prompt.txt" target="_blank" rel="noopener">chatgpt-prompt.txt</a></li>
 <li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
 </ul>
@@ -89,6 +94,10 @@ To jest ważna zmiana: AI obniża koszt formalizacji pracy, więc niektóre prak
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego plan musi być trackowalny?</h4>
 
+<div align="center">
+<img class="aligncenter" src="imgpath/l8-trackable-plan.jpg" alt=""  />
+</div>
+
 W tej lekcji plan nie ma być tylko ładnym dokumentem.
 
 Ma być narzędziem pracy, które:
@@ -123,6 +132,10 @@ To jest sensowny pattern cost savingu i pracy wieloetapowej:
 Nie chodzi tu o &quot;wybór najlepszego modelu raz na zawsze&quot;, tylko o praktyczne wykorzystanie mocnych stron różnych narzędzi.
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Refresh token jako osobny kontrakt</h4>
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l8-endpoints.jpg" alt=""  />
+</div>
 
 Po uporządkowaniu planu przechodzimy do testów endpointu:
 
