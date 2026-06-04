@@ -1,0 +1,167 @@
+<h2 lid='ait2api1s01l04' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 4: Instrukcje dla agenta i zadanie OpenAPI</h2>
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l4-title.png" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego to zadanie jest ważne?</h4>
+
+To jest lekcja zadaniowa, ale jej sens nie sprowadza się do &quot;napisz dwa testy&quot;. Chodzi o przećwiczenie pracy z agentem w sytuacji, w której zakres jest prosty technicznie, ale ważny procesowo. Zanim agent zacznie pisać kod, musi dostać zasady projektu, zrozumieć istniejącą strukturę i sprawdzić realny kontrakt API.
+
+Zadanie dotyczy publicznej dokumentacji API:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+GET /v3/api-docs
+GET /swagger-ui/index.html
+</pre>
+
+Te endpointy nie wymagają JWT i nie tworzą danych, więc są dobrym materiałem na pierwszą samodzielną pracę z agentem. Jednocześnie uczą ważnej rzeczy: dokumentacja API też jest elementem kontraktu systemu. Jeżeli OpenAPI albo Swagger UI przestaną działać, zespół traci narzędzia do integracji, eksploracji i komunikacji.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak myśleć przed implementacją?</h4>
+
+Najpierw warto odróżnić test kontraktu od testu &quot;wszystkiego&quot;. Nie chcemy porównywać całego dokumentu OpenAPI linia po linii, bo taki test będzie kruchy i kosztowny w utrzymaniu. Chcemy sprawdzić kilka rzeczy, które naprawdę mówią, że dokumentacja działa: status, format JSON, obecność wersji OpenAPI, informacje o API, kluczowe ścieżki i sensowną deklarację security.
+
+Swagger UI ma inny cel. Tutaj wystarczy lekki smoke test, który potwierdza, że strona dokumentacji jest dostępna jako HTML. Nie potrzebujemy pełnego testu UI w przeglądarce, bo celem zadania nie jest testowanie interfejsu Swaggera.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l4-openapi.png" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak prowadzić agenta?</h4>
+
+Najgorszy prompt do tego zadania brzmi mniej więcej: &quot;napisz testy OpenAPI&quot;. Taki prompt zachęca agenta do szybkiej implementacji bez zrozumienia lokalnego stylu projektu.
+
+Lepszy workflow zaczyna się od instrukcji projektowych. Pliki takie jak <code>AGENTS.md</code> i <code>CLAUDE.md</code> działają jak krótka pamięć projektu dla agentów kodujących. Nie powinny być długimi manifestami. Powinny zawierać zasady, które naprawdę wpływają na codzienną pracę: jak uruchamiać testy, czego nie ruszać, jak organizować pliki i jakie są oczekiwania wobec review.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l4-agents.png" alt=""  />
+</div>
+
+W tym zadaniu agent powinien najpierw przeczytać projekt, sprawdzić istniejące testy, obejrzeć <code>api-docs.json</code>, wykonać prostą eksplorację przez <code>curl</code> i dopiero potem zaproponować plan. Implementacja jest ostatnim krokiem, nie pierwszym.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l4-assignment-workflow.png" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Na co uważać w testach API?</h4>
+
+Największym ryzykiem jest zbyt ambitny test. Test OpenAPI nie powinien udawać walidatora całej specyfikacji, jeśli celem jest szybka regresja dokumentacji. Powinien potwierdzać te elementy, które są ważne dla projektu i prawdopodobnie zepsułyby realną pracę zespołu.
+
+Drugim ryzykiem jest brak review. Nawet jeśli agent napisze działający test, człowiek powinien sprawdzić, czy test pasuje do stylu projektu, czy nie dubluje helperów, czy nazwy są czytelne i czy asercje nie są przypadkowe.
+
+Rozwiązanie jest wystarczająco dobre, gdy test OpenAPI sprawdza najważniejsze sygnały kontraktu: status, JSON, możliwość parsowania, wersję OpenAPI, podstawowe informacje o API, kilka kluczowych ścieżek i sensowną deklarację autoryzacji. Swagger UI wystarczy potraktować jako smoke test dostępności HTML. Zbyt mocnym rozwiązaniem byłoby snapshotowanie całej specyfikacji albo sprawdzanie każdego pola dokumentu tylko dlatego, że agent potrafi to wygenerować.
+
+Szczegółowy opis zadania znajduje się w <a href="ZADANIE.md" target="_blank" rel="noopener">ZADANIE.md</a>. Potraktuj go jako instrukcję pracy, a nie tylko listę endpointów.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
+
+<ul>
+<li><a href="https://vimeo.com/1190946196" target="_blank" rel="noopener">Wideo na Vimeo</a></li>
+<li><a href="ZADANIE.md" target="_blank" rel="noopener">ZADANIE.md</a></li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła i materiały dodatkowe</h4>
+
+<ul>
+<li><a href="https://agents.md/" target="_blank" rel="noopener">AGENTS.md, simple open format for guiding coding agents</a></li>
+<li><a href="https://code.claude.com/docs/en/best-practices#write-an-effective-claude-md" target="_blank" rel="noopener">CLAUDE.md, Claude Code best practices</a></li>
+<li><a href="https://spec.openapis.org/oas/latest.html" target="_blank" rel="noopener">OpenAPI Specification</a></li>
+<li><a href="https://swagger.io/tools/swagger-ui/" target="_blank" rel="noopener">Swagger UI documentation</a></li>
+<li><a href="https://jqlang.github.io/jq/manual/" target="_blank" rel="noopener">jq Manual</a></li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Zadanie praktyczne</h4>
+
+Przygotuj testy API w Playwright, które sprawdzą, czy publiczna dokumentacja OpenAPI i Swagger UI są dostępne.
+
+W tym zadaniu nie testujemy jeszcze endpointów wymagających zalogowania. Chodzi o proste publiczne <code>GET</code>-y i o przećwiczenie pracy z agentem AI jako partnerem technicznym.
+
+Użyj publicznych endpointów:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+GET /v3/api-docs
+GET /swagger-ui/index.html
+</pre>
+
+Te endpointy nie wymagają autoryzacji JWT.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak pracować z agentem AI</h4>
+
+W tym zadaniu użyj agenta AI do rozwiązania problemu, ale nie zaczynaj od polecenia &quot;napisz test&quot;.
+
+Przejdź przez cały workflow:
+
+<ol>
+<li>Najpierw zapytaj agenta, jak podszedłby do tego zadania.</li>
+<li>Poproś agenta, żeby przed implementacją sprawdził endpointy przez <code>curl</code>.</li>
+<li>Poproś o użycie <code>jq</code> do podejrzenia najważniejszych pól w odpowiedzi OpenAPI.</li>
+<li>W trakcie planowania albo review zapytaj, czy warto wydzielić utilsy/helpery do parsowania JSON-a.</li>
+<li>Dopiero potem poproś agenta o implementację testów.</li>
+<li>Po implementacji poproś agenta o review aktualnego diffu.</li>
+<li>Upewnij się, że agent uruchomił nowe testy i potem cały zestaw testów.</li>
+</ol>
+
+Chodzi o przećwiczenie pracy z agentem jako partnerem technicznym:
+
+<ul>
+<li>najpierw konsultacja,</li>
+<li>potem eksploracja,</li>
+<li>następnie implementacja,</li>
+<li>na końcu review.</li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Curl, jq i eksploracja</h4>
+
+Przed implementacją zadania warto poprosić agenta o eksplorację endpointów.
+
+Dobry prompt może zawierać prośbę o użycie:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+curl
+jq
+</pre>
+
+<code>curl</code> pozwala szybko sprawdzić odpowiedź HTTP, a <code>jq</code> pomaga pracować z JSON-em w terminalu. Dla endpointa <code>/v3/api-docs</code> to szczególnie przydatne, bo odpowiedź jest duża i zawiera wiele pól.
+
+Warto też zapytać agenta, czy w testach przydadzą się helpery do parsowania i sprawdzania JSON-a. Nie chodzi o tworzenie abstrakcji na siłę, tylko o świadomą decyzję: jeśli helper upraszcza testy, warto go dodać; jeśli zaciemnia prosty test, lepiej zostać przy bezpośrednich asercjach.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Wymagania</h4>
+
+Napisz testy API w Playwright, które:
+
+<ol>
+<li>Wysyłają <code>GET /v3/api-docs</code>.</li>
+<li>Sprawdzają, że status odpowiedzi to <code>200</code>.</li>
+<li>Sprawdzają, że odpowiedź jest JSON-em.</li>
+<li>Parsują body odpowiedzi jako JSON.</li>
+<li>Sprawdzają, że pole <code>openapi</code> istnieje i zaczyna się od <code>3.</code>.</li>
+<li>Sprawdzają, że <code>info.title</code> istnieje.</li>
+<li>Sprawdzają, że <code>paths</code> istnieje i jest obiektem.</li>
+<li>Wysyłają <code>GET /swagger-ui/index.html</code>.</li>
+<li>Sprawdzają, że status odpowiedzi to <code>200</code>.</li>
+<li>Sprawdzają, że odpowiedź jest HTML-em albo zawiera tekst charakterystyczny dla Swagger UI.</li>
+</ol>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Sugerowana nazwa testu</h4>
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+OpenAPI docs and Swagger UI are publicly available
+</pre>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Review po implementacji</h4>
+
+Po wygenerowaniu kodu poproś agenta o review, na przykład:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+Analyse current git diff changes. Is it safe to commit them? Perform a code review. Can things be simplified? Check whether JSON parsing/assertion helpers would make sense here.
+</pre>
+
+W review zwróć uwagę szczególnie na:
+
+<ul>
+<li>czy test jest czytelny,</li>
+<li>czy asercje są konkretne,</li>
+<li>czy kod nie duplikuje niepotrzebnie parsowania JSON-a,</li>
+<li>czy ewentualne helpery faktycznie upraszczają test,</li>
+<li>czy testy zostały uruchomione.</li>
+</ul>

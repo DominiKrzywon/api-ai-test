@@ -1,0 +1,131 @@
+<h2 lid='ait2api1s01l01' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 1: Testy API dla endpointu signin</h2>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
+<strong>Prompty użyte w Codex</strong>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+You are working in a new Playwright project, and the current working directory is `L1`.
+
+Your task is to turn this project into a clean, maintainable API testing setup for the user sign-in / login endpoint.
+
+Requirements:
+
+The project documentation is already present in the repository. Use it as the source of truth.
+Before writing tests, first explore the login endpoint with curl:
+find the relevant endpoint details in the project documentation,
+call it with curl,
+verify that it is reachable,
+verify that the actual behaviour matches the documentation,
+inspect request/response shape, headers, status codes, and any useful edge cases.
+Use these valid credentials for successful login testing:
+username: slaweczek
+password: slaweczek
+
+Implementation expectations:
+
+Remove the default / starter UI tests that are currently in the project and are no longer needed.
+Create API tests for the login endpoint using Playwright.
+Do not put everything in one file.
+Use good Playwright and test automation practices:
+clear project structure,
+reusable helpers/utils where appropriate,
+an HTTP/API client abstraction if useful,
+readable naming,
+maintainable and extensible code,
+sensible assertions,
+avoid duplication.
+Keep the codebase high quality and production-like.
+
+Test design requirements:
+
+Organise the test cases by HTTP response code in ascending order.
+Start from the lower successful / client response codes and keep them ordered numerically, for example:
+200
+400
+401
+Cover the realistic scenarios supported by the endpoint and documentation.
+Include positive and negative cases where appropriate.
+
+Execution requirements:
+
+After implementing the tests, run them.
+Fix any issues needed so that the tests pass successfully.
+Make sure the final solution is working, not just generated.
+
+Deliverables:
+
+Update the project files as needed.
+Ensure the resulting structure is clean and easy to extend with more API endpoints later.
+At the end, provide a concise summary of:
+what was changed,
+which files were added/updated/removed,
+what curl exploration confirmed,
+and the final test run result.
+</pre>
+<strong>chatgpt-prompt.txt</strong>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+Chciałbym, żebyś napisał mi prompta po angielsku dla kodeksa, także pamiętaj, że w odpowiedzi oczekuję tylko prompta do kodeksa, którego chcę sobie skopiować i wkleić w kodeksie. I tak, mam projekt playwrightowy, nowy projekt. Obecnie jestem w folderze L1. Także napisz tam w promcie, że jesteśmy w folderze L1. I chciałbym wygenerować testy API dla endpointa user signing, czyli do endpointa logowania. Mamy kredensiale, slaweczek, slaweczek. To są poprawne dane do logowania, więc możesz ich użyć. I chciałbym, żeby w promcie była instrukcja, żeby na początku użyć kurla, czyli eksplorować trochę ten endpoint, sprawdzić, że działa, że odpowiada tak jak w dokumentacji. Chciałbym też usunąć testy UI, bo mam takie śmieciowe, startowe testy UI, których nie potrzebuję. Chciałbym, żeby te testy nie tylko zostały napisane, wygenerowane, ale też uruchomione. Chciałbym, żeby one przechodziły. I co też istotne, chciałbym, żeby te testy były uszeregowane względem response code&#39;u, czyli idziemy od dwusetki, czterystatka, 401, czyli posegregowane od response code&#39;u rosnąco. Chciałbym, żeby kod był ładny, żeby były użyte dobre praktyki playwrita, żeby po prostu projekt był rozszerzalny, żeby to nie było zrobione wszystko w jednym pliku. Można porobić jakieś utilsy, jakieś klienty HTTP, co tam uważasz za słuszne. Chciałbym dostać kod wysokiej jakości, także wspomnij o tym wszystkim w promcie. Wspomnij, że dokumentacja jest w projekcie. No i daj mi prompta teraz.
+</pre>
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l1-title.png" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>O co naprawdę chodzi w tej lekcji?</h4>
+
+Pierwszy test API w projekcie jest ważniejszy, niż może się wydawać. Nie sprawdzamy tutaj tylko endpointu logowania. Ustalamy pierwszy przykład stylu pracy: jak eksplorujemy API, jak opisujemy wymagania agentowi, jak organizujemy test i jak oceniamy wygenerowany kod.
+
+Endpoint <code>signin</code> jest dobrym punktem startowym, bo ma wyraźny kontrakt i natychmiast pokazuje, czy test jest czymś więcej niż sprawdzeniem statusu HTTP. Poprawne logowanie powinno zwrócić token i dane, które mają znaczenie dla dalszych lekcji. Błędne logowanie powinno zachować się przewidywalnie. Jeżeli pierwszy test jasno pokazuje te różnice, cały projekt zyskuje mocny wzorzec.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka AI: z surowej intencji do dobrego prompta</h4>
+
+W tej lekcji ważny jest sposób przygotowania instrukcji dla agenta. Surowa intencja człowieka często jest chaotyczna: wiemy, że chcemy testy logowania, mamy kilka obserwacji, pamiętamy coś o statusach i body odpowiedzi. To jeszcze nie jest dobry prompt implementacyjny.
+
+AI może pomóc w uporządkowaniu takiego materiału. Model może zamienić notatki albo dyktowany opis w prompt, który zawiera kontekst projektu, zakres testu, oczekiwane przypadki i informację, że agent powinien najpierw rozejrzeć się po repozytorium. To nie zwalnia z review. Wręcz przeciwnie: prompt wygenerowany przez AI powinien zostać przeczytany tak samo uważnie jak kod wygenerowany przez AI.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l1-prompt.png" alt=""  />
+</div>
+
+Warto zauważyć, że jakość pierwszej instrukcji wpływa na kolejne lekcje. Agent często buduje nowe rozwiązania na podstawie istniejących testów. Jeżeli pierwszy test jest czytelny, dobrze nazwany i reviewed, staje się pozytywnym przykładem. Jeżeli jest przypadkowy, agent będzie później powielał przypadkowość.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l1-dictation.png" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka API i Playwright: pierwszy kontrakt testowy</h4>
+
+Test logowania nie powinien kończyć się na <code>expect(response.status()).toBe(200)</code>. Status mówi tylko, że serwer zaakceptował request. Dla testu API ważniejsze jest to, czy odpowiedź ma strukturę, której naprawdę potrzebuje klient aplikacji.
+
+Przy <code>signin</code> interesuje nas przede wszystkim token i dane identyfikujące użytkownika. To one będą później używane przy endpointach chronionych. Test powinien więc potwierdzać stabilne pola kontraktu, a nie każdy przypadkowy detal odpowiedzi. Ta różnica jest kluczowa: dobry test kontraktu chroni zachowanie, ale nie przywiązuje projektu do nieistotnych szczegółów implementacyjnych.
+
+W praktyce stabilną asercją będzie na przykład sprawdzenie, że odpowiedź zawiera token w oczekiwanym polu, że token jest niepustym stringiem i że dane użytkownika odpowiadają użytkownikowi użytemu do logowania. Mniej wartościowe byłoby przywiązywanie testu do każdego pola technicznego, kolejności pól w JSON albo dokładnego tekstu komunikatu, jeśli nie jest on częścią kontraktu dla klienta. Dla negatywnego logowania warto potwierdzić, że API odrzuca błędne dane i zwraca przewidywalny status, bo ten scenariusz chroni granicę autoryzacji.
+
+Eksploracja przez <code>curl</code> jest tutaj bardzo praktyczna. Zanim agent napisze test w Playwright, warto zobaczyć realną odpowiedź API. Dzięki temu prompt i późniejsze asercje opierają się na faktach, a nie na domyśle.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l1-folder.png" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak przenieść ten wzorzec do własnego projektu?</h4>
+
+Zacznij pierwszy test API od endpointu, który ma jasne znaczenie biznesowe i stabilny kontrakt. Zanim poprosisz agenta o implementację, sprawdź endpoint ręcznie albo poproś agenta o eksplorację. Potem poproś o test, który potwierdza najważniejsze elementy odpowiedzi, a nie tylko status.
+
+Po wygenerowaniu kodu zrób review pod kątem stylu, nazw i struktury. Pierwszy test będzie później przykładem dla kolejnych testów. To jest moment, w którym warto być bardziej wymagającym niż zwykle, bo ten wzorzec zacznie się rozlewać po projekcie.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
+
+<ul>
+<li><a href="https://vimeo.com/1190945294" target="_blank" rel="noopener">Wideo na Vimeo</a></li>
+<li><a href="chatgpt-prompt.txt" target="_blank" rel="noopener">chatgpt-prompt.txt</a></li>
+<li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła i materiały dodatkowe</h4>
+
+<ul>
+<li><a href="https://playwright.dev/docs/api-testing" target="_blank" rel="noopener">Playwright, API testing</a></li>
+<li><a href="https://openai.com/academy/prompting/" target="_blank" rel="noopener">OpenAI Academy: Prompting fundamentals</a></li>
+<li><a href="https://academy.openai.com/public/clubs/work-users-ynjqu/resources/using-voice" target="_blank" rel="noopener">OpenAI Academy: Using voice</a></li>
+<li><a href="https://help.openai.com/en/articles/4936848-how-do-i-create-a-good-prompt" target="_blank" rel="noopener">OpenAI Help: How do I create a good prompt for an AI model?</a></li>
+<li><a href="https://help.openai.com/en/articles/9824968" target="_blank" rel="noopener">OpenAI Help: Prompt management in Playground</a></li>
+</ul>

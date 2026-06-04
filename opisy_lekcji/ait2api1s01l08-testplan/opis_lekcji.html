@@ -27,24 +27,57 @@ Chciałbym, żebyś mi zrobił test plan, który jest trackowalny, który ma jas
 </pre>
 
 <div align="center">
+<img class="aligncenter" src="imgpath/l8-title.png" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>O co naprawdę chodzi w tej lekcji?</h4>
+
+Na początku projektu testowego można działać liniowo: wybieramy endpoint, piszemy test, robimy review. Po kilku lekcjach taki styl przestaje wystarczać. Mamy już <code>signin</code>, <code>signup</code>, OpenAPI, Swagger UI, fixture zalogowanego użytkownika i cleanup. Pojawia się pytanie: co dalej, w jakiej kolejności i skąd będziemy wiedzieć, że pokrycie rośnie w sensowny sposób?
+
+Ta lekcja przywraca test plan jako praktyczne narzędzie pracy. Nie chodzi o ciężki dokument projektowy, którego nikt nie aktualizuje. Chodzi o żywy artefakt, który pomaga wybierać następne endpointy, zapisywać status, notować ryzyka i utrzymywać spójność decyzji.
+
+<div align="center">
 <img class="aligncenter" src="imgpath/l8-test-plan.jpg" alt=""  />
 </div>
 
-<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Cel lekcji</h4>
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka AI: planowanie staje się tańsze</h4>
 
-Celem tej lekcji są tak naprawdę dwa powiązane tematy:
+Test plany często kojarzą się z dużym kosztem utrzymania. AI zmienia tę kalkulację. Model może pomóc przygotować draft, pogrupować endpointy, zaproponować fazy i wskazać obszary ryzyka. Człowiek nadal musi zrobić review, ale nie zaczyna od pustej strony.
 
-<ul>
-<li>uporządkowanie dalszej pracy przez test plan API,</li>
-<li>pokrycie testami endpointów sesyjnych:</li>
-</ul>
+W tej lekcji AI nie służy tylko do generowania kodu. Służy do porządkowania pracy. To ważna zmiana mentalna: agent może być narzędziem projektowania procesu testowego, a nie tylko narzędziem implementacji kolejnego speca.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l8-trackable-plan.jpg" alt=""  />
+</div>
+
+Dobry plan jest trackowalny. Powinno być widać, które endpointy są pokryte, które czekają, które wymagają decyzji backendu i które są zbyt niepewne, żeby od razu automatyzować. Taki dokument pomaga też agentowi w kolejnych sesjach, bo daje mu aktualny kontekst roadmapy testów.
+
+Po każdej lekcji plan powinien dostać konkretną aktualizację, a nie ogólną notatkę &quot;zrobione&quot;. Przydatne statusy to na przykład: <code>covered</code>, gdy test automatyczny potwierdza kontrakt; <code>blocked</code>, gdy zachowanie wymaga decyzji backendu; <code>manual-only for now</code>, gdy automatyzacja byłaby krucha; oraz <code>candidate for automation</code>, gdy endpoint jest rozpoznany, ale jeszcze nie ma implementacji. Dzięki temu plan mówi nie tylko, ile testów istnieje, ale też dlaczego niektóre przypadki czekają.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka API i Playwright: refresh, logout i granice kontraktu</h4>
+
+W części implementacyjnej lekcja dotyka endpointów sesyjnych:
 
 <pre class="EnlighterJSRAW" data-enlighter-language="generic">
 POST /api/v1/users/refresh
 POST /api/v1/users/logout
 </pre>
 
-Lekcja pokazuje, że AI nie służy tylko do generowania pojedynczych testów. Może też pomóc uporządkować roadmapę, status pokrycia i kolejność dalszych działań.
+To dobre przykłady endpointów, przy których łatwo pomylić kontrakt z domysłem. Refresh token ma przedłużać albo odnawiać sesję zgodnie z zachowaniem API. Logout może oznaczać różne rzeczy w zależności od implementacji. W systemach opartych o JWT nie zawsze oznacza natychmiastową nieważność już wydanego access tokena.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l8-endpoints.jpg" alt=""  />
+</div>
+
+Dlatego test powinien potwierdzać to, co jest uzgodnione i obserwowalne, a nie to, co wydaje nam się &quot;naturalne&quot;. Jeśli backend nie gwarantuje unieważnienia tokena, test nie powinien utrwalać takiego założenia. To samo dotyczy fixture: wspólny kod pomocniczy nie może opierać się na niepotwierdzonym zachowaniu, bo wtedy wiele testów odziedziczy fałszywe założenie.
+
+Gdy semantyka tokenów jest celowo niejednoznaczna albo zależna od implementacji, dobry test może sprawdzać tylko bezpieczną część kontraktu: poprawny status odpowiedzi, wymagany format body i zachowanie potwierdzone przez backend. Resztę warto zapisać w planie jako pytanie albo ryzyko, zamiast kodować domysł w automatyzacji.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak przenieść ten wzorzec do własnego projektu?</h4>
+
+Gdy liczba endpointów rośnie, stwórz lekki plan pokrycia. Nie musi być formalny. Powinien jednak zawierać listę endpointów, status, priorytet, typ autoryzacji, najważniejsze ryzyka i decyzje, których jeszcze brakuje. Taki plan można później aktualizować po każdej implementacji.
+
+Przy endpointach związanych z sesją zachowaj szczególną ostrożność. Testuj potwierdzony kontrakt, a nie intuicję. Jeżeli zachowanie security jest niejasne, zapisz pytanie do backendu albo odłóż automatyzację konkretnego przypadku do czasu doprecyzowania.
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
 
@@ -54,175 +87,7 @@ Lekcja pokazuje, że AI nie służy tylko do generowania pojedynczych testów. M
 <li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
 </ul>
 
-<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Co było punktem startowym?</h4>
-
-Punktem startowym był folder <code>l7</code>, w którym mieliśmy już:
-
-<ul>
-<li>testy <code>signin</code> i <code>signup</code>,</li>
-<li>test <code>users/me</code>,</li>
-<li>fixture zalogowanego użytkownika,</li>
-<li>cleanup danych testowych,</li>
-<li>testy OpenAPI i Swagger UI.</li>
-</ul>
-
-Projekt był już na etapie, w którym pojedyncze testy przestają wystarczać. Potrzebujemy też widzieć:
-
-<ul>
-<li>co mamy już pokryte,</li>
-<li>co jeszcze zostało,</li>
-<li>które endpointy są łatwiejsze,</li>
-<li>które wymagają głębszego wejścia w backend i autoryzację.</li>
-</ul>
-
-<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Pattern 1: test plan wraca dzięki AI</h4>
-
-W lekcji pojawia się temat, który wielu osobom kojarzy się z bardziej formalnym testowaniem: test plan.
-
-Tradycyjnie test plany bywały krytykowane za koszt czasowy. Trzeba było je napisać, utrzymać, reviewować i aktualizować.
-
-W tym workflow ten argument staje się słabszy, bo draft planu może przygotować AI. Człowiek nie traci czasu na pisanie wszystkiego od zera, tylko:
-
-<ul>
-<li>formułuje oczekiwania,</li>
-<li>reviewuje wynik,</li>
-<li>poprawia i doprecyzowuje plan,</li>
-<li>aktualizuje go przy kolejnych lekcjach.</li>
-</ul>
-
-To jest ważna zmiana: AI obniża koszt formalizacji pracy, więc niektóre praktyki, które wcześniej wydawały się za ciężkie, znów stają się opłacalne.
-
-<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego plan musi być trackowalny?</h4>
-
-<div align="center">
-<img class="aligncenter" src="imgpath/l8-trackable-plan.jpg" alt=""  />
-</div>
-
-W tej lekcji plan nie ma być tylko ładnym dokumentem.
-
-Ma być narzędziem pracy, które:
-
-<ul>
-<li>pokazuje status endpointów,</li>
-<li>pomaga decydować, co robić dalej,</li>
-<li>rozdziela pracę na fazy,</li>
-<li>podpowiada kolejność od łatwiejszych do trudniejszych,</li>
-<li>przypomina zasady projektu, na przykład że każdy endpoint ma mieć osobny plik testowy.</li>
-</ul>
-
-To jest bardzo dobry pattern dla większego zestawu testów API. W pewnym momencie nie wystarczy już &quot;mieć coś w głowie&quot;. Potrzebny jest artefakt, do którego można wracać i który można kopiować do kolejnych lekcji.
-
-<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Pattern 2: hybrydowy workflow z różnymi modelami</h4>
-
-W materiale pojawia się też praktyczny workflow:
-
-<ul>
-<li>draft długiego planu może powstać w narzędziu webowym,</li>
-<li>potem inny agent, już w repozytorium, porządkuje go z uwzględnieniem realnego kodu i backendu.</li>
-</ul>
-
-To jest sensowny pattern cost savingu i pracy wieloetapowej:
-
-<ul>
-<li>jeden model generuje szkic,</li>
-<li>drugi model osadza go w konkretnym projekcie,</li>
-<li>człowiek zachowuje kontrolę nad wynikiem.</li>
-</ul>
-
-Nie chodzi tu o &quot;wybór najlepszego modelu raz na zawsze&quot;, tylko o praktyczne wykorzystanie mocnych stron różnych narzędzi.
-
-<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Refresh token jako osobny kontrakt</h4>
-
-<div align="center">
-<img class="aligncenter" src="imgpath/l8-endpoints.jpg" alt=""  />
-</div>
-
-Po uporządkowaniu planu przechodzimy do testów endpointu:
-
-<pre class="EnlighterJSRAW" data-enlighter-language="generic">
-POST /api/v1/users/refresh
-</pre>
-
-To ważny moment, bo pojawia się drugi rodzaj tokena: <code>refreshToken</code>.
-
-Testy sprawdzają nie tylko pozytywny scenariusz, ale też zachowania kontraktowe:
-
-<ul>
-<li>poprawne odświeżenie tokenu,</li>
-<li>walidację pustego refresh tokena,</li>
-<li>odrzucenie nieznanego tokena,</li>
-<li>odrzucenie starego tokena po rotacji.</li>
-</ul>
-
-To pokazuje, że testy API nie muszą kończyć się na &quot;czy działa happy path&quot;. Warto sprawdzać też zasady sesji i rotacji, bo to właśnie one często niosą największe ryzyka bezpieczeństwa i regresji.
-
-<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Logout i granica odpowiedzialności testu</h4>
-
-Drugim endpointem jest:
-
-<pre class="EnlighterJSRAW" data-enlighter-language="generic">
-POST /api/v1/users/logout
-</pre>
-
-Tutaj lekcja robi się szczególnie ciekawa, bo pojawia się pytanie:
-
-czy logout powinien natychmiast unieważniać także access token?
-
-Na pierwszy rzut oka mogłoby się wydawać, że tak. Ale po analizie backendu i zachowania aplikacji okazuje się, że system działa w modelu stateless JWT:
-
-<ul>
-<li>logout usuwa refresh tokeny,</li>
-<li>access token może pozostać ważny aż do wygaśnięcia,</li>
-<li>natychmiastowe unieważnianie access tokenów wymagałoby dodatkowego mechanizmu po stronie serwera.</li>
-</ul>
-
-To bardzo ważna lekcja testerska. Nie każdy zaskakujący detal jest od razu bugiem. Czasem to po prostu decyzja architektoniczna, którą trzeba potwierdzić z zespołem i jasno udokumentować.
-
-<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Test kontraktu, a nie test domysłów</h4>
-
-Jednym z najważniejszych wniosków tej lekcji jest rozróżnienie:
-
-<ul>
-<li>testujemy potwierdzony kontrakt,</li>
-<li>nie testujemy własnych domysłów o tym, jak system &quot;powinien&quot; działać.</li>
-</ul>
-
-Dlatego test <code>logout</code> skupia się na tym, co jest realnie potwierdzone:
-
-<ul>
-<li>endpoint działa,</li>
-<li>brak JWT daje <code>401</code>,</li>
-<li>błędny JWT daje <code>401</code>,</li>
-<li>refresh token staje się nieważny po logout.</li>
-</ul>
-
-Z kolei zachowanie access tokena po logout nie zostaje zakodowane jako twarde wymaganie, dopóki zespół tego jednoznacznie nie potwierdzi.
-
-<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Fixture też musi być ostrożny</h4>
-
-W review poprawiono również cleanup fixture, żeby nie opierał się bezwarunkowo na założeniu, że access token po logout zawsze będzie działał.
-
-To dobra praktyka. Kod wspólny powinien być odporny na niejednoznaczności kontraktu i nie powinien utrwalać założeń, których nie mamy potwierdzonych.
-
-<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego to jest ważne?</h4>
-
-Ta lekcja pokazuje dwa poziomy dojrzałości projektu testowego.
-
-Pierwszy poziom to same testy endpointów.
-
-Drugi poziom to:
-
-<ul>
-<li>planowanie pokrycia,</li>
-<li>śledzenie statusu,</li>
-<li>praca z backendem jako źródłem prawdy,</li>
-<li>odróżnianie kontraktu od implementacyjnych szczegółów,</li>
-<li>aktualizowanie wspólnego artefaktu, takiego jak <code>api-test-plan.md</code>.</li>
-</ul>
-
-To właśnie na tym etapie automatyzacja zaczyna przypominać świadomie rozwijany produkt, a nie zbiór przypadkowych testów.
-
-<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła</h4>
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła i materiały dodatkowe</h4>
 
 <ul>
 <li><a href="https://playwright.dev/docs/api-testing" target="_blank" rel="noopener">Playwright, API testing</a></li>

@@ -1,0 +1,141 @@
+<h2 lid='ait2api1s01l09' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 9: Zadanie 2 - testy kolejnych endpointów API</h2>
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l9-title.png" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego to zadanie jest ważne?</h4>
+
+To zadanie sprawdza, czy potrafisz samodzielnie użyć frameworku, który powstał w poprzednich lekcjach. Nie zaczynasz już od pustego projektu. Masz test plan, fixture zalogowanego użytkownika, cleanup, helpery, klientów API i kilka przykładów stylu testów.
+
+Celem nie jest więc tylko dopisanie ośmiu testów. Celem jest przećwiczenie decyzji: jak pogrupować endpointy, jak wybrać kolejność pracy, jak poprowadzić agenta, które asercje są warte utrzymania i kiedy nie zgadywać zachowania API.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak myśleć przed implementacją?</h4>
+
+Najpierw podziel endpointy na grupy. <code>traffic</code>, <code>products</code> i prompty użytkownika mają różne ryzyka testowe, więc nie powinny być traktowane jak osiem identycznych requestów.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l9-endpoint-groups.png" alt=""  />
+</div>
+
+Endpointy <code>traffic</code> są publiczne. To nie znaczy, że wystarczy sprawdzić status <code>200</code>. Publiczny endpoint nadal ma kontrakt: strukturę odpowiedzi, paginację, filtry albo pola, na których będzie polegał klient.
+
+Endpointy <code>products</code> wymagają ostrożności przy <code>id</code>. Dobry test nie zgaduje identyfikatora produktu. Najpierw pobiera listę, wybiera istniejący element, a dopiero potem sprawdza szczegół. Dzięki temu test jest bardziej odporny na różnice między środowiskami.
+
+Endpointy promptów użytkownika wymagają fixture zalogowanego użytkownika. Najważniejszy wzorzec to cykl <code>GET -&gt; PUT -&gt; GET</code>: odczytaj stan, zapisz nową wartość i potwierdź, że kolejny odczyt widzi zmianę. To znacznie mocniejsze niż samo sprawdzenie, że <code>PUT</code> zwrócił poprawny status.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l9-prompt-cycle.png" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak prowadzić agenta?</h4>
+
+Nie zaczynaj od promptu &quot;napisz testy&quot;. Zacznij od planu. Poproś agenta, żeby przeczytał <code>api-test-plan.md</code>, sprawdził OpenAPI, wskazał, które endpointy są już pokryte, a które wymagają pracy, i zaproponował kolejność implementacji.
+
+Potem poproś o krótką eksplorację kontraktu. Agent powinien rozpoznać, które endpointy są publiczne, które wymagają JWT, które można testować przez listę i szczegół, a które wymagają cyklu zapisu i odczytu. Dopiero po tym warto zaakceptować plan implementacji.
+
+Po implementacji poproś o review diffu, ale nie traktuj odpowiedzi agenta jako wyroku. Review ma pomóc znaleźć problemy, a nie zastąpić Twoje czytanie kodu. Na końcu plan testów powinien zostać zaktualizowany, bo inaczej projekt traci trackowalność.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Na co uważać w testach API?</h4>
+
+Najczęstsze błędy w tym zadaniu wynikają z pośpiechu. Agent może sprawdzić tylko statusy, użyć hardcoded <code>product id</code>, wymieszać endpointy publiczne i chronione w nieczytelny sposób albo zapomnieć o aktualizacji planu.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l9-pitfalls.png" alt=""  />
+</div>
+
+Warto też uważać na zbyt szerokie helpery. Jeżeli agent tworzy abstrakcję tylko dla jednego przypadku, może to być niepotrzebne. Jeżeli jednak podobny wzorzec pojawia się w kilku endpointach, helper albo klient API może poprawić czytelność.
+
+Przed uznaniem zadania za gotowe zrób krótkie self-review. Sprawdź, czy testy nie mają hardcoded product ID, czy asercje mówią coś więcej niż sam status, czy endpointy publiczne i chronione są czytelnie rozdzielone, czy cykl <code>PUT -&gt; GET</code> naprawdę potwierdza zapis promptu, czy plan testów został zaktualizowany i czy agent nie dodał abstrakcji, których nie potrafisz uzasadnić.
+
+Szczegółowa lista endpointów i kryteria akceptacji znajduje się w <a href="ZADANIE.md" target="_blank" rel="noopener">ZADANIE.md</a>. Potraktuj ten plik jako kontrakt zadania, a opis lekcji jako wskazówki, jak o tym zadaniu myśleć.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
+
+<ul>
+<li><a href="https://vimeo.com/1198418199" target="_blank" rel="noopener">Wideo na Vimeo</a></li>
+<li><a href="ZADANIE.md" target="_blank" rel="noopener">ZADANIE.md</a></li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła i materiały dodatkowe</h4>
+
+<ul>
+<li><a href="https://playwright.dev/docs/api-testing" target="_blank" rel="noopener">Playwright, API testing</a></li>
+<li><a href="https://playwright.dev/docs/test-fixtures" target="_blank" rel="noopener">Playwright, Fixtures</a></li>
+<li><a href="https://playwright.dev/docs/api/class-apirequestcontext" target="_blank" rel="noopener">Playwright, APIRequestContext</a></li>
+<li><a href="https://spec.openapis.org/oas/latest.html" target="_blank" rel="noopener">OpenAPI Specification</a></li>
+<li><a href="https://owasp.org/www-project-api-security-testing-framework/" target="_blank" rel="noopener">OWASP API Security Testing Framework</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP REST Security Cheat Sheet</a></li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Zadanie praktyczne</h4>
+
+Przygotuj testy API w Playwright dla kolejnego zestawu endpointów. Tym razem celem nie jest samo sprawdzenie, czy API odpowiada, tylko zbudowanie sensownego pokrycia dla kilku typów operacji:
+
+<ul>
+<li>endpointów publicznych,</li>
+<li>endpointów wymagających zalogowanego użytkownika,</li>
+<li>listowania i pobierania pojedynczego zasobu,</li>
+<li>odczytu i aktualizacji ustawień użytkownika.</li>
+</ul>
+
+Zanim poprosisz agenta AI o implementację, poproś go o sprawdzenie aktualnego planu testów i o krótką propozycję kolejności pracy.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Endpointy do pokrycia</h4>
+
+Użyj poniższych 8 operacji:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+GET /api/v1/traffic/info
+GET /api/v1/traffic/logs
+GET /api/v1/products
+GET /api/v1/products/{id}
+GET /api/v1/users/chat-system-prompt
+PUT /api/v1/users/chat-system-prompt
+GET /api/v1/users/tool-system-prompt
+PUT /api/v1/users/tool-system-prompt
+</pre>
+
+Krótki opis endpointów:
+
+<ul>
+<li><code>GET /api/v1/traffic/info</code> zwraca informacje potrzebne do monitorowania ruchu HTTP, między innymi endpoint WebSocket i topic.</li>
+<li><code>GET /api/v1/traffic/logs</code> zwraca stronicowaną listę zarejestrowanych logów ruchu HTTP i pozwala filtrować wyniki po metodzie, statusie, ścieżce, tekście oraz zakresie czasu.</li>
+<li><code>GET /api/v1/products</code> zwraca katalog produktów widoczny dla zalogowanego klienta.</li>
+<li><code>GET /api/v1/products/{id}</code> zwraca pojedynczy produkt po identyfikatorze albo błąd, jeśli produkt nie istnieje.</li>
+<li><code>GET /api/v1/users/chat-system-prompt</code> zwraca aktualny prompt czatu dla zalogowanego użytkownika, czyli zapisany override albo wartość domyślną.</li>
+<li><code>PUT /api/v1/users/chat-system-prompt</code> zapisuje nowy prompt czatu dla zalogowanego użytkownika.</li>
+<li><code>GET /api/v1/users/tool-system-prompt</code> zwraca aktualny prompt używany przy tool callingu dla zalogowanego użytkownika, czyli zapisany override albo wartość domyślną.</li>
+<li><code>PUT /api/v1/users/tool-system-prompt</code> zapisuje nowy prompt używany przy tool callingu dla zalogowanego użytkownika.</li>
+</ul>
+
+Endpointy <code>traffic</code> są publiczne. Endpointy <code>products</code> oraz <code>users/*-system-prompt</code> wymagają autoryzacji JWT, więc testy powinny używać istniejących fixture&#39;ów i helperów dla zalogowanego użytkownika.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak pracować z agentem AI</h4>
+
+W tym zadaniu nie zaczynaj od promptu &quot;napisz testy&quot;. Poprowadź agenta przez proces:
+
+<ol>
+<li>Poproś agenta o przeczytanie aktualnego planu testów API.</li>
+<li>Poproś o wskazanie, które z 8 endpointów są już pokryte, a które nadal wymagają testów.</li>
+<li>Poproś o sprawdzenie kontraktu w OpenAPI oraz, jeśli to możliwe, krótką eksplorację live API przez <code>curl</code>.</li>
+<li>Poproś o plan implementacji: jakie pliki zmieni, jakie helpery wykorzysta i jakie przypadki sprawdzi.</li>
+<li>Dopiero po zaakceptowaniu planu poproś o implementację testów.</li>
+<li>Po implementacji poproś o review aktualnego diffu.</li>
+<li>Poproś o uruchomienie nowych testów, a potem pełnego zestawu testów API.</li>
+<li>Na końcu poproś o aktualizację planu testów, żeby było jasne, co zostało ukończone.</li>
+</ol>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Kryteria akceptacji</h4>
+
+<ul>
+<li>Wszystkie 8 operacji ma sensowne pokrycie testami.</li>
+<li>Testy jasno rozróżniają endpointy publiczne i endpointy wymagające JWT.</li>
+<li>Dla endpointów z body odpowiedzi testy sprawdzają stabilne pola, a nie tylko sam status <code>200</code>.</li>
+<li>Testy promptów potwierdzają, że zapis przez <code>PUT</code> jest widoczny przy kolejnym <code>GET</code>.</li>
+<li>Testy produktów nie zakładają przypadkowego <code>id</code>, jeśli można pobrać istniejący produkt z listy.</li>
+<li><code>GET /api/v1/traffic/logs</code> ma sprawdzoną strukturę stronicowania i przynajmniej jeden podstawowy filtr.</li>
+<li>Plan testów API jest zaktualizowany po implementacji.</li>
+<li>Nowe testy i pełny suite API zostały uruchomione.</li>
+<li>Review diffu nie wskazuje zmian niezwiązanych z zadaniem.</li>
+</ul>

@@ -1,20 +1,49 @@
 # Lekcja 8: Testplan
 
-![Lekcja 8 - Testplan](images/l8-test-plan.jpg)
+![Lekcja 8 - Testplan](images/l8-title.png)
 
-## Cel lekcji
+## O co naprawdę chodzi w tej lekcji?
 
-Celem tej lekcji są tak naprawdę dwa powiązane tematy:
+Na początku projektu testowego można działać liniowo: wybieramy endpoint, piszemy test, robimy review. Po kilku lekcjach taki styl przestaje wystarczać. Mamy już `signin`, `signup`, OpenAPI, Swagger UI, fixture zalogowanego użytkownika i cleanup. Pojawia się pytanie: co dalej, w jakiej kolejności i skąd będziemy wiedzieć, że pokrycie rośnie w sensowny sposób?
 
-- uporządkowanie dalszej pracy przez test plan API,
-- pokrycie testami endpointów sesyjnych:
+Ta lekcja przywraca test plan jako praktyczne narzędzie pracy. Nie chodzi o ciężki dokument projektowy, którego nikt nie aktualizuje. Chodzi o żywy artefakt, który pomaga wybierać następne endpointy, zapisywać status, notować ryzyka i utrzymywać spójność decyzji.
+
+![Test plan jako artefakt pracy](images/l8-test-plan.jpg)
+
+## Ścieżka AI: planowanie staje się tańsze
+
+Test plany często kojarzą się z dużym kosztem utrzymania. AI zmienia tę kalkulację. Model może pomóc przygotować draft, pogrupować endpointy, zaproponować fazy i wskazać obszary ryzyka. Człowiek nadal musi zrobić review, ale nie zaczyna od pustej strony.
+
+W tej lekcji AI nie służy tylko do generowania kodu. Służy do porządkowania pracy. To ważna zmiana mentalna: agent może być narzędziem projektowania procesu testowego, a nie tylko narzędziem implementacji kolejnego speca.
+
+![Trackowalny plan testów API](images/l8-trackable-plan.jpg)
+
+Dobry plan jest trackowalny. Powinno być widać, które endpointy są pokryte, które czekają, które wymagają decyzji backendu i które są zbyt niepewne, żeby od razu automatyzować. Taki dokument pomaga też agentowi w kolejnych sesjach, bo daje mu aktualny kontekst roadmapy testów.
+
+Po każdej lekcji plan powinien dostać konkretną aktualizację, a nie ogólną notatkę "zrobione". Przydatne statusy to na przykład: `covered`, gdy test automatyczny potwierdza kontrakt; `blocked`, gdy zachowanie wymaga decyzji backendu; `manual-only for now`, gdy automatyzacja byłaby krucha; oraz `candidate for automation`, gdy endpoint jest rozpoznany, ale jeszcze nie ma implementacji. Dzięki temu plan mówi nie tylko, ile testów istnieje, ale też dlaczego niektóre przypadki czekają.
+
+## Ścieżka API i Playwright: refresh, logout i granice kontraktu
+
+W części implementacyjnej lekcja dotyka endpointów sesyjnych:
 
 ```text
 POST /api/v1/users/refresh
 POST /api/v1/users/logout
 ```
 
-Lekcja pokazuje, że AI nie służy tylko do generowania pojedynczych testów. Może też pomóc uporządkować roadmapę, status pokrycia i kolejność dalszych działań.
+To dobre przykłady endpointów, przy których łatwo pomylić kontrakt z domysłem. Refresh token ma przedłużać albo odnawiać sesję zgodnie z zachowaniem API. Logout może oznaczać różne rzeczy w zależności od implementacji. W systemach opartych o JWT nie zawsze oznacza natychmiastową nieważność już wydanego access tokena.
+
+![Endpointy testowane w lekcji](images/l8-endpoints.jpg)
+
+Dlatego test powinien potwierdzać to, co jest uzgodnione i obserwowalne, a nie to, co wydaje nam się "naturalne". Jeśli backend nie gwarantuje unieważnienia tokena, test nie powinien utrwalać takiego założenia. To samo dotyczy fixture: wspólny kod pomocniczy nie może opierać się na niepotwierdzonym zachowaniu, bo wtedy wiele testów odziedziczy fałszywe założenie.
+
+Gdy semantyka tokenów jest celowo niejednoznaczna albo zależna od implementacji, dobry test może sprawdzać tylko bezpieczną część kontraktu: poprawny status odpowiedzi, wymagany format body i zachowanie potwierdzone przez backend. Resztę warto zapisać w planie jako pytanie albo ryzyko, zamiast kodować domysł w automatyzacji.
+
+## Jak przenieść ten wzorzec do własnego projektu?
+
+Gdy liczba endpointów rośnie, stwórz lekki plan pokrycia. Nie musi być formalny. Powinien jednak zawierać listę endpointów, status, priorytet, typ autoryzacji, najważniejsze ryzyka i decyzje, których jeszcze brakuje. Taki plan można później aktualizować po każdej implementacji.
+
+Przy endpointach związanych z sesją zachowaj szczególną ostrożność. Testuj potwierdzony kontrakt, a nie intuicję. Jeżeli zachowanie security jest niejasne, zapisz pytanie do backendu albo odłóż automatyzację konkretnego przypadku do czasu doprecyzowania.
 
 ## Materiały z lekcji
 
@@ -22,149 +51,7 @@ Lekcja pokazuje, że AI nie służy tylko do generowania pojedynczych testów. M
 - [chatgpt-prompt.txt](chatgpt-prompt.txt)
 - [codex-podsumowanie-sesji.md](codex-podsumowanie-sesji.md)
 
-## Co było punktem startowym?
-
-Punktem startowym był folder `l7`, w którym mieliśmy już:
-
-- testy `signin` i `signup`,
-- test `users/me`,
-- fixture zalogowanego użytkownika,
-- cleanup danych testowych,
-- testy OpenAPI i Swagger UI.
-
-Projekt był już na etapie, w którym pojedyncze testy przestają wystarczać. Potrzebujemy też widzieć:
-
-- co mamy już pokryte,
-- co jeszcze zostało,
-- które endpointy są łatwiejsze,
-- które wymagają głębszego wejścia w backend i autoryzację.
-
-## Pattern 1: test plan wraca dzięki AI
-
-W lekcji pojawia się temat, który wielu osobom kojarzy się z bardziej formalnym testowaniem: test plan.
-
-Tradycyjnie test plany bywały krytykowane za koszt czasowy. Trzeba było je napisać, utrzymać, reviewować i aktualizować.
-
-W tym workflow ten argument staje się słabszy, bo draft planu może przygotować AI. Człowiek nie traci czasu na pisanie wszystkiego od zera, tylko:
-
-- formułuje oczekiwania,
-- reviewuje wynik,
-- poprawia i doprecyzowuje plan,
-- aktualizuje go przy kolejnych lekcjach.
-
-To jest ważna zmiana: AI obniża koszt formalizacji pracy, więc niektóre praktyki, które wcześniej wydawały się za ciężkie, znów stają się opłacalne.
-
-## Dlaczego plan musi być trackowalny?
-
-![Trackowalny plan testów API](images/l8-trackable-plan.jpg)
-
-W tej lekcji plan nie ma być tylko ładnym dokumentem.
-
-Ma być narzędziem pracy, które:
-
-- pokazuje status endpointów,
-- pomaga decydować, co robić dalej,
-- rozdziela pracę na fazy,
-- podpowiada kolejność od łatwiejszych do trudniejszych,
-- przypomina zasady projektu, na przykład że każdy endpoint ma mieć osobny plik testowy.
-
-To jest bardzo dobry pattern dla większego zestawu testów API. W pewnym momencie nie wystarczy już "mieć coś w głowie". Potrzebny jest artefakt, do którego można wracać i który można kopiować do kolejnych lekcji.
-
-## Pattern 2: hybrydowy workflow z różnymi modelami
-
-W materiale pojawia się też praktyczny workflow:
-
-- draft długiego planu może powstać w narzędziu webowym,
-- potem inny agent, już w repozytorium, porządkuje go z uwzględnieniem realnego kodu i backendu.
-
-To jest sensowny pattern cost savingu i pracy wieloetapowej:
-
-- jeden model generuje szkic,
-- drugi model osadza go w konkretnym projekcie,
-- człowiek zachowuje kontrolę nad wynikiem.
-
-Nie chodzi tu o "wybór najlepszego modelu raz na zawsze", tylko o praktyczne wykorzystanie mocnych stron różnych narzędzi.
-
-## Refresh token jako osobny kontrakt
-
-![Endpointy testowane w lekcji](images/l8-endpoints.jpg)
-
-Po uporządkowaniu planu przechodzimy do testów endpointu:
-
-```text
-POST /api/v1/users/refresh
-```
-
-To ważny moment, bo pojawia się drugi rodzaj tokena: `refreshToken`.
-
-Testy sprawdzają nie tylko pozytywny scenariusz, ale też zachowania kontraktowe:
-
-- poprawne odświeżenie tokenu,
-- walidację pustego refresh tokena,
-- odrzucenie nieznanego tokena,
-- odrzucenie starego tokena po rotacji.
-
-To pokazuje, że testy API nie muszą kończyć się na "czy działa happy path". Warto sprawdzać też zasady sesji i rotacji, bo to właśnie one często niosą największe ryzyka bezpieczeństwa i regresji.
-
-## Logout i granica odpowiedzialności testu
-
-Drugim endpointem jest:
-
-```text
-POST /api/v1/users/logout
-```
-
-Tutaj lekcja robi się szczególnie ciekawa, bo pojawia się pytanie:
-
-czy logout powinien natychmiast unieważniać także access token?
-
-Na pierwszy rzut oka mogłoby się wydawać, że tak. Ale po analizie backendu i zachowania aplikacji okazuje się, że system działa w modelu stateless JWT:
-
-- logout usuwa refresh tokeny,
-- access token może pozostać ważny aż do wygaśnięcia,
-- natychmiastowe unieważnianie access tokenów wymagałoby dodatkowego mechanizmu po stronie serwera.
-
-To bardzo ważna lekcja testerska. Nie każdy zaskakujący detal jest od razu bugiem. Czasem to po prostu decyzja architektoniczna, którą trzeba potwierdzić z zespołem i jasno udokumentować.
-
-## Test kontraktu, a nie test domysłów
-
-Jednym z najważniejszych wniosków tej lekcji jest rozróżnienie:
-
-- testujemy potwierdzony kontrakt,
-- nie testujemy własnych domysłów o tym, jak system "powinien" działać.
-
-Dlatego test `logout` skupia się na tym, co jest realnie potwierdzone:
-
-- endpoint działa,
-- brak JWT daje `401`,
-- błędny JWT daje `401`,
-- refresh token staje się nieważny po logout.
-
-Z kolei zachowanie access tokena po logout nie zostaje zakodowane jako twarde wymaganie, dopóki zespół tego jednoznacznie nie potwierdzi.
-
-## Fixture też musi być ostrożny
-
-W review poprawiono również cleanup fixture, żeby nie opierał się bezwarunkowo na założeniu, że access token po logout zawsze będzie działał.
-
-To dobra praktyka. Kod wspólny powinien być odporny na niejednoznaczności kontraktu i nie powinien utrwalać założeń, których nie mamy potwierdzonych.
-
-## Dlaczego to jest ważne?
-
-Ta lekcja pokazuje dwa poziomy dojrzałości projektu testowego.
-
-Pierwszy poziom to same testy endpointów.
-
-Drugi poziom to:
-
-- planowanie pokrycia,
-- śledzenie statusu,
-- praca z backendem jako źródłem prawdy,
-- odróżnianie kontraktu od implementacyjnych szczegółów,
-- aktualizowanie wspólnego artefaktu, takiego jak `api-test-plan.md`.
-
-To właśnie na tym etapie automatyzacja zaczyna przypominać świadomie rozwijany produkt, a nie zbiór przypadkowych testów.
-
-## Źródła
+## Źródła i materiały dodatkowe
 
 - [Playwright, API testing](https://playwright.dev/docs/api-testing)
 - [Playwright, Fixtures](https://playwright.dev/docs/test-fixtures)

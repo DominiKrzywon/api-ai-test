@@ -1,0 +1,95 @@
+<h2 lid='ait2api1s01l03' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 3: Testy API dla endpointu signup</h2>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
+<strong>Prompty użyte w Codex</strong>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+I wish to cover /users/signup tests now. Before I start please perform some exploratory tests, see README.md and api-docs.json on how to perform them
+
+where there any bugs?
+
+I’m working on API tests in a Playwright project. I want to cover the registration endpoint with tests. You have access to the API docs, so check the request schemas there. You also understand what response codes can be returned, so verify that as well based on the docs. For registration, make sure the test data is random. Use Faker.js. Create a high-quality test data generator in the Generators folder. The generator should be well written, produce realistic random data, and support users from different countries because this is an international application. Create the registration tests as well. Run the tests and make sure they pass. I’ll review everything afterwards.
+
+Do we enforce that username is at least 4 chars?
+
+Rename Generators folder to generators
+
+rename generators to generator
+
+Rename the method to generatorUser, not signup const user = UserGenerator.signupUser();
+
+generateUser
+
+do not cleanup the user yet
+
+ok, update docs
+</pre>
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l3-title.png" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>O co naprawdę chodzi w tej lekcji?</h4>
+
+<code>signup</code> wygląda jak naturalne rozwinięcie lekcji o <code>signin</code>, ale testowanie rejestracji ma inny charakter. Logowanie pracuje na istniejącym użytkowniku. Rejestracja tworzy nowy stan w systemie. To oznacza, że test musi myśleć o danych testowych, unikalności i konsekwencjach wielokrotnego uruchamiania suite.
+
+Ta lekcja pokazuje moment, w którym testy API zaczynają potrzebować własnych małych narzędzi: generatora użytkowników, klienta HTTP i sensownego podziału odpowiedzialności. Bez tego każdy test będzie sam budował dane i wysyłał requesty w trochę innym stylu.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka AI: eksploracja przed implementacją</h4>
+
+Agent może napisać testy szybciej niż człowiek, ale tylko wtedy, gdy wie, co naprawdę ma sprawdzić. Przy <code>signup</code> szczególnie łatwo o fałszywe założenia: jakie pola są wymagane, jakie statusy zwraca API, czy email musi być unikalny, jak wygląda odpowiedź błędu i które pola odpowiedzi są stabilne.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l3-exploration.png" alt=""  />
+</div>
+
+Dlatego przed implementacją warto poprosić agenta o eksplorację endpointu. Niech sprawdzi dokumentację, wykona przykładowe requesty i opisze obserwacje. W ten sposób agent sam buduje kontekst zadania, a człowiek może ocenić, czy proponowane przypadki testowe wynikają z realnego kontraktu API.
+
+W tej lekcji pojawia się też dobry przykład kontroli nad agentem. Jeżeli agent dodaje zbyt dużo logowania, miesza helpery z testami albo tworzy niepotrzebne abstrakcje, review powinno to zatrzymać. AI ma przyspieszać pracę, ale nie powinno dyktować architektury projektu testowego bez kontroli.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l3-prompt.png" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka API i Playwright: dane testowe jako część projektu</h4>
+
+Test <code>signup</code> nie powinien używać stałego emaila ani stałej nazwy użytkownika. Taki test przejdzie raz, a potem zacznie zależeć od stanu środowiska. Dlatego potrzebujemy generatora danych, który tworzy unikalnego użytkownika w przewidywalny sposób.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l3-generator.png" alt=""  />
+</div>
+
+Generator nie jest ozdobnikiem. To granica odpowiedzialności. Test nie powinien wiedzieć, jak dokładnie budujemy losowy email, jakiego prefiksu używamy i jak pilnujemy unikalności. Test powinien widzieć gotowego użytkownika i sprawdzać zachowanie endpointu.
+
+W Playwright test API powinien pozostać czytelny: przygotuj dane, wyślij request, sprawdź status i stabilne pola odpowiedzi. Jeżeli w teście zaczyna pojawiać się dużo logiki generowania, parsowania albo formatowania, to znak, że część odpowiedzialności powinna trafić do helpera, klienta albo asercji.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l3-review.png" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak przenieść ten wzorzec do własnego projektu?</h4>
+
+Każdy endpoint, który tworzy stan, wymaga strategii danych testowych. Zacznij od pytania, czy test może użyć danych statycznych, czy potrzebuje danych generowanych per uruchomienie. Przy rejestracji prawie zawsze potrzebujesz unikalności.
+
+Potem zdecyduj, gdzie kończy się generator, gdzie zaczyna klient API, a gdzie jest właściwy test. Dobra struktura sprawia, że kolejne testy są krótsze i bardziej zrozumiałe. Zła struktura sprawia, że każdy scenariusz kopiuje techniczne szczegóły i coraz trudniej ocenić, co naprawdę jest testowane.
+
+Unikalne dane rozwiązują problem ponownego uruchomienia testu, ale nie rozwiązują całego cyklu życia danych. Na małym etapie kursu wystarczy generować nowych użytkowników, bo dzięki temu testy nie zderzają się ze sobą. W większym projekcie trzeba wrócić do pytania o cleanup, izolowane środowisko albo prefiksy danych testowych. W przeciwnym razie poprawnie działający test może stopniowo zaśmiecać system, na którym pracuje cały zespół.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l3-recap.png" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
+
+<ul>
+<li><a href="https://vimeo.com/1190946082" target="_blank" rel="noopener">Wideo na Vimeo</a></li>
+<li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła i materiały dodatkowe</h4>
+
+<ul>
+<li><a href="https://playwright.dev/docs/api-testing" target="_blank" rel="noopener">Playwright, API testing</a></li>
+<li><a href="https://fakerjs.dev/guide/" target="_blank" rel="noopener">Faker, Getting Started</a></li>
+<li><a href="https://fakerjs.dev/guide/localization" target="_blank" rel="noopener">Faker, Localization</a></li>
+<li><a href="https://martinfowler.com/articles/reduce-friction-ai/" target="_blank" rel="noopener">Martin Fowler, Patterns for Reducing Friction in AI-Assisted Development</a></li>
+</ul>

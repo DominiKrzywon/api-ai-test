@@ -2,6 +2,12 @@
 
 This directory is the authoring source for AI Testers lesson descriptions.
 
+Before rewriting lesson descriptions, use:
+
+```text
+lesson-description-standards.md
+```
+
 For the full publishing handoff, Vimeo links, and GitHub review links, see:
 
 ```text
@@ -33,19 +39,19 @@ node scripts/lesson-html.mjs validate
 Validate one lesson:
 
 ```bash
-node scripts/lesson-html.mjs validate l1-signin
+node scripts/lesson-html.mjs validate ait2api1s01l01-signin
 ```
 
 Generate one lesson:
 
 ```bash
-node scripts/lesson-html.mjs generate l1-signin
+node scripts/lesson-html.mjs generate ait2api1s01l01-signin
 ```
 
 Validate a direct HTML file:
 
 ```bash
-node scripts/lesson-html.mjs validate visuals-ai-testers/opisy_lekcji/l1-signin/opis_lekcji.html
+node scripts/lesson-html.mjs validate visuals-ai-testers/opisy_lekcji/ait2api1s01l01-signin/opis_lekcji.html
 ```
 
 The validator enforces the platform fragment shape:

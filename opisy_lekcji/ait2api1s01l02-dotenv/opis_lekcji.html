@@ -1,0 +1,84 @@
+<h2 lid='ait2api1s01l02' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 2: Dotenv i bezpieczniejsze credentiale</h2>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
+<strong>Prompty użyte w Codex</strong>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+l2/support/config.ts I have crentials harcoded in the repo   username: process.env.API_LOGIN_USERNAME ?? &#39;slaweczek&#39;,
+  password: process.env.API_LOGIN_PASSWORD ?? &#39;slaweczek&#39;,. What are playwright best practices how to store them securely? What options do we have? What is your recommendation?
+
+Ok, implement .env flow, install dotenev, etc.
+
+Analyse current git diff changes, is it safe to commit them? Perform a code review. Can things be simplified?
+</pre>
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l2-title.png" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>O co naprawdę chodzi w tej lekcji?</h4>
+
+Ta lekcja zaczyna się od pozornie małego problemu: credentiale znajdują się w kodzie testów. W praktyce jest to jedna z tych decyzji, które szybko przestają być &quot;małym problemem&quot;. Sekrety w repozytorium utrudniają współpracę, zwiększają ryzyko wycieku i sprawiają, że projekt testowy jest mniej przenośny.
+
+Przeniesienie wartości do <code>.env</code> nie jest tylko refaktoryzacją. To wprowadzenie granicy między kodem a konfiguracją środowiska. Kod powinien wiedzieć, jakich zmiennych potrzebuje. Nie powinien jednak przechowywać prawdziwych sekretów. Dokumentacja powinna mówić, jak przygotować lokalne środowisko, ale bez ujawniania wartości.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka AI: agent jako partner do decyzji technicznej</h4>
+
+W tej lekcji agent nie dostaje od razu zadania &quot;zmień kod&quot;. Najpierw ma pomóc w rozpoznaniu opcji. To ważny wzorzec pracy z AI: zanim agent zacznie edytować pliki, może porównać możliwe rozwiązania, wskazać ryzyka i zaproponować prostą ścieżkę.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l2-pair-programming.png" alt=""  />
+</div>
+
+Przy konfiguracji i sekretach taka rozmowa jest szczególnie cenna, bo błędy często nie są widoczne w samej implementacji. Testy mogą przechodzić, a mimo to projekt może mieć sekret w repozytorium, brak <code>.env.example</code>, niejasny README albo cichy fallback, który ukrywa błędną konfigurację.
+
+Po implementacji agent wraca w roli reviewera. To drugi ważny wzorzec z tej lekcji. Proszenie AI o review diffu ma sens wtedy, gdy człowiek wie, czego szuka: czy sekret nie został w kodzie, czy <code>.gitignore</code> jest poprawny, czy komunikat błędu jest czytelny i czy rozwiązanie nie jest zbyt skomplikowane.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l2-review.png" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka API i Playwright: konfiguracja jako część testowalności</h4>
+
+Testy API prawie zawsze zależą od środowiska. Potrzebują adresu API, użytkownika testowego, hasła, tokenów albo flag. Jeżeli te wartości są zaszyte w kodzie, testy działają tylko w jednym kontekście. Jeżeli są pobierane z konfiguracji, projekt może działać lokalnie, w CI i na różnych środowiskach bez zmiany kodu.
+
+W tej lekcji ważny jest też fail fast. Gdy brakuje wymaganej zmiennej, testy powinny zatrzymać się wcześnie z jasnym komunikatem. Cichy fallback jest wygodny tylko przez chwilę. Później utrudnia debugowanie, bo testy zaczynają działać na przypadkowych wartościach albo łączą się z nie tym środowiskiem.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l2-prompt.png" alt=""  />
+</div>
+
+<code>.env.example</code> pełni tu rolę kontraktu konfiguracji. Pokazuje, jakie zmienne są wymagane, ale nie zawiera prawdziwych sekretów. README powinno wyjaśnić, jak przygotować własny <code>.env</code>. Dzięki temu konfiguracja staje się częścią projektu, a nie wiedzą ukrytą u jednej osoby.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l2-folder.png" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak przenieść ten wzorzec do własnego projektu?</h4>
+
+Przejrzyj projekt testowy pod kątem wartości, które nie powinny być w kodzie: hasła, tokeny, adresy środowisk, identyfikatory kont testowych. Dla każdej takiej wartości zdecyduj, czy powinna trafić do zmiennej środowiskowej, konfiguracji CI albo bezpiecznego magazynu sekretów.
+
+Najprostsza reguła transferu jest taka: lokalne wartości trafiają do prywatnego <code>.env</code>, nazwy wymaganych zmiennych i przykładowe puste wartości trafiają do <code>.env.example</code>, a prawdziwe wartości używane w pipeline trafiają do secret store w CI. Te trzy warstwy nie powinny się mieszać. <code>.env.example</code> ma uczyć konfiguracji, a nie przechowywać sekret. CI ma dostarczać realne wartości bez commitowania ich do repozytorium.
+
+Następnie zadbaj o trzy rzeczy: <code>.env.example</code>, jasny błąd przy braku konfiguracji i instrukcję w README. To mała inwestycja, ale znacząco poprawia przenośność testów i bezpieczeństwo pracy zespołu.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l2-recap.png" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
+
+<ul>
+<li><a href="https://vimeo.com/1190945293" target="_blank" rel="noopener">Wideo na Vimeo</a></li>
+<li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła i materiały dodatkowe</h4>
+
+<ul>
+<li><a href="https://playwright.dev/docs/test-parameterize#env-files" target="_blank" rel="noopener">Playwright, Environment variables and <code>.env</code> files</a></li>
+<li><a href="https://github.com/motdotla/dotenv#readme" target="_blank" rel="noopener">dotenv, README and configuration options</a></li>
+<li><a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets" target="_blank" rel="noopener">GitHub Actions, Using secrets in workflows</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP, Secrets Management Cheat Sheet</a></li>
+<li><a href="https://github.blog/ai-and-ml/github-copilot/beyond-prompt-crafting-how-to-be-a-better-partner-for-your-ai-pair-programmer/" target="_blank" rel="noopener">GitHub Blog, Beyond prompt crafting: How to be a better partner for your AI pair programmer</a></li>
+<li><a href="https://docs.github.com/en/copilot/responsible-use/code-review" target="_blank" rel="noopener">GitHub Docs, Responsible use of GitHub Copilot code review</a></li>
+</ul>
