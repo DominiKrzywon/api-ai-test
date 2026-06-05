@@ -46,27 +46,9 @@ Największe ryzyko w takim trybie pracy polega na tym, że agent brzmi pewnie na
 
 Ta lekcja jest też dobrym momentem, żeby zauważyć zmianę w dynamice pracy. Im więcej projekt ma kontekstu, tym krótsze mogą być kolejne prompty. To nie dzieje się magicznie. To efekt wcześniejszych decyzji: planu testów, standardów kodu, fixture'ów, klientów API i procedur, które agent może rozpoznać.
 
-## Artefakty WebM do review
-
-Te krótkie klipy nie są osadzane w platformowym HTML przez obecny generator, ale zostają w folderze lekcji jako lekkie artefakty do przeglądu i ewentualnego użycia poza standardowym opisem:
-
-- [Przejście intro do lekcji](media/l10-intro-transition.webm)
-- [Plansza: struktura projektu](media/l10-project-structure.webm)
-- [Plansza: workflow do skilla](media/l10-workflow-to-skill.webm)
-- [Plansza: kontekst skraca prompt](media/l10-context-shorter-prompts.webm)
-
 ## Materiały z lekcji
 
 - `api-test-plan.md` w folderze lekcji `l10`
 - testy API w `l10/tests/api`
 - klienci HTTP w `l10/httpclients`
 - typy odpowiedzi w `l10/types`
-
-## Źródła i materiały dodatkowe
-
-- [Playwright, API testing](https://playwright.dev/docs/api-testing)
-- [Playwright, Fixtures](https://playwright.dev/docs/test-fixtures)
-- [Playwright, APIRequestContext](https://playwright.dev/docs/api/class-apirequestcontext)
-- [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
-- [OWASP REST Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
