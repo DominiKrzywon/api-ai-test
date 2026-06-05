@@ -14,8 +14,6 @@ W tym rozwiązaniu szczególnie ważny jest moment eksploracji. Agent przed impl
 
 Najważniejszy wzorzec z tej lekcji to świadome spowolnienie początku pracy. Najpierw prosisz agenta o sprawdzenie planu testów i kontraktu API. Potem prosisz go o eksplorację live endpointów. Dopiero gdy wiesz, co działa, co jest nieudokumentowane i czego nie warto automatyzować bez decyzji zespołu, przechodzisz do planu implementacji.
 
-![Struktura dodana w rozwiązaniu](images/l10-project-structure.webp)
-
 Ten rytm ma praktyczny sens. Jeżeli agent od razu generuje testy, może utrwalić przypadkowe zachowanie API. Jeżeli najpierw raportuje obserwacje, możesz oddzielić trzy rzeczy: stabilny kontrakt, backendowy bug oraz zachowanie niejasne, które wymaga decyzji. To jest różnica między "AI napisało testy" a realnym testowaniem z użyciem AI.
 
 W drugiej części lekcji pojawia się zapowiedź kolejnego poziomu pracy: procedury, którą można potem zamienić w skill. Najpierw powtarzasz z agentem proces ręcznie: eksploracja, findings, plan, implementacja, review i testy. Gdy ten proces zaczyna być powtarzalny, warto go spisać, żeby kolejne zadania nie zaczynały się od zera.
@@ -29,6 +27,8 @@ To jest też dobry przykład tego, dlaczego warto utrzymywać artefakty projekto
 ## Ścieżka API i Playwright: stabilne pokrycie zamiast samych statusów
 
 Od strony API lekcja rozwija zadanie z ośmioma endpointami: `traffic`, `products` oraz promptami użytkownika. Najważniejsze nie jest to, że każdy endpoint dostał osobny test, tylko to, jak dobrano asercje do charakteru endpointu.
+
+![Struktura dodana w rozwiązaniu](images/l10-project-structure.webp)
 
 Endpointy `traffic` są publiczne, ale nadal mają kontrakt. Test `GET /api/v1/traffic/info` może sprawdzić konkretne pola odpowiedzi, bo są deterministyczne. Test `GET /api/v1/traffic/logs` powinien być ostrożniejszy: logi są zależne od aktywności aplikacji, więc lepiej sprawdzać strukturę strony, rozmiar odpowiedzi i kształt wpisów niż dokładną liczbę elementów.
 
