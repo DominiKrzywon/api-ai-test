@@ -1,6 +1,6 @@
 # Lekcja 4: Instrukcje dla agenta i zadanie OpenAPI
 
-![Lekcja 4 - tytuł](images/l4-title.png)
+![Lekcja 4 - tytuł](images/l4-title.webp)
 
 ## Dlaczego to zadanie jest ważne?
 
@@ -21,7 +21,7 @@ Najpierw warto odróżnić test kontraktu od testu "wszystkiego". Nie chcemy por
 
 Swagger UI ma inny cel. Tutaj wystarczy lekki smoke test, który potwierdza, że strona dokumentacji jest dostępna jako HTML. Nie potrzebujemy pełnego testu UI w przeglądarce, bo celem zadania nie jest testowanie interfejsu Swaggera.
 
-![Endpointy zadania](images/l4-openapi.png)
+![Endpointy zadania](images/l4-openapi.webp)
 
 ## Jak prowadzić agenta?
 
@@ -29,11 +29,11 @@ Najgorszy prompt do tego zadania brzmi mniej więcej: "napisz testy OpenAPI". Ta
 
 Lepszy workflow zaczyna się od instrukcji projektowych. Pliki takie jak `AGENTS.md` i `CLAUDE.md` działają jak krótka pamięć projektu dla agentów kodujących. Nie powinny być długimi manifestami. Powinny zawierać zasady, które naprawdę wpływają na codzienną pracę: jak uruchamiać testy, czego nie ruszać, jak organizować pliki i jakie są oczekiwania wobec review.
 
-![AGENTS.md jako krótka instrukcja pracy](images/l4-agents.png)
+![AGENTS.md jako krótka instrukcja pracy](images/l4-agents.webp)
 
 W tym zadaniu agent powinien najpierw przeczytać projekt, sprawdzić istniejące testy, obejrzeć `api-docs.json`, wykonać prostą eksplorację przez `curl` i dopiero potem zaproponować plan. Implementacja jest ostatnim krokiem, nie pierwszym.
 
-![Workflow zadania dla kursanta](images/l4-assignment-workflow.png)
+![Workflow zadania dla kursanta](images/l4-assignment-workflow.webp)
 
 ## Na co uważać w testach API?
 

@@ -1,5 +1,9 @@
 <h2 lid='ait2api1s01l07' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 7: Cleanup danych testowych</h2>
 
+<iframe src="https://player.vimeo.com/video/1197435114?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=191756" width="1920" height="1080" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title=""></iframe>
+
+<h3 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały dodatkowe</h3>
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
 <strong>Prompty użyte w Codex</strong>
 <pre class="EnlighterJSRAW" data-enlighter-language="generic">
@@ -21,7 +25,7 @@ $lesson-docs-pl LESSON_WORKFLOW.md handle next lesson, do not create opis_lekcji
 </pre>
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l7-title.png" alt=""  />
+<img class="aligncenter" src="imgpath/l7-title.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>O co naprawdę chodzi w tej lekcji?</h4>
@@ -35,7 +39,7 @@ Ta lekcja uczy, że dane testowe mają cykl życia. Nie wystarczy je utworzyć. 
 W tej lekcji człowiek nie zna od razu najlepszego endpointu cleanupu. To bardzo realistyczna sytuacja. W prawdziwym projekcie często wiemy, jaki efekt chcemy uzyskać, ale nie znamy jeszcze najlepszej drogi.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l7-discovery.jpg" alt=""  />
+<img class="aligncenter" src="imgpath/l7-discovery.webp" alt=""  />
 </div>
 
 Agent dostaje problem: fixture tworzy użytkownika, a my chcemy po sobie sprzątać. Jego zadaniem nie jest od razu pisać kod, tylko poszukać możliwości w README, OpenAPI i live API. Dzięki temu AI staje się partnerem w discovery, a nie tylko generatorem implementacji.
@@ -43,7 +47,7 @@ Agent dostaje problem: fixture tworzy użytkownika, a my chcemy po sobie sprząt
 Ważny jest też moment weryfikacji. Sama nazwa endpointu nie wystarcza. Agent znajduje możliwe endpointy, ale dopiero sprawdzenie realnego zachowania pokazuje, że <code>right-to-be-forgotten</code> zwraca <code>204</code> i faktycznie uniemożliwia ponowne logowanie użytkownika. To jest różnica między zgadywaniem a eksploracją.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l7-endpoint.jpg" alt=""  />
+<img class="aligncenter" src="imgpath/l7-endpoint.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka API i Playwright: cleanup jako część fixture</h4>
@@ -51,7 +55,7 @@ Ważny jest też moment weryfikacji. Sama nazwa endpointu nie wystarcza. Agent z
 Cleanup powinien być blisko miejsca, które tworzy dane. Jeżeli fixture rejestruje użytkownika, to fixture jest naturalnym miejscem na teardown. Dzięki temu test nie musi pamiętać o sprzątaniu, a odpowiedzialność za cykl życia danych pozostaje w jednym module.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l7-fixture.jpg" alt=""  />
+<img class="aligncenter" src="imgpath/l7-fixture.webp" alt=""  />
 </div>
 
 To podejście dobrze pasuje do Playwrighta, bo fixture może przygotować dane przed testem, oddać je scenariuszowi, a po zakończeniu wykonać cleanup. Test zachowuje czytelność, a infrastruktura pilnuje porządku.

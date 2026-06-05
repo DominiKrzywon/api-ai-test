@@ -1,6 +1,6 @@
 # Lekcja 1: Testy API dla endpointu signin
 
-![Lekcja 1 - tytuł](images/l1-title.png)
+![Lekcja 1 - tytuł](images/l1-title.webp)
 
 ## O co naprawdę chodzi w tej lekcji?
 
@@ -14,11 +14,11 @@ W tej lekcji ważny jest sposób przygotowania instrukcji dla agenta. Surowa int
 
 AI może pomóc w uporządkowaniu takiego materiału. Model może zamienić notatki albo dyktowany opis w prompt, który zawiera kontekst projektu, zakres testu, oczekiwane przypadki i informację, że agent powinien najpierw rozejrzeć się po repozytorium. To nie zwalnia z review. Wręcz przeciwnie: prompt wygenerowany przez AI powinien zostać przeczytany tak samo uważnie jak kod wygenerowany przez AI.
 
-![Prompt dla agenta](images/l1-prompt.png)
+![Prompt dla agenta](images/l1-prompt.webp)
 
 Warto zauważyć, że jakość pierwszej instrukcji wpływa na kolejne lekcje. Agent często buduje nowe rozwiązania na podstawie istniejących testów. Jeżeli pierwszy test jest czytelny, dobrze nazwany i reviewed, staje się pozytywnym przykładem. Jeżeli jest przypadkowy, agent będzie później powielał przypadkowość.
 
-![Dyktowanie jako źródło prompta](images/l1-dictation.png)
+![Dyktowanie jako źródło prompta](images/l1-dictation.webp)
 
 ## Ścieżka API i Playwright: pierwszy kontrakt testowy
 
@@ -30,7 +30,7 @@ W praktyce stabilną asercją będzie na przykład sprawdzenie, że odpowiedź z
 
 Eksploracja przez `curl` jest tutaj bardzo praktyczna. Zanim agent napisze test w Playwright, warto zobaczyć realną odpowiedź API. Dzięki temu prompt i późniejsze asercje opierają się na faktach, a nie na domyśle.
 
-![Struktura testów signin](images/l1-folder.png)
+![Struktura testów signin](images/l1-folder.webp)
 
 ## Jak przenieść ten wzorzec do własnego projektu?
 

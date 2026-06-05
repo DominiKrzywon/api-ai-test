@@ -1,6 +1,6 @@
 # Lekcja 7: Cleanup danych testowych
 
-![Lekcja 7 - Cleanup danych testowych](images/l7-title.png)
+![Lekcja 7 - Cleanup danych testowych](images/l7-title.webp)
 
 ## O co naprawdę chodzi w tej lekcji?
 
@@ -12,19 +12,19 @@ Ta lekcja uczy, że dane testowe mają cykl życia. Nie wystarczy je utworzyć. 
 
 W tej lekcji człowiek nie zna od razu najlepszego endpointu cleanupu. To bardzo realistyczna sytuacja. W prawdziwym projekcie często wiemy, jaki efekt chcemy uzyskać, ale nie znamy jeszcze najlepszej drogi.
 
-![Discovery cleanupu z agentem](images/l7-discovery.jpg)
+![Discovery cleanupu z agentem](images/l7-discovery.webp)
 
 Agent dostaje problem: fixture tworzy użytkownika, a my chcemy po sobie sprzątać. Jego zadaniem nie jest od razu pisać kod, tylko poszukać możliwości w README, OpenAPI i live API. Dzięki temu AI staje się partnerem w discovery, a nie tylko generatorem implementacji.
 
 Ważny jest też moment weryfikacji. Sama nazwa endpointu nie wystarcza. Agent znajduje możliwe endpointy, ale dopiero sprawdzenie realnego zachowania pokazuje, że `right-to-be-forgotten` zwraca `204` i faktycznie uniemożliwia ponowne logowanie użytkownika. To jest różnica między zgadywaniem a eksploracją.
 
-![Endpoint cleanupu użytkownika](images/l7-endpoint.jpg)
+![Endpoint cleanupu użytkownika](images/l7-endpoint.webp)
 
 ## Ścieżka API i Playwright: cleanup jako część fixture
 
 Cleanup powinien być blisko miejsca, które tworzy dane. Jeżeli fixture rejestruje użytkownika, to fixture jest naturalnym miejscem na teardown. Dzięki temu test nie musi pamiętać o sprzątaniu, a odpowiedzialność za cykl życia danych pozostaje w jednym module.
 
-![Pełny cykl fixture](images/l7-fixture.jpg)
+![Pełny cykl fixture](images/l7-fixture.webp)
 
 To podejście dobrze pasuje do Playwrighta, bo fixture może przygotować dane przed testem, oddać je scenariuszowi, a po zakończeniu wykonać cleanup. Test zachowuje czytelność, a infrastruktura pilnuje porządku.
 

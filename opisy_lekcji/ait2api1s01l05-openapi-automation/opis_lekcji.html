@@ -1,5 +1,9 @@
 <h2 lid='ait2api1s01l05' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 5: Rozwiązanie zadania: testy OpenAPI i Swagger UI</h2>
 
+<iframe src="https://player.vimeo.com/video/1197106184?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=191756" width="1920" height="1080" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title=""></iframe>
+
+<h3 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały dodatkowe</h3>
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
 <strong>Prompty użyte w Codex</strong>
 <pre class="EnlighterJSRAW" data-enlighter-language="generic">
@@ -46,7 +50,7 @@ body odpowiedzi zawiera Swagger UI. Automate this test as well. This is UI so ju
 </pre>
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l5-title.png" alt=""  />
+<img class="aligncenter" src="imgpath/l5-title.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>O co naprawdę chodzi w tej lekcji?</h4>
@@ -67,7 +71,7 @@ Ich prostota jest pozorna. Dokumentacja API jest częścią kontraktu systemu. J
 Najważniejszy wzorzec AI w tej lekcji to opóźnienie implementacji. Agent nie dostaje od razu polecenia &quot;zrób testy&quot;. Najpierw ma przeanalizować repozytorium, sprawdzić istniejące helpery i zaproponować podejście.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l5-requirements.png" alt=""  />
+<img class="aligncenter" src="imgpath/l5-requirements.webp" alt=""  />
 </div>
 
 To zmienia dynamikę pracy. Zamiast oceniać dopiero gotowy diff, człowiek może ocenić kierunek zanim powstaną zmiany w kodzie. Jeżeli agent chce umieścić zbyt dużo logiki w pliku spec, pominąć istniejące asercje albo wymyślić nową strukturę, widać to już na etapie planu.
@@ -75,7 +79,7 @@ To zmienia dynamikę pracy. Zamiast oceniać dopiero gotowy diff, człowiek moż
 <code>implementation-plan.md</code> pełni rolę checkpointu. Nie jest dokumentem dla samej formalności. Jest miejscem, w którym agent pokazuje, jakie pliki chce zmienić, jak podzieli odpowiedzialności i jak zweryfikuje wynik. W pracy z agentami taki checkpoint jest bardzo praktyczny, bo przenosi review z końca procesu bliżej początku.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l5-plan.png" alt=""  />
+<img class="aligncenter" src="imgpath/l5-plan.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka API i Playwright: testowanie dokumentacji jako kontraktu</h4>
@@ -83,7 +87,7 @@ To zmienia dynamikę pracy. Zamiast oceniać dopiero gotowy diff, człowiek moż
 Test OpenAPI powinien być selektywny. Nie chcemy porównywać całego JSON-a, bo dokument kontraktu może zmieniać kolejność, opisy albo drobne metadane bez realnej regresji. Chcemy natomiast potwierdzić, że dokument jest dostępny, parsowalny i zawiera elementy, na których polega projekt.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l5-contract.png" alt=""  />
+<img class="aligncenter" src="imgpath/l5-contract.webp" alt=""  />
 </div>
 
 Dobre asercje dla <code>GET /v3/api-docs</code> sprawdzają status, typ odpowiedzi, obecność pola <code>openapi</code>, informacje o API, kluczowe ścieżki i sensowną deklarację <code>bearerAuth</code> tam, gdzie endpointy są chronione. To daje wysoką wartość przy rozsądnym koszcie utrzymania.
@@ -99,7 +103,7 @@ Gdy testujesz dokumentację API, najpierw zdecyduj, które elementy kontraktu s�
 W pracy z agentem użyj planu jako narzędzia kontroli. Poproś agenta o analizę istniejących testów i helperów, potem o plan, a dopiero później o implementację. Po wygenerowaniu kodu przeczytaj diff tak, jak czytałbyś kod junior developera: czy działa, czy pasuje do stylu projektu, czy jest prosty i czy nie zostawia trudnego długu.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l5-review.png" alt=""  />
+<img class="aligncenter" src="imgpath/l5-review.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>

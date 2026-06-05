@@ -1,5 +1,9 @@
 <h2 lid='ait2api1s01l02' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 2: Dotenv i bezpieczniejsze credentiale</h2>
 
+<iframe src="https://player.vimeo.com/video/1190945293?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=191756" width="1920" height="1080" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title=""></iframe>
+
+<h3 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały dodatkowe</h3>
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
 <strong>Prompty użyte w Codex</strong>
 <pre class="EnlighterJSRAW" data-enlighter-language="generic">
@@ -12,7 +16,7 @@ Analyse current git diff changes, is it safe to commit them? Perform a code revi
 </pre>
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l2-title.png" alt=""  />
+<img class="aligncenter" src="imgpath/l2-title.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>O co naprawdę chodzi w tej lekcji?</h4>
@@ -26,7 +30,7 @@ Przeniesienie wartości do <code>.env</code> nie jest tylko refaktoryzacją. To 
 W tej lekcji agent nie dostaje od razu zadania &quot;zmień kod&quot;. Najpierw ma pomóc w rozpoznaniu opcji. To ważny wzorzec pracy z AI: zanim agent zacznie edytować pliki, może porównać możliwe rozwiązania, wskazać ryzyka i zaproponować prostą ścieżkę.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l2-pair-programming.png" alt=""  />
+<img class="aligncenter" src="imgpath/l2-pair-programming.webp" alt=""  />
 </div>
 
 Przy konfiguracji i sekretach taka rozmowa jest szczególnie cenna, bo błędy często nie są widoczne w samej implementacji. Testy mogą przechodzić, a mimo to projekt może mieć sekret w repozytorium, brak <code>.env.example</code>, niejasny README albo cichy fallback, który ukrywa błędną konfigurację.
@@ -34,7 +38,7 @@ Przy konfiguracji i sekretach taka rozmowa jest szczególnie cenna, bo błędy c
 Po implementacji agent wraca w roli reviewera. To drugi ważny wzorzec z tej lekcji. Proszenie AI o review diffu ma sens wtedy, gdy człowiek wie, czego szuka: czy sekret nie został w kodzie, czy <code>.gitignore</code> jest poprawny, czy komunikat błędu jest czytelny i czy rozwiązanie nie jest zbyt skomplikowane.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l2-review.png" alt=""  />
+<img class="aligncenter" src="imgpath/l2-review.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka API i Playwright: konfiguracja jako część testowalności</h4>
@@ -44,13 +48,13 @@ Testy API prawie zawsze zależą od środowiska. Potrzebują adresu API, użytko
 W tej lekcji ważny jest też fail fast. Gdy brakuje wymaganej zmiennej, testy powinny zatrzymać się wcześnie z jasnym komunikatem. Cichy fallback jest wygodny tylko przez chwilę. Później utrudnia debugowanie, bo testy zaczynają działać na przypadkowych wartościach albo łączą się z nie tym środowiskiem.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l2-prompt.png" alt=""  />
+<img class="aligncenter" src="imgpath/l2-prompt.webp" alt=""  />
 </div>
 
 <code>.env.example</code> pełni tu rolę kontraktu konfiguracji. Pokazuje, jakie zmienne są wymagane, ale nie zawiera prawdziwych sekretów. README powinno wyjaśnić, jak przygotować własny <code>.env</code>. Dzięki temu konfiguracja staje się częścią projektu, a nie wiedzą ukrytą u jednej osoby.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l2-folder.png" alt=""  />
+<img class="aligncenter" src="imgpath/l2-folder.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak przenieść ten wzorzec do własnego projektu?</h4>
@@ -62,7 +66,7 @@ Najprostsza reguła transferu jest taka: lokalne wartości trafiają do prywatne
 Następnie zadbaj o trzy rzeczy: <code>.env.example</code>, jasny błąd przy braku konfiguracji i instrukcję w README. To mała inwestycja, ale znacząco poprawia przenośność testów i bezpieczeństwo pracy zespołu.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l2-recap.png" alt=""  />
+<img class="aligncenter" src="imgpath/l2-recap.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>

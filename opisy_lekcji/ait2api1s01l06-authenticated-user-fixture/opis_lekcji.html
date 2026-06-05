@@ -1,5 +1,9 @@
 <h2 lid='ait2api1s01l06' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 6: Fixture zalogowanego użytkownika</h2>
 
+<iframe src="https://player.vimeo.com/video/1197153037?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=191756" width="1920" height="1080" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title=""></iframe>
+
+<h3 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały dodatkowe</h3>
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
 <strong>Prompty użyte w Codex</strong>
 <pre class="EnlighterJSRAW" data-enlighter-language="generic">
@@ -33,7 +37,7 @@ $lesson-docs-pl create lesson description (do not create opis-lekcji as we have 
 </pre>
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l6-title.png" alt=""  />
+<img class="aligncenter" src="imgpath/l6-title.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>O co naprawdę chodzi w tej lekcji?</h4>
@@ -47,7 +51,7 @@ Fixture zalogowanego użytkownika jest sposobem na oddzielenie technicznego setu
 Kod fixture będzie używany przez wiele kolejnych testów, więc nie warto zaczynać od szybkiej implementacji. W tej lekcji agent najpierw sprawdza, jak działa JWT flow w realnym API: czy login zwraca token, czy token działa w nagłówku Bearer, jak API reaguje na brak tokena i jak reaguje na token błędny.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l6-jwt-flow.jpg" alt=""  />
+<img class="aligncenter" src="imgpath/l6-jwt-flow.webp" alt=""  />
 </div>
 
 To jest bardzo zdrowy sposób pracy z AI. Agent nie tylko wykonuje polecenie, ale sam buduje kontekst zadania. Dzięki eksploracji może zauważyć różnice między dokumentacją a live API, a człowiek może ocenić, czy plan implementacji opiera się na faktach.
@@ -55,7 +59,7 @@ To jest bardzo zdrowy sposób pracy z AI. Agent nie tylko wykonuje polecenie, al
 Przy kodzie infrastrukturalnym warto wymagać od agenta więcej niż przy pojedynczym teście. Plan, review i dopasowanie do stylu projektu są tutaj częścią jakości. Błąd w fixture będzie powielany w wielu miejscach, więc koszt złej decyzji jest większy.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l6-plan.jpg" alt=""  />
+<img class="aligncenter" src="imgpath/l6-plan.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka API i Playwright: fixture jako granica odpowiedzialności</h4>
@@ -63,7 +67,7 @@ Przy kodzie infrastrukturalnym warto wymagać od agenta więcej niż przy pojedy
 Playwright fixture pozwala wstrzyknąć do testu przygotowany stan. W testach UI często wstrzykujemy <code>page</code>. W testach API możemy wstrzyknąć stan domenowy, na przykład &quot;świeżo utworzony i zalogowany użytkownik&quot;.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l6-fixture.jpg" alt=""  />
+<img class="aligncenter" src="imgpath/l6-fixture.webp" alt=""  />
 </div>
 
 Najważniejsze jest to, czego fixture nie powinien robić. Nie powinien ukrywać całego scenariusza testowego. Nie powinien wykonywać requestu <code>/users/me</code> i robić asercji biznesowych za test. Powinien przygotować stan, który wiele testów może wykorzystać, a właściwe pytanie testowe powinno pozostać widoczne w specu.
@@ -75,7 +79,7 @@ JWT traktujemy tutaj jak techniczny stan autoryzacji, a nie jako temat sam w sob
 Dobry fixture wystawia tylko to, czego test potrzebuje do wyrażenia intencji: tożsamość użytkownika, kontekst autoryzacji taki jak token oraz dane potrzebne później do cleanupu. Mechanika <code>signup</code> i <code>signin</code> powinna zostać wewnątrz warstwy setupu. Fixture nie powinien ukrywać endpointu testowanego przez spec, wykonywać asercji biznesowych ani robić testu tak abstrakcyjnego, że czytelnik przestaje widzieć sprawdzane zachowanie.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l6-implementation.jpg" alt=""  />
+<img class="aligncenter" src="imgpath/l6-implementation.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak przenieść ten wzorzec do własnego projektu?</h4>

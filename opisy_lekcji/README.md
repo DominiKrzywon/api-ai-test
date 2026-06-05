@@ -36,6 +36,20 @@ node scripts/lesson-html.mjs generate
 node scripts/lesson-html.mjs validate
 ```
 
+Before syncing or uploading lesson images, prepare web assets from the
+workspace root:
+
+```bash
+node scripts/optimize-lesson-images.mjs
+```
+
+The optimizer converts PNG/JPG lesson screenshots to WebP, caps them at 1600px
+wide, updates Markdown references to `.webp`, and removes the original large
+source image from `opisy_lekcji`. This keeps the platform package small enough
+for web delivery while preserving readable slide text. Use full-size PNG/JPG
+only as temporary source material, not as the published lesson asset. If the
+WebP encoder is missing locally, install it with `brew install webp`.
+
 Validate one lesson:
 
 ```bash
@@ -57,11 +71,16 @@ node scripts/lesson-html.mjs validate visuals-ai-testers/opisy_lekcji/ait2api1s0
 The validator enforces the platform fragment shape:
 
 - centered first `<h2>` with `lid`, `url`, and exact style
+- Vimeo `<iframe>` immediately after the `<h2>`, using the video ID from
+  `production-manifest.json`
+- centered `<h3>` for `Materiały dodatkowe`, preserving the page heading flow
+  before lesson-level `<h4>` sections
 - lesson ID convention such as `ait2api1s01l00`
 - centered prompt `<h4>` with the platform spacing style
 - prompt code blocks as `<pre class="EnlighterJSRAW" data-enlighter-language="generic">`
 - Markdown images converted to the platform image placeholder:
   `<div align="center"><img class="aligncenter" src="imgpath/NAZWA_PLIKU" alt=""  /></div>`
+- platform image placeholders reference `.webp` files, not raw PNG/JPG exports
 - external links with `target="_blank"` and `rel="noopener"`
 - supported tags only
 - balanced and correctly nested tags

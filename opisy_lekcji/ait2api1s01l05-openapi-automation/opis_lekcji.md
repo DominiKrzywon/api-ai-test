@@ -1,6 +1,6 @@
 # Lekcja 5: Rozwiązanie zadania: testy OpenAPI i Swagger UI
 
-![Lekcja 5 - Rozwiązanie zadania OpenAPI](images/l5-title.png)
+![Lekcja 5 - Rozwiązanie zadania OpenAPI](images/l5-title.webp)
 
 ## O co naprawdę chodzi w tej lekcji?
 
@@ -19,19 +19,19 @@ Ich prostota jest pozorna. Dokumentacja API jest częścią kontraktu systemu. J
 
 Najważniejszy wzorzec AI w tej lekcji to opóźnienie implementacji. Agent nie dostaje od razu polecenia "zrób testy". Najpierw ma przeanalizować repozytorium, sprawdzić istniejące helpery i zaproponować podejście.
 
-![Startujemy od wymagań](images/l5-requirements.png)
+![Startujemy od wymagań](images/l5-requirements.webp)
 
 To zmienia dynamikę pracy. Zamiast oceniać dopiero gotowy diff, człowiek może ocenić kierunek zanim powstaną zmiany w kodzie. Jeżeli agent chce umieścić zbyt dużo logiki w pliku spec, pominąć istniejące asercje albo wymyślić nową strukturę, widać to już na etapie planu.
 
 `implementation-plan.md` pełni rolę checkpointu. Nie jest dokumentem dla samej formalności. Jest miejscem, w którym agent pokazuje, jakie pliki chce zmienić, jak podzieli odpowiedzialności i jak zweryfikuje wynik. W pracy z agentami taki checkpoint jest bardzo praktyczny, bo przenosi review z końca procesu bliżej początku.
 
-![Plan implementacji przed zmianą](images/l5-plan.png)
+![Plan implementacji przed zmianą](images/l5-plan.webp)
 
 ## Ścieżka API i Playwright: testowanie dokumentacji jako kontraktu
 
 Test OpenAPI powinien być selektywny. Nie chcemy porównywać całego JSON-a, bo dokument kontraktu może zmieniać kolejność, opisy albo drobne metadane bez realnej regresji. Chcemy natomiast potwierdzić, że dokument jest dostępny, parsowalny i zawiera elementy, na których polega projekt.
 
-![Zakres automatyzacji OpenAPI](images/l5-contract.png)
+![Zakres automatyzacji OpenAPI](images/l5-contract.webp)
 
 Dobre asercje dla `GET /v3/api-docs` sprawdzają status, typ odpowiedzi, obecność pola `openapi`, informacje o API, kluczowe ścieżki i sensowną deklarację `bearerAuth` tam, gdzie endpointy są chronione. To daje wysoką wartość przy rozsądnym koszcie utrzymania.
 
@@ -45,7 +45,7 @@ Gdy testujesz dokumentację API, najpierw zdecyduj, które elementy kontraktu s�
 
 W pracy z agentem użyj planu jako narzędzia kontroli. Poproś agenta o analizę istniejących testów i helperów, potem o plan, a dopiero później o implementację. Po wygenerowaniu kodu przeczytaj diff tak, jak czytałbyś kod junior developera: czy działa, czy pasuje do stylu projektu, czy jest prosty i czy nie zostawia trudnego długu.
 
-![Review struktury testów](images/l5-review.png)
+![Review struktury testów](images/l5-review.webp)
 
 ## Materiały z lekcji
 

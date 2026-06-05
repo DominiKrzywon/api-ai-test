@@ -124,20 +124,34 @@ Current title image status:
 
 | Lesson | Intro image |
 |---|---|
-| `ait2api1s01l00-context-engineering` | `images/l0-title.png` |
-| `ait2api1s01l01-signin` | `images/l1-title.png` |
-| `ait2api1s01l02-dotenv` | `images/l2-title.png` |
-| `ait2api1s01l03-signup` | `images/l3-title.png` |
-| `ait2api1s01l04-zadanie-agents-openapi` | `images/l4-title.png` |
-| `ait2api1s01l05-openapi-automation` | `images/l5-title.png` |
-| `ait2api1s01l06-authenticated-user-fixture` | `images/l6-title.png` |
-| `ait2api1s01l07-test-data-cleanup` | `images/l7-title.png` |
-| `ait2api1s01l08-testplan` | `images/l8-title.png` |
-| `ait2api1s01l09-zadanie2` | `images/l9-title.png` |
+| `ait2api1s01l00-context-engineering` | `images/l0-title.webp` |
+| `ait2api1s01l01-signin` | `images/l1-title.webp` |
+| `ait2api1s01l02-dotenv` | `images/l2-title.webp` |
+| `ait2api1s01l03-signup` | `images/l3-title.webp` |
+| `ait2api1s01l04-zadanie-agents-openapi` | `images/l4-title.webp` |
+| `ait2api1s01l05-openapi-automation` | `images/l5-title.webp` |
+| `ait2api1s01l06-authenticated-user-fixture` | `images/l6-title.webp` |
+| `ait2api1s01l07-test-data-cleanup` | `images/l7-title.webp` |
+| `ait2api1s01l08-testplan` | `images/l8-title.webp` |
+| `ait2api1s01l09-zadanie2` | `images/l9-title.webp` |
 
 Additional images should support the essay. Do not add an image only to break
 up text. Use images to introduce a concept, show a workflow, or summarize a
 transferable model.
+
+Published lesson images should be web assets, not raw production stills. Use
+WebP files capped at 1600px width for the platform package. This gives course
+slides enough sharpness for small code and endpoint text while keeping transfer
+small. The default command is:
+
+```bash
+node scripts/optimize-lesson-images.mjs
+```
+
+The command converts PNG/JPG files under `opisy_lekcji` to `.webp`, updates
+Markdown image references, and removes the larger source files. Keep full
+1920x1080 PNG/JPG exports only as temporary generation inputs; they should not
+be the assets referenced by published lesson HTML.
 
 ## Source Standard
 

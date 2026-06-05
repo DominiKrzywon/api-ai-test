@@ -1,6 +1,6 @@
 # Lekcja 2: Dotenv i bezpieczniejsze credentiale
 
-![Lekcja 2 - tytuł](images/l2-title.png)
+![Lekcja 2 - tytuł](images/l2-title.webp)
 
 ## O co naprawdę chodzi w tej lekcji?
 
@@ -12,13 +12,13 @@ Przeniesienie wartości do `.env` nie jest tylko refaktoryzacją. To wprowadzeni
 
 W tej lekcji agent nie dostaje od razu zadania "zmień kod". Najpierw ma pomóc w rozpoznaniu opcji. To ważny wzorzec pracy z AI: zanim agent zacznie edytować pliki, może porównać możliwe rozwiązania, wskazać ryzyka i zaproponować prostą ścieżkę.
 
-![Najpierw discovery z agentem](images/l2-pair-programming.png)
+![Najpierw discovery z agentem](images/l2-pair-programming.webp)
 
 Przy konfiguracji i sekretach taka rozmowa jest szczególnie cenna, bo błędy często nie są widoczne w samej implementacji. Testy mogą przechodzić, a mimo to projekt może mieć sekret w repozytorium, brak `.env.example`, niejasny README albo cichy fallback, który ukrywa błędną konfigurację.
 
 Po implementacji agent wraca w roli reviewera. To drugi ważny wzorzec z tej lekcji. Proszenie AI o review diffu ma sens wtedy, gdy człowiek wie, czego szuka: czy sekret nie został w kodzie, czy `.gitignore` jest poprawny, czy komunikat błędu jest czytelny i czy rozwiązanie nie jest zbyt skomplikowane.
 
-![AI-generated code zawsze przechodzi review](images/l2-review.png)
+![AI-generated code zawsze przechodzi review](images/l2-review.webp)
 
 ## Ścieżka API i Playwright: konfiguracja jako część testowalności
 
@@ -26,11 +26,11 @@ Testy API prawie zawsze zależą od środowiska. Potrzebują adresu API, użytko
 
 W tej lekcji ważny jest też fail fast. Gdy brakuje wymaganej zmiennej, testy powinny zatrzymać się wcześnie z jasnym komunikatem. Cichy fallback jest wygodny tylko przez chwilę. Później utrudnia debugowanie, bo testy zaczynają działać na przypadkowych wartościach albo łączą się z nie tym środowiskiem.
 
-![Discovery, decyzja, dopiero kod](images/l2-prompt.png)
+![Discovery, decyzja, dopiero kod](images/l2-prompt.webp)
 
 `.env.example` pełni tu rolę kontraktu konfiguracji. Pokazuje, jakie zmienne są wymagane, ale nie zawiera prawdziwych sekretów. README powinno wyjaśnić, jak przygotować własny `.env`. Dzięki temu konfiguracja staje się częścią projektu, a nie wiedzą ukrytą u jednej osoby.
 
-![Zmiany w L2](images/l2-folder.png)
+![Zmiany w L2](images/l2-folder.webp)
 
 ## Jak przenieść ten wzorzec do własnego projektu?
 
@@ -40,7 +40,7 @@ Najprostsza reguła transferu jest taka: lokalne wartości trafiają do prywatne
 
 Następnie zadbaj o trzy rzeczy: `.env.example`, jasny błąd przy braku konfiguracji i instrukcję w README. To mała inwestycja, ale znacząco poprawia przenośność testów i bezpieczeństwo pracy zespołu.
 
-![Dwa nowe patterny pracy z AI](images/l2-recap.png)
+![Dwa nowe patterny pracy z AI](images/l2-recap.webp)
 
 ## Materiały z lekcji
 

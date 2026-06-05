@@ -1,6 +1,6 @@
 # Lekcja 9: Zadanie 2 - testy kolejnych endpointów API
 
-![Lekcja 9 - Zadanie 2](images/l9-title.png)
+![Lekcja 9 - Zadanie 2](images/l9-title.webp)
 
 ## Dlaczego to zadanie jest ważne?
 
@@ -12,7 +12,7 @@ Celem nie jest więc tylko dopisanie ośmiu testów. Celem jest przećwiczenie d
 
 Najpierw podziel endpointy na grupy. `traffic`, `products` i prompty użytkownika mają różne ryzyka testowe, więc nie powinny być traktowane jak osiem identycznych requestów.
 
-![Najpierw pogrupuj endpointy](images/l9-endpoint-groups.png)
+![Najpierw pogrupuj endpointy](images/l9-endpoint-groups.webp)
 
 Endpointy `traffic` są publiczne. To nie znaczy, że wystarczy sprawdzić status `200`. Publiczny endpoint nadal ma kontrakt: strukturę odpowiedzi, paginację, filtry albo pola, na których będzie polegał klient.
 
@@ -20,7 +20,7 @@ Endpointy `products` wymagają ostrożności przy `id`. Dobry test nie zgaduje i
 
 Endpointy promptów użytkownika wymagają fixture zalogowanego użytkownika. Najważniejszy wzorzec to cykl `GET -> PUT -> GET`: odczytaj stan, zapisz nową wartość i potwierdź, że kolejny odczyt widzi zmianę. To znacznie mocniejsze niż samo sprawdzenie, że `PUT` zwrócił poprawny status.
 
-![Cykl testu promptów](images/l9-prompt-cycle.png)
+![Cykl testu promptów](images/l9-prompt-cycle.webp)
 
 ## Jak prowadzić agenta?
 
@@ -34,7 +34,7 @@ Po implementacji poproś o review diffu, ale nie traktuj odpowiedzi agenta jako 
 
 Najczęstsze błędy w tym zadaniu wynikają z pośpiechu. Agent może sprawdzić tylko statusy, użyć hardcoded `product id`, wymieszać endpointy publiczne i chronione w nieczytelny sposób albo zapomnieć o aktualizacji planu.
 
-![Czego pilnować w zadaniu](images/l9-pitfalls.png)
+![Czego pilnować w zadaniu](images/l9-pitfalls.webp)
 
 Warto też uważać na zbyt szerokie helpery. Jeżeli agent tworzy abstrakcję tylko dla jednego przypadku, może to być niepotrzebne. Jeżeli jednak podobny wzorzec pojawia się w kilku endpointach, helper albo klient API może poprawić czytelność.
 

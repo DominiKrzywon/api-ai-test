@@ -1,6 +1,6 @@
 # Lekcja 0: Context engineering
 
-![Lekcja 0 - tytuł](images/l0-title.png)
+![Lekcja 0 - tytuł](images/l0-title.webp)
 
 ## O co naprawdę chodzi w tej lekcji?
 
@@ -10,7 +10,7 @@ Agent kodujący działa na podstawie kontekstu, który mu dostarczymy albo któr
 
 Context engineering w tym kursie oznacza świadome przygotowanie środowiska pracy dla człowieka i agenta. README, lokalna dokumentacja, komendy uruchomieniowe, opis API i krótki kontekst biznesowy są częścią systemu testowego, a nie dodatkiem "na później".
 
-![Concept - context engineering](images/l0-concept.png)
+![Concept - context engineering](images/l0-concept.webp)
 
 ## Ścieżka AI: kontekst przed promptem
 
@@ -20,7 +20,7 @@ W tej lekcji model pomaga wygenerować README, ale nie wymyśla projektu od zera
 
 W praktyce taki dokument staje się pierwszą warstwą pamięci projektu. Kolejne prompty mogą być krótsze, bo część odpowiedzi na pytania agenta już znajduje się w repozytorium. To właśnie dlatego warto od początku dbać o jakość kontekstu: każdy kolejny agent będzie go czytał i traktował jako wskazówkę, jak należy pracować.
 
-![Anatomia promptu](images/l0-prompt.png)
+![Anatomia promptu](images/l0-prompt.webp)
 
 Prompt z tej lekcji znajduje się w pliku [chatgpt-prompt.txt](chatgpt-prompt.txt). Warto zwrócić uwagę, że prompt nie prosi o kreatywne dopowiadanie. Prosi o uporządkowanie konkretnych faktów i przygotowanie krótkiej dokumentacji po angielsku.
 
@@ -30,7 +30,7 @@ Testy API są bardzo wrażliwe na szczegóły środowiska. Potrzebują adresu ba
 
 README powinno pomóc odpowiedzieć na pytania, które pojawią się przed pierwszym testem: jak zainstalować zależności, jak uruchomić testy, gdzie znaleźć OpenAPI, jak odpytać API przez `curl`, jakiego stylu asercji oczekujemy i czego nie należy commitować. To są podstawowe elementy ergonomii projektu testowego.
 
-![Checklist - zadania lekcji](images/l0-checklist.png)
+![Checklist - zadania lekcji](images/l0-checklist.webp)
 
 W tej lekcji API i Playwright są jeszcze tłem, ale to ważne tło. Jeśli projekt od początku opisuje kontrakt API i sposób pracy z requestami, późniejsze lekcje mogą skupić się na jakości testów, a nie na odgadywaniu konfiguracji.
 
@@ -40,13 +40,13 @@ Zanim poprosisz agenta o pierwszy test, przygotuj krótki dokument startowy. Nie
 
 Dobrym sprawdzianem jest pytanie: czy nowa osoba w zespole albo nowy agent potrafiłby po tym README uruchomić testy i zrozumieć pierwszy problem bez dodatkowej rozmowy? Jeśli odpowiedź brzmi "nie", to brakuje kontekstu.
 
-![Porównanie - bez kontekstu vs z kontekstem](images/l0-comparison.png)
+![Porównanie - bez kontekstu vs z kontekstem](images/l0-comparison.webp)
 
 Przed pierwszym testem API warto mieć w README przynajmniej kilka bardzo konkretnych informacji: komendę instalacji, komendę uruchomienia testów, adres bazowy API, miejsce z OpenAPI lub Swagger UI, przykładowy request przez `curl` i informację, czy testy wymagają danych środowiskowych. Bez tego agent może wygenerować test na zły adres, użyć nieistniejącego endpointu albo stworzyć własny styl konfiguracji zamiast dopasować się do projektu.
 
 Nie chodzi o dokumentację idealną. Chodzi o dokumentację wystarczająco dobrą, aktualną i blisko kodu. W projektach wykorzystujących AI taki kontekst staje się częścią jakości technicznej, bo wpływa bezpośrednio na decyzje generowane przez agentów.
 
-![Podsumowanie lekcji](images/l0-recap.png)
+![Podsumowanie lekcji](images/l0-recap.webp)
 
 ## Materiały z lekcji
 

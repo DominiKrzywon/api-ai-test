@@ -1,7 +1,11 @@
 <h2 lid='ait2api1s01l09' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 9: Zadanie 2 - testy kolejnych endpointów API</h2>
 
+<iframe src="https://player.vimeo.com/video/1198418199?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=191756" width="1920" height="1080" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title=""></iframe>
+
+<h3 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały dodatkowe</h3>
+
 <div align="center">
-<img class="aligncenter" src="imgpath/l9-title.png" alt=""  />
+<img class="aligncenter" src="imgpath/l9-title.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego to zadanie jest ważne?</h4>
@@ -15,7 +19,7 @@ Celem nie jest więc tylko dopisanie ośmiu testów. Celem jest przećwiczenie d
 Najpierw podziel endpointy na grupy. <code>traffic</code>, <code>products</code> i prompty użytkownika mają różne ryzyka testowe, więc nie powinny być traktowane jak osiem identycznych requestów.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l9-endpoint-groups.png" alt=""  />
+<img class="aligncenter" src="imgpath/l9-endpoint-groups.webp" alt=""  />
 </div>
 
 Endpointy <code>traffic</code> są publiczne. To nie znaczy, że wystarczy sprawdzić status <code>200</code>. Publiczny endpoint nadal ma kontrakt: strukturę odpowiedzi, paginację, filtry albo pola, na których będzie polegał klient.
@@ -25,7 +29,7 @@ Endpointy <code>products</code> wymagają ostrożności przy <code>id</code>. Do
 Endpointy promptów użytkownika wymagają fixture zalogowanego użytkownika. Najważniejszy wzorzec to cykl <code>GET -&gt; PUT -&gt; GET</code>: odczytaj stan, zapisz nową wartość i potwierdź, że kolejny odczyt widzi zmianę. To znacznie mocniejsze niż samo sprawdzenie, że <code>PUT</code> zwrócił poprawny status.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l9-prompt-cycle.png" alt=""  />
+<img class="aligncenter" src="imgpath/l9-prompt-cycle.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak prowadzić agenta?</h4>
@@ -41,7 +45,7 @@ Po implementacji poproś o review diffu, ale nie traktuj odpowiedzi agenta jako 
 Najczęstsze błędy w tym zadaniu wynikają z pośpiechu. Agent może sprawdzić tylko statusy, użyć hardcoded <code>product id</code>, wymieszać endpointy publiczne i chronione w nieczytelny sposób albo zapomnieć o aktualizacji planu.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l9-pitfalls.png" alt=""  />
+<img class="aligncenter" src="imgpath/l9-pitfalls.webp" alt=""  />
 </div>
 
 Warto też uważać na zbyt szerokie helpery. Jeżeli agent tworzy abstrakcję tylko dla jednego przypadku, może to być niepotrzebne. Jeżeli jednak podobny wzorzec pojawia się w kilku endpointach, helper albo klient API może poprawić czytelność.

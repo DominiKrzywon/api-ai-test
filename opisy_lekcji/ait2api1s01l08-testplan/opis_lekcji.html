@@ -1,5 +1,9 @@
 <h2 lid='ait2api1s01l08' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 8: Testplan</h2>
 
+<iframe src="https://player.vimeo.com/video/1198400829?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=191756" width="1920" height="1080" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title=""></iframe>
+
+<h3 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały dodatkowe</h3>
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
 <strong>Prompty użyte w Codex</strong>
 <pre class="EnlighterJSRAW" data-enlighter-language="generic">
@@ -27,7 +31,7 @@ Chciałbym, żebyś mi zrobił test plan, który jest trackowalny, który ma jas
 </pre>
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l8-title.png" alt=""  />
+<img class="aligncenter" src="imgpath/l8-title.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>O co naprawdę chodzi w tej lekcji?</h4>
@@ -37,7 +41,7 @@ Na początku projektu testowego można działać liniowo: wybieramy endpoint, pi
 Ta lekcja przywraca test plan jako praktyczne narzędzie pracy. Nie chodzi o ciężki dokument projektowy, którego nikt nie aktualizuje. Chodzi o żywy artefakt, który pomaga wybierać następne endpointy, zapisywać status, notować ryzyka i utrzymywać spójność decyzji.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l8-test-plan.jpg" alt=""  />
+<img class="aligncenter" src="imgpath/l8-test-plan.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka AI: planowanie staje się tańsze</h4>
@@ -47,7 +51,7 @@ Test plany często kojarzą się z dużym kosztem utrzymania. AI zmienia tę kal
 W tej lekcji AI nie służy tylko do generowania kodu. Służy do porządkowania pracy. To ważna zmiana mentalna: agent może być narzędziem projektowania procesu testowego, a nie tylko narzędziem implementacji kolejnego speca.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l8-trackable-plan.jpg" alt=""  />
+<img class="aligncenter" src="imgpath/l8-trackable-plan.webp" alt=""  />
 </div>
 
 Dobry plan jest trackowalny. Powinno być widać, które endpointy są pokryte, które czekają, które wymagają decyzji backendu i które są zbyt niepewne, żeby od razu automatyzować. Taki dokument pomaga też agentowi w kolejnych sesjach, bo daje mu aktualny kontekst roadmapy testów.
@@ -66,7 +70,7 @@ POST /api/v1/users/logout
 To dobre przykłady endpointów, przy których łatwo pomylić kontrakt z domysłem. Refresh token ma przedłużać albo odnawiać sesję zgodnie z zachowaniem API. Logout może oznaczać różne rzeczy w zależności od implementacji. W systemach opartych o JWT nie zawsze oznacza natychmiastową nieważność już wydanego access tokena.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l8-endpoints.jpg" alt=""  />
+<img class="aligncenter" src="imgpath/l8-endpoints.webp" alt=""  />
 </div>
 
 Dlatego test powinien potwierdzać to, co jest uzgodnione i obserwowalne, a nie to, co wydaje nam się &quot;naturalne&quot;. Jeśli backend nie gwarantuje unieważnienia tokena, test nie powinien utrwalać takiego założenia. To samo dotyczy fixture: wspólny kod pomocniczy nie może opierać się na niepotwierdzonym zachowaniu, bo wtedy wiele testów odziedziczy fałszywe założenie.

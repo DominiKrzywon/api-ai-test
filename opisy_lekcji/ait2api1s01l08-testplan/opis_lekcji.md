@@ -1,6 +1,6 @@
 # Lekcja 8: Testplan
 
-![Lekcja 8 - Testplan](images/l8-title.png)
+![Lekcja 8 - Testplan](images/l8-title.webp)
 
 ## O co naprawdę chodzi w tej lekcji?
 
@@ -8,7 +8,7 @@ Na początku projektu testowego można działać liniowo: wybieramy endpoint, pi
 
 Ta lekcja przywraca test plan jako praktyczne narzędzie pracy. Nie chodzi o ciężki dokument projektowy, którego nikt nie aktualizuje. Chodzi o żywy artefakt, który pomaga wybierać następne endpointy, zapisywać status, notować ryzyka i utrzymywać spójność decyzji.
 
-![Test plan jako artefakt pracy](images/l8-test-plan.jpg)
+![Test plan jako artefakt pracy](images/l8-test-plan.webp)
 
 ## Ścieżka AI: planowanie staje się tańsze
 
@@ -16,7 +16,7 @@ Test plany często kojarzą się z dużym kosztem utrzymania. AI zmienia tę kal
 
 W tej lekcji AI nie służy tylko do generowania kodu. Służy do porządkowania pracy. To ważna zmiana mentalna: agent może być narzędziem projektowania procesu testowego, a nie tylko narzędziem implementacji kolejnego speca.
 
-![Trackowalny plan testów API](images/l8-trackable-plan.jpg)
+![Trackowalny plan testów API](images/l8-trackable-plan.webp)
 
 Dobry plan jest trackowalny. Powinno być widać, które endpointy są pokryte, które czekają, które wymagają decyzji backendu i które są zbyt niepewne, żeby od razu automatyzować. Taki dokument pomaga też agentowi w kolejnych sesjach, bo daje mu aktualny kontekst roadmapy testów.
 
@@ -33,7 +33,7 @@ POST /api/v1/users/logout
 
 To dobre przykłady endpointów, przy których łatwo pomylić kontrakt z domysłem. Refresh token ma przedłużać albo odnawiać sesję zgodnie z zachowaniem API. Logout może oznaczać różne rzeczy w zależności od implementacji. W systemach opartych o JWT nie zawsze oznacza natychmiastową nieważność już wydanego access tokena.
 
-![Endpointy testowane w lekcji](images/l8-endpoints.jpg)
+![Endpointy testowane w lekcji](images/l8-endpoints.webp)
 
 Dlatego test powinien potwierdzać to, co jest uzgodnione i obserwowalne, a nie to, co wydaje nam się "naturalne". Jeśli backend nie gwarantuje unieważnienia tokena, test nie powinien utrwalać takiego założenia. To samo dotyczy fixture: wspólny kod pomocniczy nie może opierać się na niepotwierdzonym zachowaniu, bo wtedy wiele testów odziedziczy fałszywe założenie.
 

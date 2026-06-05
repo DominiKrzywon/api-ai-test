@@ -1,5 +1,9 @@
 <h2 lid='ait2api1s01l03' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 3: Testy API dla endpointu signup</h2>
 
+<iframe src="https://player.vimeo.com/video/1190946082?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=191756" width="1920" height="1080" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title=""></iframe>
+
+<h3 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały dodatkowe</h3>
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
 <strong>Prompty użyte w Codex</strong>
 <pre class="EnlighterJSRAW" data-enlighter-language="generic">
@@ -25,7 +29,7 @@ ok, update docs
 </pre>
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l3-title.png" alt=""  />
+<img class="aligncenter" src="imgpath/l3-title.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>O co naprawdę chodzi w tej lekcji?</h4>
@@ -39,7 +43,7 @@ Ta lekcja pokazuje moment, w którym testy API zaczynają potrzebować własnych
 Agent może napisać testy szybciej niż człowiek, ale tylko wtedy, gdy wie, co naprawdę ma sprawdzić. Przy <code>signup</code> szczególnie łatwo o fałszywe założenia: jakie pola są wymagane, jakie statusy zwraca API, czy email musi być unikalny, jak wygląda odpowiedź błędu i które pola odpowiedzi są stabilne.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l3-exploration.png" alt=""  />
+<img class="aligncenter" src="imgpath/l3-exploration.webp" alt=""  />
 </div>
 
 Dlatego przed implementacją warto poprosić agenta o eksplorację endpointu. Niech sprawdzi dokumentację, wykona przykładowe requesty i opisze obserwacje. W ten sposób agent sam buduje kontekst zadania, a człowiek może ocenić, czy proponowane przypadki testowe wynikają z realnego kontraktu API.
@@ -47,7 +51,7 @@ Dlatego przed implementacją warto poprosić agenta o eksplorację endpointu. Ni
 W tej lekcji pojawia się też dobry przykład kontroli nad agentem. Jeżeli agent dodaje zbyt dużo logowania, miesza helpery z testami albo tworzy niepotrzebne abstrakcje, review powinno to zatrzymać. AI ma przyspieszać pracę, ale nie powinno dyktować architektury projektu testowego bez kontroli.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l3-prompt.png" alt=""  />
+<img class="aligncenter" src="imgpath/l3-prompt.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka API i Playwright: dane testowe jako część projektu</h4>
@@ -55,7 +59,7 @@ W tej lekcji pojawia się też dobry przykład kontroli nad agentem. Jeżeli age
 Test <code>signup</code> nie powinien używać stałego emaila ani stałej nazwy użytkownika. Taki test przejdzie raz, a potem zacznie zależeć od stanu środowiska. Dlatego potrzebujemy generatora danych, który tworzy unikalnego użytkownika w przewidywalny sposób.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l3-generator.png" alt=""  />
+<img class="aligncenter" src="imgpath/l3-generator.webp" alt=""  />
 </div>
 
 Generator nie jest ozdobnikiem. To granica odpowiedzialności. Test nie powinien wiedzieć, jak dokładnie budujemy losowy email, jakiego prefiksu używamy i jak pilnujemy unikalności. Test powinien widzieć gotowego użytkownika i sprawdzać zachowanie endpointu.
@@ -63,7 +67,7 @@ Generator nie jest ozdobnikiem. To granica odpowiedzialności. Test nie powinien
 W Playwright test API powinien pozostać czytelny: przygotuj dane, wyślij request, sprawdź status i stabilne pola odpowiedzi. Jeżeli w teście zaczyna pojawiać się dużo logiki generowania, parsowania albo formatowania, to znak, że część odpowiedzialności powinna trafić do helpera, klienta albo asercji.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l3-review.png" alt=""  />
+<img class="aligncenter" src="imgpath/l3-review.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak przenieść ten wzorzec do własnego projektu?</h4>
@@ -75,7 +79,7 @@ Potem zdecyduj, gdzie kończy się generator, gdzie zaczyna klient API, a gdzie 
 Unikalne dane rozwiązują problem ponownego uruchomienia testu, ale nie rozwiązują całego cyklu życia danych. Na małym etapie kursu wystarczy generować nowych użytkowników, bo dzięki temu testy nie zderzają się ze sobą. W większym projekcie trzeba wrócić do pytania o cleanup, izolowane środowisko albo prefiksy danych testowych. W przeciwnym razie poprawnie działający test może stopniowo zaśmiecać system, na którym pracuje cały zespół.
 
 <div align="center">
-<img class="aligncenter" src="imgpath/l3-recap.png" alt=""  />
+<img class="aligncenter" src="imgpath/l3-recap.webp" alt=""  />
 </div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>

@@ -1,6 +1,6 @@
 # Lekcja 6: Fixture zalogowanego użytkownika
 
-![Lekcja 6 - Fixture zalogowanego użytkownika](images/l6-title.png)
+![Lekcja 6 - Fixture zalogowanego użytkownika](images/l6-title.webp)
 
 ## O co naprawdę chodzi w tej lekcji?
 
@@ -12,19 +12,19 @@ Fixture zalogowanego użytkownika jest sposobem na oddzielenie technicznego setu
 
 Kod fixture będzie używany przez wiele kolejnych testów, więc nie warto zaczynać od szybkiej implementacji. W tej lekcji agent najpierw sprawdza, jak działa JWT flow w realnym API: czy login zwraca token, czy token działa w nagłówku Bearer, jak API reaguje na brak tokena i jak reaguje na token błędny.
 
-![Flow JWT w testach API](images/l6-jwt-flow.jpg)
+![Flow JWT w testach API](images/l6-jwt-flow.webp)
 
 To jest bardzo zdrowy sposób pracy z AI. Agent nie tylko wykonuje polecenie, ale sam buduje kontekst zadania. Dzięki eksploracji może zauważyć różnice między dokumentacją a live API, a człowiek może ocenić, czy plan implementacji opiera się na faktach.
 
 Przy kodzie infrastrukturalnym warto wymagać od agenta więcej niż przy pojedynczym teście. Plan, review i dopasowanie do stylu projektu są tutaj częścią jakości. Błąd w fixture będzie powielany w wielu miejscach, więc koszt złej decyzji jest większy.
 
-![Eksploracja, plan, implementacja i review](images/l6-plan.jpg)
+![Eksploracja, plan, implementacja i review](images/l6-plan.webp)
 
 ## Ścieżka API i Playwright: fixture jako granica odpowiedzialności
 
 Playwright fixture pozwala wstrzyknąć do testu przygotowany stan. W testach UI często wstrzykujemy `page`. W testach API możemy wstrzyknąć stan domenowy, na przykład "świeżo utworzony i zalogowany użytkownik".
 
-![Fixture jako wspólny setup zalogowanego użytkownika](images/l6-fixture.jpg)
+![Fixture jako wspólny setup zalogowanego użytkownika](images/l6-fixture.webp)
 
 Najważniejsze jest to, czego fixture nie powinien robić. Nie powinien ukrywać całego scenariusza testowego. Nie powinien wykonywać requestu `/users/me` i robić asercji biznesowych za test. Powinien przygotować stan, który wiele testów może wykorzystać, a właściwe pytanie testowe powinno pozostać widoczne w specu.
 
@@ -34,7 +34,7 @@ JWT traktujemy tutaj jak techniczny stan autoryzacji, a nie jako temat sam w sob
 
 Dobry fixture wystawia tylko to, czego test potrzebuje do wyrażenia intencji: tożsamość użytkownika, kontekst autoryzacji taki jak token oraz dane potrzebne później do cleanupu. Mechanika `signup` i `signin` powinna zostać wewnątrz warstwy setupu. Fixture nie powinien ukrywać endpointu testowanego przez spec, wykonywać asercji biznesowych ani robić testu tak abstrakcyjnego, że czytelnik przestaje widzieć sprawdzane zachowanie.
 
-![Implementacja fixture w projekcie testowym](images/l6-implementation.jpg)
+![Implementacja fixture w projekcie testowym](images/l6-implementation.webp)
 
 ## Jak przenieść ten wzorzec do własnego projektu?
 
