@@ -46,8 +46,11 @@ Najlepszy efekt pojawia się po kilku iteracjach. Używasz skilla w realnym zada
 
 To jest najważniejszy transfer z tej lekcji: nie automatyzujemy myślenia. Automatyzujemy powtarzalny proces pracy, żeby więcej uwagi zostawić na decyzje testerskie, review i interpretację ryzyka.
 
+Szczegółowe rozwinięcie tematu skilli znajdziesz w [dodatku o AI Testing Skills](dodatek-skille-ai.md). Ten tekst szerzej pokazuje, jak skills wpisują się w ewolucję od tool callingu, przez RAG i MCP, do repozytoryjnych playbooków dla agentów testowych.
+
 ## Materiały z lekcji
 
+- [Dodatek: AI Testing Skills - ewolucja poza RAG i MCP](dodatek-skille-ai.md)
 - skill repozytoryjny: `.codex/skills/api-testing-skill/SKILL.md`
 - konfiguracja interfejsu skilla: `.codex/skills/api-testing-skill/agents/openai.yaml`
 - plan testów API w folderze `l11`: `l11/api-test-plan.md`
