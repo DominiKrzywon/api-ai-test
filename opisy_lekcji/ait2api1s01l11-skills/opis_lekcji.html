@@ -1,0 +1,85 @@
+<h2 lid='ait2api1s01l11' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Lekcja 11: Skille</h2>
+
+[sc name="ait2api1-link-knowledge-and-code-base"]
+
+<iframe src="https://player.vimeo.com/video/1199034492?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=191756" width="1920" height="1080" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title=""></iframe>
+
+<h3 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały dodatkowe</h3>
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l11-title.webp" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>O co naprawdę chodzi w tej lekcji?</h4>
+
+Ta lekcja jest o przejściu od jednorazowego promptu do powtarzalnego sposobu pracy. W poprzednich lekcjach coraz częściej pojawiał się ten sam rytm: sprawdź plan testów, przeczytaj kontrakt API, obejrzyj istniejące testy, zrób eksplorację endpointu, dopiero potem pisz automatyzację i aktualizuj dokumentację. Skill pozwala zamienić taki rytm w trwały kontekst dla agenta.
+
+Skill nie jest magicznym przyciskiem, który zastępuje myślenie. To raczej uporządkowany pakiet instrukcji, plików referencyjnych i reguł pracy, który agent może załadować wtedy, gdy wykonuje określony typ zadania. Dzięki temu nie musisz za każdym razem od nowa pisać całej procedury. Wystarczy krótszy prompt, bo większa część oczekiwań jest już zapisana w projekcie.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l11-procedure-to-skill.webp" alt=""  />
+</div>
+
+Najważniejsza decyzja brzmi: kiedy w ogóle warto tworzyć skill? Odpowiedź jest prosta: wtedy, gdy widzisz powtarzalny workflow. Jeżeli raz prosisz agenta o pomoc w nietypowym zadaniu, zwykły prompt wystarczy. Jeżeli po raz kolejny prosisz go o ten sam typ eksploracji, ten sam styl testów, te same komendy walidacyjne i ten sam format raportowania, warto przenieść te oczekiwania do <code>SKILL.md</code>.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka AI: skill jako pamięć procesu</h4>
+
+W lekcji powstaje repozytoryjny skill do testów API. Jego zadaniem nie jest napisanie jednego konkretnego testu. Jego zadaniem jest pilnowanie procesu: najpierw eksploracja, potem plan, potem implementacja, potem testy i review. To ważne, bo w pracy z agentami największe ryzyko często nie polega na składni kodu, tylko na tym, że agent zaczyna zbyt szybko i automatyzuje założenie, którego jeszcze nie sprawdził.
+
+Dobry skill opisuje nie tylko &quot;co zrobić&quot;, ale też &quot;kiedy zwolnić&quot;. W naszym przypadku oznacza to wymóg eksploracyjnych wywołań <code>curl</code> przed pisaniem testów regresyjnych. Agent ma najpierw zobaczyć realną odpowiedź API, porównać ją z dokumentacją i dopiero wtedy zdecydować, co jest stabilnym kontraktem, a co jest tylko obserwacją albo potencjalnym bugiem.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l11-skill-injects-context.webp" alt=""  />
+</div>
+
+To zmienia sposób promptowania. Zamiast pisać długi prompt za każdym razem, możesz odwołać się do skilla i dopisać tylko cel bieżącej pracy. Krótka komenda uruchamia dłuższy standard: przeczytaj plan, sprawdź OpenAPI, zbadaj endpoint, zapisz findings, dodaj minimalne testy, uruchom je i zrób review diffu.
+
+Warto jednak pamiętać, że skill nadal jest kodem procesu. Trzeba go czytać, poprawiać i wersjonować. Jeśli pierwsza wersja nie wymusza eksploracji albo nie pasuje do stylu projektu, nie traktujemy tego jak porażki. Traktujemy to jak normalną iterację.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l11-iterate-on-skill.webp" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka API i Playwright: eksploracja przed regresją</h4>
+
+Od strony testów API ta lekcja utrwala zasadę, która przewijała się przez poprzednie filmy: test regresyjny powinien blokować sprawdzone zachowanie, a nie pierwsze wrażenie agenta. Dlatego skill dla tego repozytorium prowadzi Codex przez kilka etapów zanim powstanie nowy spec Playwrighta.
+
+Najpierw agent ma znaleźć aktywny folder lekcji i przeczytać <code>api-test-plan.md</code>. Potem ma sprawdzić odpowiedni endpoint w <code>api-docs.json</code> oraz obejrzeć pobliski kod backendu, jeżeli jest dostępny. Dopiero po tym wykonuje eksploracyjne zapytania do działającej aplikacji. W planie testów zapisuje obserwacje: statusy, kształt odpowiedzi, stabilne pola, dynamiczne wartości i rozbieżności między dokumentacją a rzeczywistością.
+
+Dopiero taki materiał jest podstawą do automatyzacji. Test Playwrighta powinien wtedy sprawdzać kontrakt, który ma sens: status, nagłówki, kluczowe pola odpowiedzi, strukturę danych dynamicznych i najważniejsze ścieżki negatywne. Jeśli zachowanie wygląda jak bug albo nie jest uzgodnione, lepiej zapisać finding w planie niż utrwalić przypadkowy stan backendu jako &quot;oczekiwany&quot; wynik.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak przenieść ten wzorzec do własnego projektu?</h4>
+
+Najpierw znajdź proces, który naprawdę się powtarza. Nie zaczynaj od pytania &quot;jaki skill mogę stworzyć?&quot;, tylko od obserwacji: które instrukcje wpisujesz agentowi po raz kolejny, które checklisty wracają w review i które pliki agent zawsze powinien przeczytać przed pracą.
+
+Potem zapisz minimalny skill. Nie musi być perfekcyjny. Ważne, żeby zawierał jasny opis aktywacji, kroki workflow, pliki referencyjne, wymagane komendy i kryteria walidacji. Jeżeli skill dotyczy testów API, powinien też rozdzielać eksplorację od regresji. Eksploracja służy do poznania zachowania. Regresja służy do pilnowania uzgodnionego kontraktu.
+
+Najlepszy efekt pojawia się po kilku iteracjach. Używasz skilla w realnym zadaniu, patrzysz na wynik, dopisujesz brakujące wymagania i próbujesz ponownie. Z czasem prompt staje się krótszy, bo projekt przejmuje część odpowiedzialności za kontekst.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l11-skill-summary.webp" alt=""  />
+</div>
+
+To jest najważniejszy transfer z tej lekcji: nie automatyzujemy myślenia. Automatyzujemy powtarzalny proces pracy, żeby więcej uwagi zostawić na decyzje testerskie, review i interpretację ryzyka.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
+
+<ul>
+<li>skill repozytoryjny: <code>.codex/skills/api-testing-skill/SKILL.md</code></li>
+<li>konfiguracja interfejsu skilla: <code>.codex/skills/api-testing-skill/agents/openai.yaml</code></li>
+<li>plan testów API w folderze <code>l11</code>: <code>l11/api-test-plan.md</code></li>
+<li>historia planu testów API: <code>l11/api-test-plan-history.md</code></li>
+<li>przykładowe klienty HTTP w <code>l11/httpclients</code></li>
+<li>typy odpowiedzi API w <code>l11/types</code></li>
+<li>fixture zalogowanego użytkownika: <code>l11/fixtures/authenticated-user.ts</code></li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła i materiały dodatkowe</h4>
+
+<ul>
+<li><a href="https://claude.com/docs/skills/overview" target="_blank" rel="noopener">Claude Docs, Skills overview</a></li>
+<li><a href="https://docs.claude.com/en/docs/claude-code/skills" target="_blank" rel="noopener">Claude Code Docs, Agent Skills</a></li>
+<li><a href="https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/skill-creator/SKILL.md" target="_blank" rel="noopener">OpenAI Codex, sample skill creator</a></li>
+<li><a href="https://playwright.dev/docs/api-testing" target="_blank" rel="noopener">Playwright, API testing</a></li>
+<li><a href="https://playwright.dev/docs/test-fixtures" target="_blank" rel="noopener">Playwright, Test fixtures</a></li>
+</ul>
