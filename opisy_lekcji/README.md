@@ -29,18 +29,12 @@ The platform HTML format comes from Team Main:
 
 The local template copy is `platform-html-template.html`.
 
-Generate and validate platform HTML from the workspace root:
-
-```bash
-node scripts/lesson-html.mjs generate
-node scripts/lesson-html.mjs validate
-```
-
-Before syncing or uploading lesson images, prepare web assets from the
-workspace root:
+For every future lesson package, use this order from the workspace root:
 
 ```bash
 node scripts/optimize-lesson-images.mjs
+node scripts/lesson-html.mjs generate
+node scripts/lesson-html.mjs validate
 ```
 
 The optimizer converts PNG/JPG lesson screenshots to WebP, caps them at 1600px
@@ -71,7 +65,9 @@ node scripts/lesson-html.mjs validate visuals-ai-testers/opisy_lekcji/ait2api1s0
 The validator enforces the platform fragment shape:
 
 - centered first `<h2>` with `lid`, `url`, and exact style
-- Vimeo `<iframe>` immediately after the `<h2>`, using the video ID from
+- shortcode `[sc name="ait2api1-link-knowledge-and-code-base"]` immediately
+  after the `<h2>`
+- Vimeo `<iframe>` immediately after the shortcode, using the video ID from
   `production-manifest.json`
 - centered `<h3>` for `Materiały dodatkowe`, preserving the page heading flow
   before lesson-level `<h4>` sections
@@ -85,7 +81,13 @@ The validator enforces the platform fragment shape:
 - supported tags only
 - balanced and correctly nested tags
 - no leftover Markdown image syntax or fenced-code markers
+- no duplicate `Wideo na Vimeo` link inside `Materiały z lekcji`; the iframe is
+  the lesson video embed
 - callout classes limited to `update_lesson` and `tip_lesson`
+
+Do not hand-edit generated HTML as the default workflow. Update
+`scripts/lesson-html.mjs` when the platform shape changes, regenerate HTML, and
+validate again.
 
 The generated HTML is a platform body fragment. It is valid for upload/review as
 source, but the final visual rendering should be checked inside the course
@@ -106,3 +108,7 @@ The sync destination is:
 ```
 
 Raw transcripts are excluded from the student-facing sync by default.
+
+When sharing Google Docs that link to Markdown/HTML in GitHub, commit and push
+the student-facing repository first. Otherwise the document may look correct but
+open stale GitHub content.

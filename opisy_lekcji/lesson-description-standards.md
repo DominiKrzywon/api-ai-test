@@ -153,6 +153,80 @@ Markdown image references, and removes the larger source files. Keep full
 1920x1080 PNG/JPG exports only as temporary generation inputs; they should not
 be the assets referenced by published lesson HTML.
 
+Before treating a lesson package as ready, check the image payload:
+
+```bash
+find visuals-ai-testers/opisy_lekcji -path '*/images/*.webp' -type f -print0 \
+  | xargs -0 du -k | awk '{sum+=$1; count++} END {printf "%d files, %.1f KB\n", count, sum}'
+```
+
+For the first 10 beta lessons, the expected package is about 1.1 MB for 53
+WebP files. Future lessons should stay in the same order of magnitude: use the
+1600px WebP standard for readable educational slides, but do not publish raw
+1920x1080 PNG/JPG files in lesson descriptions.
+
+## Platform HTML Standard
+
+Every `opis_lekcji.html` is generated from `opis_lekcji.md`; do not hand-edit
+the generated HTML unless the generator cannot express a platform requirement.
+
+Run from the workspace root:
+
+```bash
+node scripts/optimize-lesson-images.mjs
+node scripts/lesson-html.mjs generate
+node scripts/lesson-html.mjs validate
+```
+
+The generated platform fragment must start with:
+
+1. `<h2>` with the canonical `ait2api1s01lXX` lesson ID.
+2. `[sc name="ait2api1-link-knowledge-and-code-base"]`.
+3. Vimeo `<iframe>` using the video ID from `production-manifest.json`.
+4. `<h3>` titled `Materiały dodatkowe`.
+5. Lesson content and section headings as `<h4>`.
+
+The shortcode links students to the dedicated knowledge/code-base lesson for
+repository access and shared course context. Because the iframe embeds the
+lesson video at the top, do not duplicate `Wideo na Vimeo` in the `Materiały z
+lekcji` list in generated HTML.
+
+Image placeholders in generated HTML must use the platform `imgpath/` convention
+and point to `.webp` assets, for example:
+
+```html
+<div align="center">
+<img class="aligncenter" src="imgpath/l8-title.webp" alt=""  />
+</div>
+```
+
+The validator enforces this shape, including the shortcode, Vimeo iframe,
+heading flow, supported tags, `imgpath/*.webp`, removal of duplicate Vimeo
+material links, and absence of leftover Markdown syntax.
+
+## Publishing Standard
+
+After generation and validation, sync the lesson materials to the student-facing
+repository:
+
+```bash
+cd /Users/slawek/videos/visuals-ai-testers
+./sync-opisy-do-ai-testers-api.sh <lesson-id>
+```
+
+For batch work, sync each current lesson explicitly when older unrelated lesson
+folders exist in the target repo. Use the full sync only when deleting target
+content is intentional:
+
+```bash
+./sync-opisy-do-ai-testers-api.sh --dry-run
+./sync-opisy-do-ai-testers-api.sh
+```
+
+When lesson links are shared from Google Docs, remember that they point to
+GitHub `master`. Commit and push the student-facing repo before telling someone
+the links are ready.
+
 ## Source Standard
 
 Sources should extend the lesson, not decorate it.
