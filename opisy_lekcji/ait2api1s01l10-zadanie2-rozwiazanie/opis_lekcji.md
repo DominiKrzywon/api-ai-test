@@ -52,3 +52,10 @@ Ta lekcja jest też dobrym momentem, żeby zauważyć zmianę w dynamice pracy. 
 - testy API w `l10/tests/api`
 - klienci HTTP w `l10/httpclients`
 - typy odpowiedzi w `l10/types`
+
+## Źródła i materiały dodatkowe
+
+- [Playwright, API testing](https://playwright.dev/docs/api-testing)
+- [Playwright, Test fixtures](https://playwright.dev/docs/test-fixtures)
+- [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
+- [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
