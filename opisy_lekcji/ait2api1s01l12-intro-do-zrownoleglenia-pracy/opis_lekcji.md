@@ -8,6 +8,8 @@ Ta lekcja pokazuje moment, w którym praca z agentem przestaje być tylko sekwen
 
 Zrównoleglenie nie zaczyna się od uruchomienia kilku agentów naraz. Zaczyna się od planu, który jasno pokazuje zależności. Bez tego dwa strumienie pracy mogą poprawiać te same pliki, zakładać inne kontrakty albo blokować się nawzajem. Dobry plan odpowiada na pytania: co jest już gotowe, co jest blokerem, co można robić niezależnie i jaki jest sensowny porządek dostarczania zmian.
 
+![Cel planu: zależności, graf i taski](images/l12-parallel-plan-goal.webp)
+
 ## Ścieżka AI: agent jako partner w planowaniu
 
 W lekcji agent dostaje szeroki kontekst: aktualny plan testów API, repozytorium backendu, repozytorium mocków LLM i oczekiwanie, że ma zaproponować dalszy podział pracy. To nie jest prompt na szybką implementację. To prompt na uporządkowanie projektu przed implementacją.
