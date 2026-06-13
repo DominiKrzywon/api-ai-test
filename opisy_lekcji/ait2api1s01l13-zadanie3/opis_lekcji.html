@@ -73,7 +73,9 @@ Szczegółowy opis endpointów i kryteria akceptacji znajduje się w <a href="ZA
 
 Przygotuj testy API w Playwright dla endpointów Mocka LLM. Celem zadania jest sprawdzenie kontraktu backendu dla odpowiedzi streamingowych, a nie ocenianie jakości odpowiedzi modelu językowego.
 
-Zanim poprosisz agenta AI o implementację, poproś go o przeczytanie aktualnego planu testów API, sprawdzenie istniejących fixture&#39;ów i krótką propozycję tego, jak będzie parsował odpowiedzi <code>text/event-stream</code>.
+Zanim poprosisz agenta AI o implementację, zacznij od nauki. To jest nowy typ endpointów w projekcie: streaming HTTP po stronie backendu i event stream po stronie klienta. Poproś agenta, żeby najpierw wyjaśnił Ci, jak działa mock, jak backend wystawia te endpointy, jak odpowiedź jest budowana token po tokenie i co w takim streamie realnie warto testować.
+
+Dopiero po tej sesji nauki przejdź do standardowego flow ze skilla w repo: eksploracja, plan, implementacja, testy, review i commit. Plan w tym zadaniu trzeba przeczytać szczególnie dokładnie, bo nie jest to powtarzalny endpoint JSON, tylko nowy mechanizm testowy.
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Endpointy do pokrycia</h4>
 
@@ -97,18 +99,47 @@ Krótki opis endpointów:
 
 Wszystkie endpointy z tej grupy wymagają autoryzacji JWT, więc testy powinny korzystać z istniejącego fixture zalogowanego użytkownika.
 
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Zanim zaczniesz implementację</h4>
+
+Najpierw zrób krótką sesję nauki z agentem. Daj mu kontekst potrzebny do zrozumienia mechanizmu:
+
+<ul>
+<li>kod backendu, który wystawia endpointy Ollamy,</li>
+<li>kod kontrolowanego mocka LLM,</li>
+<li>aktualny plan testów API,</li>
+<li>istniejące fixture&#39;y, klientów HTTP i helpery testowe.</li>
+</ul>
+
+Poproś agenta, żeby wyjaśnił:
+
+<ul>
+<li>czym różni się zwykła odpowiedź JSON od <code>text/event-stream</code>,</li>
+<li>jak backend streamuje odpowiedź do klienta,</li>
+<li>jak mock zapewnia determinizm odpowiedzi,</li>
+<li>co oznaczają kolejne zdarzenia <code>data:</code>,</li>
+<li>gdzie w streamie pojawia się końcowe <code>done=true</code>,</li>
+<li>które elementy odpowiedzi są stabilnym kontraktem, a które są dynamiczne.</li>
+</ul>
+
+Nie pomijaj tego kroku. W tej lekcji celem jest nie tylko dopisanie testów, ale też zrozumienie, jak testować integracje LLM-like bez uzależniania się od prawdziwego modelu.
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak pracować z agentem AI</h4>
 
-W tym zadaniu najpierw poprowadź agenta przez rozpoznanie kontraktu:
+W tym zadaniu użyj skilla z repozytorium i poprowadź agenta przez standardowy proces, ale wolniej niż przy prostych endpointach:
 
 <ol>
+<li>Zacznij od sesji nauki opisanej wyżej.</li>
+<li>Uruchom flow ze skilla: eksploracja, plan, implementacja, testy, review i commit.</li>
 <li>Poproś o przeczytanie aktualnego <code>api-test-plan.md</code> oraz istniejących helperów HTTP.</li>
 <li>Poproś o sprawdzenie OpenAPI i, jeśli to możliwe, krótką eksplorację live API przez <code>curl</code> z nagłówkiem <code>Accept: text/event-stream</code>.</li>
 <li>Poproś o plan helpera do parsowania SSE: jak zbierze zdarzenia <code>data:</code>, jak sparsuje JSON i jak znajdzie końcowe <code>done=true</code>.</li>
+<li>Przeczytaj plan bardzo dokładnie przed implementacją. Sprawdź, czy agent rozumie streaming, mock, autoryzację, dynamiczne pola i granice stabilnych asercji.</li>
 <li>Poproś o plan implementacji plików testowych i danych testowych.</li>
 <li>Po implementacji poproś o review diffu, żeby sprawdzić stabilność asercji.</li>
 <li>Na końcu poproś o uruchomienie nowych testów, pełnego suite&#39;u API i aktualizację planu testów.</li>
 </ol>
+
+Jeżeli korzystasz z narzędzia, które pozwala wybrać mocniejszy model albo wyższy reasoning, warto to zrobić na etap nauki, eksploracji i planowania. To jest nowe, trudniejsze zadanie, więc lepiej dostać wolniejszą, ale dokładniejszą analizę. Przy samej implementacji możesz wrócić do tańszego modelu, jeżeli plan jest już jasny.
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Kryteria akceptacji</h4>
 
@@ -122,6 +153,8 @@ W tym zadaniu najpierw poprowadź agenta przez rozpoznanie kontraktu:
 <li>Asercje sprawdzają stabilny kontrakt: statusy, content type, strukturę zdarzeń, deterministyczną treść mocka, nazwę toola i argumenty tool calla.</li>
 <li>Testy nie zakładają dokładnej liczby chunków, dynamicznych identyfikatorów tool calli ani timingów streamu.</li>
 <li>Przypadek brakującego modelu jest dodany tylko wtedy, gdy aktualne środowisko rzeczywiście zwraca stabilny błąd, a nie poprawny stream z kontrolowanego mocka.</li>
+<li>Przed implementacją została wykonana sesja nauki z agentem: mock, backend, streaming HTTP, event stream i deterministyczne odpowiedzi są zrozumiane.</li>
+<li>Do pracy został użyty skill z repozytorium, a plan agenta został świadomie przejrzany przed kodowaniem.</li>
 <li>Plan testów API jest zaktualizowany po implementacji.</li>
 <li>Nowe testy i pełny suite API zostały uruchomione.</li>
 <li>Review diffu nie wskazuje zmian niezwiązanych z zadaniem.</li>
