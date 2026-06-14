@@ -1,0 +1,84 @@
+<h2 lid='ait2api1s00e01' url='TODO_PLATFORM_LESSON_URL' style='text-align: center;'>Prework: Intro do aplikacji</h2>
+
+[sc name="ait2api1-link-knowledge-and-code-base"]
+
+<iframe src="https://player.vimeo.com/video/1201153700?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=191756" width="1920" height="1080" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title=""></iframe>
+
+<h3 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały dodatkowe</h3>
+
+<div align="center">
+<img class="aligncenter" src="imgpath/s00e01-title.webp" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Po co jest ten prework?</h4>
+
+To jest krótkie wejście do aplikacji, na której będziemy pracować w części API kursu. Zanim zaczniemy pisać testy, warto spokojnie zobaczyć, czym jest system: gdzie się logujemy, gdzie zakładamy konto, jak wygląda sklep, jakie akcje wykonuje użytkownik i które z tych akcji zamieniają się później w requesty HTTP.
+
+Najważniejszy adres z tej lekcji to <a href="https://awesome.byst.re" target="_blank" rel="noopener">https://awesome.byst.re</a>. To środowisko szkoleniowe, więc traktuj je jak plac zabaw do nauki testowania, a nie miejsce na prywatne dane. W dalszych lekcjach będziemy wracać do tego samego produktu, dokumentacji Swaggera i endpointów API, dlatego dobrze jest już teraz mieć własne konto testowe i rozumieć, jak przejść od kliknięcia w UI do requestu w API.
+
+Ten materiał ma być bardziej orientacyjny niż techniczny. Po jego obejrzeniu nie musisz jeszcze znać wszystkich endpointów. Wystarczy, że wiesz, gdzie jest aplikacja, gdzie jest Swagger, jak podejrzeć requesty w Chrome DevTools i jak zalogowany użytkownik wiąże się z tokenem JWT używanym później w testach.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Konto testowe i dane, których używamy</h4>
+
+W aplikacji utwórz własne konto testowe przez formularz rejestracji. Używaj danych fikcyjnych, ale realistycznych: imienia i nazwiska, które łatwo rozpoznać w logach, adresu e-mail w domenie testowej oraz hasła spełniającego wymagania aplikacji. Nie wpisuj prawdziwych haseł, prywatnych adresów ani danych, których nie chcesz zostawiać w środowisku treningowym.
+
+Dobre konto testowe powinno być wygodne do wielokrotnego użycia. Jeżeli w trakcie kursu będziesz wracać do koszyka, zamówień, logowania, wylogowania albo endpointów użytkownika, łatwiej będzie pracować na danych, które samodzielnie rozpoznajesz. To samo dotyczy późniejszych promptów do agentów: zamiast pisać ogólnie &quot;zaloguj użytkownika&quot;, możesz podać konkretny scenariusz i dane testowe, które pasują do aplikacji.
+
+Jeżeli podczas ćwiczeń nie masz pewności, jakie hasło wpisałeś, w kontrolowanym środowisku możesz podejrzeć pole hasła w DevTools i chwilowo zmienić typ inputa z <code>password</code> na <code>text</code>. To tylko trik do nauki i debugowania formularza, nie praktyka do pracy z realnymi hasłami użytkowników.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Swagger i token: pierwszy kontrakt API</h4>
+
+Dokumentacja API jest dostępna w Swagger UI pod adresem <a href="https://awesome.byst.re/swagger-ui/index.html" target="_blank" rel="noopener">https://awesome.byst.re/swagger-ui/index.html</a>. Surowy kontrakt OpenAPI można otworzyć jako JSON: <a href="https://awesome.byst.re/v3/api-docs" target="_blank" rel="noopener">https://awesome.byst.re/v3/api-docs</a>. Swagger jest tutaj mapą systemu: pokazuje metody HTTP, ścieżki endpointów, przykładowe body, statusy odpowiedzi i informację o tym, które operacje wymagają autoryzacji.
+
+Pierwszym ważnym endpointem jest <code>POST /api/v1/users/signin</code>. Po poprawnym logowaniu zwraca token JWT oraz refresh token. Token JWT służy do wywoływania chronionych endpointów, czyli takich, które nie powinny działać dla anonimowego użytkownika. W Swaggerze można kliknąć <code>Authorize</code> i wkleić token jako bearer token. Od tego momentu Swagger będzie dodawał nagłówek <code>Authorization</code> do kolejnych requestów.
+
+To jest bardzo ważny mechanizm dla kolejnych lekcji. Test API często nie zaczyna się od samego endpointu, który chcemy sprawdzić, tylko od przygotowania stanu: zarejestrowania użytkownika, zalogowania go i pobrania tokena. Jeżeli wywołasz chroniony endpoint bez tokena, powinieneś zobaczyć odpowiedź w stylu <code>401 Unauthorized</code>. Taki prosty eksperyment pomaga zrozumieć, czy test sprawdza logikę biznesową, czy tylko problem z autoryzacją.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>DevTools: jak zobaczyć requesty z aplikacji</h4>
+
+Drugim narzędziem z tej lekcji jest zakładka Network w Chrome DevTools. Po otwarciu aplikacji możesz włączyć filtr <code>Fetch/XHR</code>, wykonać akcję w UI i zobaczyć request, który frontend wysłał do backendu. W praktyce oznacza to, że kliknięcie w aplikacji i endpoint w Swaggerze nie są dwoma osobnymi światami. To dwa sposoby patrzenia na ten sam system.
+
+W DevTools zwracaj uwagę na metodę HTTP, URL, status odpowiedzi, payload requestu i odpowiedź backendu. Gdy logujesz użytkownika, zobaczysz request do endpointu logowania. Gdy dodajesz produkt do koszyka, zobaczysz request związany z koszykiem. Gdy przechodzisz przez zamówienie, pojawią się endpointy od zamówień. Późniejsze testy Playwright API będą automatyzować właśnie takie przepływy, tylko bez ręcznego klikania.
+
+Ten sposób pracy jest szczególnie przydatny, gdy nie wiesz jeszcze, od którego endpointu zacząć. Najpierw wykonujesz scenariusz ręcznie, potem patrzysz w DevTools, a dopiero później przenosisz obserwację do Swaggera, OpenAPI albo testu automatycznego.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Repozytoria projektu</h4>
+
+Aplikacja z lekcji nie jest jednym repozytorium. To mały system złożony z kilku części, które razem tworzą środowisko do ćwiczeń z testowania API.
+
+Najważniejsze repozytorium dla lekcji API to <a href="https://github.com/slawekradzyminski/test-secure-backend" target="_blank" rel="noopener">test-secure-backend</a>. To tam znajdują się kontrolery, konfiguracja JWT, endpointy użytkowników, produktów, koszyka, zamówień, QR kodów, e-maili i logów ruchu. Gdy później będziemy pisać testy, backend będzie miejscem, w którym można sprawdzić, czy OpenAPI zgadza się z implementacją.
+
+Frontend jest w repozytorium <a href="https://github.com/slawekradzyminski/vite-react-frontend" target="_blank" rel="noopener">vite-react-frontend</a>. Dla tej lekcji nie musisz znać jego kodu, ale warto rozumieć jego rolę: UI pozwala wykonać scenariusz ręcznie, a DevTools pokazuje requesty, które frontend wysyła do backendu.
+
+Środowisko treningowe spina repozytorium <a href="https://github.com/slawekradzyminski/awesome-localstack" target="_blank" rel="noopener">awesome-localstack</a>. To ono opisuje lokalną orkiestrację, publiczny deployment, gateway, usługi pomocnicze, mockowane logowanie społecznościowe oraz mock LLM używany w późniejszych częściach kursu. W stacku pojawia się też <a href="https://github.com/slawekradzyminski/jms-email-consumer" target="_blank" rel="noopener">jms-email-consumer</a>, czyli komponent pomocniczy do obsługi wiadomości e-mail.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Opcja uruchomienia lokalnie</h4>
+
+Na tym etapie nie musisz jeszcze uruchamiać całego środowiska lokalnie. Prework ma przede wszystkim pokazać publiczną aplikację, Swaggera i sposób eksploracji requestów. Lokalny stack przyda się później, gdy będziesz chciał pracować szybciej, resetować stan danych albo testować integracje bez zależności od publicznego środowiska.
+
+Jeżeli będziesz uruchamiać aplikację lokalnie, punktem startu jest repozytorium <code>awesome-localstack</code> i jego profil <code>lightweight</code>. Ten profil składa razem frontend, backend, gateway, Keycloak oraz mock LLM. W dokumentacji repozytorium znajdziesz aktualne komendy startowe, adresy lokalne i listę usług. W opisie tej lekcji zostawiamy lokalne adresy poza główną listą materiałów, bo dla pierwszego kontaktu z aplikacją najważniejsza jest publiczna ścieżka pracy.
+
+Warto zapamiętać relację między warstwami: UI pokazuje zachowanie użytkownika, DevTools pokazuje requesty, Swagger opisuje kontrakt API, a backend mówi, jak ten kontrakt jest zaimplementowany. W kolejnych lekcjach będziemy korzystać z tych perspektyw naraz.
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
+
+<ul>
+<li><a href="https://awesome.byst.re" target="_blank" rel="noopener">Aplikacja publiczna: awesome.byst.re</a></li>
+<li><a href="https://awesome.byst.re/swagger-ui/index.html" target="_blank" rel="noopener">Swagger UI aplikacji</a></li>
+<li><a href="https://awesome.byst.re/v3/api-docs" target="_blank" rel="noopener">OpenAPI JSON</a></li>
+<li><a href="https://github.com/slawekradzyminski/test-secure-backend" target="_blank" rel="noopener">Repozytorium backendu: test-secure-backend</a></li>
+<li><a href="https://github.com/slawekradzyminski/vite-react-frontend" target="_blank" rel="noopener">Repozytorium frontendu: vite-react-frontend</a></li>
+<li><a href="https://github.com/slawekradzyminski/awesome-localstack" target="_blank" rel="noopener">Repozytorium środowiska lokalnego i deploymentu: awesome-localstack</a></li>
+<li><a href="https://github.com/slawekradzyminski/jms-email-consumer" target="_blank" rel="noopener">Repozytorium konsumenta e-mail: jms-email-consumer</a></li>
+</ul>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła i materiały dodatkowe</h4>
+
+<ul>
+<li><a href="https://developer.chrome.com/docs/devtools/network/reference" target="_blank" rel="noopener">Chrome DevTools, Network panel reference</a></li>
+<li><a href="https://developer.chrome.com/docs/devtools/network" target="_blank" rel="noopener">Chrome DevTools, Inspect network activity</a></li>
+<li><a href="https://swagger.io/docs/specification/v3_0/authentication/bearer-authentication/" target="_blank" rel="noopener">Swagger, Bearer Authentication</a></li>
+<li><a href="https://swagger.io/specification/" target="_blank" rel="noopener">OpenAPI Specification</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc7519" target="_blank" rel="noopener">RFC 7519, JSON Web Token</a></li>
+<li><a href="https://playwright.dev/docs/api-testing" target="_blank" rel="noopener">Playwright, API testing</a></li>
+</ul>
