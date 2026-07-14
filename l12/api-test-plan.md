@@ -135,7 +135,7 @@ Second exploration pass on 2026-05-23:
 - `POST /api/v1/ollama/generate`: prompt `Provide a motivational quote` returns `200 text/event-stream`, 16 SSE JSON events, one terminal `done=true`; aggregate response starts `Keep shipping mock services` and ends `momentum beats perfection.`.
 - `POST /api/v1/ollama/generate`: blank `model` and `prompt` returns `400 application/json` with `{ "model": "must not be blank", "prompt": "must not be blank" }`; malformed JSON returns `400` with `status`, `message`, `timestamp`.
 - `POST /api/v1/ollama/generate`: no JWT returns `401`; model `missing-model-for-test` currently returns `200 text/event-stream` in the controlled mock, not documented `404`.
-- `POST /api/v1/ollama/chat`: prompt `Give me a quick status update on the Ollama mock` returns `200 text/event-stream`, 46 SSE JSON events, one terminal `done=true`; aggregate content is deterministic for the mock.
+- `POST /api/v1/ollama/chat`: prompt `Give me a quick status update on the Ollama mock` returns `200 text/event-stream`, one terminal `done=true`; aggregate content is deterministic and, as verified on 2026-07-14, identifies `qwen3.5:2b` as the default model.
 - `POST /api/v1/ollama/chat`: empty `messages` returns `400 application/json` with `{ "messages": "At least one message is required" }`; blank message content returns field path `messages[0].contentOrThinkingOrToolCallPresent`; no JWT returns `401`.
 - `POST /api/v1/ollama/chat`: model `missing-model-for-test` currently returns `200 text/event-stream` in the controlled mock, not documented `404`.
 - `POST /api/v1/ollama/chat/tools`: prompt `What Beauty products do we have available?` returns `200 text/event-stream`, 47 SSE JSON events, two `done=true` chunks across backend tool loop; first assistant event contains dynamic `toolcall-*` id and `list_products` arguments `{ category: "beauty", inStockOnly: true, limit: 25 }`; stream includes a backend `role=tool`, `tool_name=list_products` message and deterministic final assistant content.
@@ -191,6 +191,7 @@ Implemented on 2026-05-23.
    - Full l12 suite: `npm test` -> 59 passed.
    - After refactoring shared event-stream assertions and static Ollama mock data, reran new tests -> 11 passed; reran full suite -> 59 passed.
    - After extracting long tool-chat and tool-definition assertions behind business-named helpers, reran new tests -> 11 passed; reran full suite -> 59 passed.
+   - After deploying backend `v3.7.7` on 2026-07-14, updated the deterministic chat expectation to the production `ollama-mock:1.0.5` response; targeted chat tests -> 3 passed, full l12 suite -> 59 passed.
 
 ## Dependency Map
 
