@@ -7,6 +7,10 @@
 <h3 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały dodatkowe</h3>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
+<strong>Prompt podyktowany lub użyty w ChatGPT</strong>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+Chciałbym, żebyś napisał mi prompta po angielsku dla kodeksa, także pamiętaj, że w odpowiedzi oczekuję tylko prompta do kodeksa, którego chcę sobie skopiować i wkleić w kodeksie. I tak, mam projekt playwrightowy, nowy projekt. Obecnie jestem w folderze L1. Także napisz tam w promcie, że jesteśmy w folderze L1. I chciałbym wygenerować testy API dla endpointa user signing, czyli do endpointa logowania. Mamy kredensiale, slaweczek, slaweczek. To są poprawne dane do logowania, więc możesz ich użyć. I chciałbym, żeby w promcie była instrukcja, żeby na początku użyć kurla, czyli eksplorować trochę ten endpoint, sprawdzić, że działa, że odpowiada tak jak w dokumentacji. Chciałbym też usunąć testy UI, bo mam takie śmieciowe, startowe testy UI, których nie potrzebuję. Chciałbym, żeby te testy nie tylko zostały napisane, wygenerowane, ale też uruchomione. Chciałbym, żeby one przechodziły. I co też istotne, chciałbym, żeby te testy były uszeregowane względem response code&#39;u, czyli idziemy od dwusetki, czterystatka, 401, czyli posegregowane od response code&#39;u rosnąco. Chciałbym, żeby kod był ładny, żeby były użyte dobre praktyki playwrita, żeby po prostu projekt był rozszerzalny, żeby to nie było zrobione wszystko w jednym pliku. Można porobić jakieś utilsy, jakieś klienty HTTP, co tam uważasz za słuszne. Chciałbym dostać kod wysokiej jakości, także wspomnij o tym wszystkim w promcie. Wspomnij, że dokumentacja jest w projekcie. No i daj mi prompta teraz.
+</pre>
 <strong>Prompty użyte w Codex</strong>
 <pre class="EnlighterJSRAW" data-enlighter-language="generic">
 You are working in a new Playwright project, and the current working directory is `L1`.
@@ -67,9 +71,23 @@ which files were added/updated/removed,
 what curl exploration confirmed,
 and the final test run result.
 </pre>
-<strong>chatgpt-prompt.txt</strong>
+
+Korekta inicjalizacji klienta po pierwszym review:
+
 <pre class="EnlighterJSRAW" data-enlighter-language="generic">
-Chciałbym, żebyś napisał mi prompta po angielsku dla kodeksa, także pamiętaj, że w odpowiedzi oczekuję tylko prompta do kodeksa, którego chcę sobie skopiować i wkleić w kodeksie. I tak, mam projekt playwrightowy, nowy projekt. Obecnie jestem w folderze L1. Także napisz tam w promcie, że jesteśmy w folderze L1. I chciałbym wygenerować testy API dla endpointa user signing, czyli do endpointa logowania. Mamy kredensiale, slaweczek, slaweczek. To są poprawne dane do logowania, więc możesz ich użyć. I chciałbym, żeby w promcie była instrukcja, żeby na początku użyć kurla, czyli eksplorować trochę ten endpoint, sprawdzić, że działa, że odpowiada tak jak w dokumentacji. Chciałbym też usunąć testy UI, bo mam takie śmieciowe, startowe testy UI, których nie potrzebuję. Chciałbym, żeby te testy nie tylko zostały napisane, wygenerowane, ale też uruchomione. Chciałbym, żeby one przechodziły. I co też istotne, chciałbym, żeby te testy były uszeregowane względem response code&#39;u, czyli idziemy od dwusetki, czterystatka, 401, czyli posegregowane od response code&#39;u rosnąco. Chciałbym, żeby kod był ładny, żeby były użyte dobre praktyki playwrita, żeby po prostu projekt był rozszerzalny, żeby to nie było zrobione wszystko w jednym pliku. Można porobić jakieś utilsy, jakieś klienty HTTP, co tam uważasz za słuszne. Chciałbym dostać kod wysokiej jakości, także wspomnij o tym wszystkim w promcie. Wspomnij, że dokumentacja jest w projekcie. No i daj mi prompta teraz.
+AuthClient can probably be initialized in before_each.
+</pre>
+
+Przeniesienie klientów HTTP do osobnego katalogu:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+Move HTTP clients to L1 folder, rename to HTTP clients.
+</pre>
+
+Uproszczenie położenia kodu pomocniczego:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+Maybe move support to root L1 folder.
 </pre>
 
 <div align="center">
@@ -118,11 +136,15 @@ Zacznij pierwszy test API od endpointu, który ma jasne znaczenie biznesowe i st
 
 Po wygenerowaniu kodu zrób review pod kątem stylu, nazw i struktury. Pierwszy test będzie później przykładem dla kolejnych testów. To jest moment, w którym warto być bardziej wymagającym niż zwykle, bo ten wzorzec zacznie się rozlewać po projekcie.
 
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Kod startowy i rezultat lekcji</h4>
+
+Rozpocznij w folderze <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l1" target="_blank" rel="noopener">l1</a>. To celowo minimalny projekt startowy. Rezultat lekcji znajduje się w folderze <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l2" target="_blank" rel="noopener">l2</a>: zawiera testy <code>signin</code>, klienta HTTP, konfigurację, typy i wspólne asercje. Każdy folder lekcyjny jest niezależnym checkpointem, dlatego gotowy stan poprzedniej lekcji jest kopiowany do kolejnego folderu.
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
 
 <ul>
-<li><a href="chatgpt-prompt.txt" target="_blank" rel="noopener">chatgpt-prompt.txt</a></li>
-<li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
+<li><a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l01-signin/chatgpt-prompt.txt" target="_blank" rel="noopener">chatgpt-prompt.txt</a></li>
+<li><a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l01-signin/codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
 </ul>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła i materiały dodatkowe</h4>

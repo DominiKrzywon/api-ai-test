@@ -2,6 +2,11 @@
 
 ![Lekcja 11 - Skille](images/l11-title.webp)
 
+## Kod startowy i rezultat
+
+- **Zacznij od:** [`l9`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l9) - rozwiązania poprzedniego zadania.
+- **Rezultat pracy ze skillem:** [`l10`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l10) oraz repozytoryjny [`API testing skill`](https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/.codex/skills/api-testing-skill/SKILL.md).
+
 ## O co naprawdę chodzi w tej lekcji?
 
 Ta lekcja jest o przejściu od jednorazowego promptu do powtarzalnego sposobu pracy. W poprzednich lekcjach coraz częściej pojawiał się ten sam rytm: sprawdź plan testów, przeczytaj kontrakt API, obejrzyj istniejące testy, zrób eksplorację endpointu, dopiero potem pisz automatyzację i aktualizuj dokumentację. Skill pozwala zamienić taki rytm w trwały kontekst dla agenta.
@@ -15,6 +20,8 @@ Najważniejsza decyzja brzmi: kiedy w ogóle warto tworzyć skill? Odpowiedź je
 ## Ścieżka AI: skill jako pamięć procesu
 
 W lekcji powstaje repozytoryjny skill do testów API. Jego zadaniem nie jest napisanie jednego konkretnego testu. Jego zadaniem jest pilnowanie procesu: najpierw eksploracja, potem plan, potem implementacja, potem testy i review. To ważne, bo w pracy z agentami największe ryzyko często nie polega na składni kodu, tylko na tym, że agent zaczyna zbyt szybko i automatyzuje założenie, którego jeszcze nie sprawdził.
+
+![Skill utworzony lokalnie w repozytorium](images/l11-skill-creator-repo-local.webp)
 
 Dobry skill opisuje nie tylko "co zrobić", ale też "kiedy zwolnić". W naszym przypadku oznacza to wymóg eksploracyjnych wywołań `curl` przed pisaniem testów regresyjnych. Agent ma najpierw zobaczyć realną odpowiedź API, porównać ją z dokumentacją i dopiero wtedy zdecydować, co jest stabilnym kontraktem, a co jest tylko obserwacją albo potencjalnym bugiem.
 

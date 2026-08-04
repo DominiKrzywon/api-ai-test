@@ -10,6 +10,13 @@
 <img class="aligncenter" src="imgpath/l13-title.webp" alt=""  />
 </div>
 
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Kod startowy i rezultat</h4>
+
+<ul>
+<li><strong>Zacznij od:</strong> <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l11" target="_blank" rel="noopener"><code>l11</code></a>.</li>
+<li><strong>Po własnej próbie porównaj z:</strong> <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l12" target="_blank" rel="noopener"><code>l12</code></a>. To oficjalne rozwiązanie i spoiler - najpierw wykonaj zadanie samodzielnie.</li>
+</ul>
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Dlaczego to zadanie jest ważne?</h4>
 
 To zadanie przenosi testy API z klasycznych odpowiedzi JSON do świata strumieniowania. Endpointy Mocka LLM nie zwracają jednego gotowego obiektu, tylko sekwencję zdarzeń <code>text/event-stream</code>. Test musi więc rozumieć, jak zebrać odpowiedź z wielu fragmentów, jak znaleźć końcowe zdarzenie i jak odróżnić stabilny kontrakt od szczegółów, które mogą się zmieniać między uruchomieniami.
@@ -50,12 +57,12 @@ Największa pułapka w tym zadaniu to pomylenie testu backendowego kontraktu z t
 
 Druga pułapka to tool calling. Dynamiczny identyfikator tool calla nie powinien być sprawdzany jako dokładny string, ale nazwa funkcji, argumenty i obecność wiadomości <code>role=tool</code> są już dobrym kontraktem. Dzięki temu test potwierdza rzeczywisty przepływ: model prosi o narzędzie, backend je wykonuje, a odpowiedź wraca do streamu.
 
-Szczegółowy opis endpointów i kryteria akceptacji znajduje się w <a href="ZADANIE.md" target="_blank" rel="noopener">ZADANIE.md</a>. Potraktuj ten plik jako kontrakt zadania, a opis lekcji jako wskazówki, jak prowadzić pracę i czego pilnować przy testach streamingowych.
+Szczegółowy opis endpointów i kryteria akceptacji znajduje się w <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l13-zadanie3/ZADANIE.md" target="_blank" rel="noopener">ZADANIE.md</a>. Potraktuj ten plik jako kontrakt zadania, a opis lekcji jako wskazówki, jak prowadzić pracę i czego pilnować przy testach streamingowych.
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
 
 <ul>
-<li><a href="ZADANIE.md" target="_blank" rel="noopener">ZADANIE.md</a></li>
+<li><a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l13-zadanie3/ZADANIE.md" target="_blank" rel="noopener">ZADANIE.md</a></li>
 </ul>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła i materiały dodatkowe</h4>

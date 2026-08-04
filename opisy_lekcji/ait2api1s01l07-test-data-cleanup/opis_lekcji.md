@@ -2,11 +2,18 @@
 
 ![Lekcja 7 - Cleanup danych testowych](images/l7-title.webp)
 
+## Kod startowy i rezultat
+
+- **Zacznij od:** [`l6`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l6) - wersji z fixture zalogowanego użytkownika.
+- **Rezultat po lekcji:** [`l7`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l7) - fixture rozszerzonego o kontrolowany cleanup danych testowych.
+
 ## O co naprawdę chodzi w tej lekcji?
 
 W poprzedniej lekcji fixture nauczył się tworzyć i logować użytkownika. To rozwiązało problem setupu, ale stworzyło nowy problem: testy zaczęły zostawiać po sobie dane. Na lokalnym środowisku można to czasem zignorować. Na środowisku współdzielonym szybko staje się to źródłem bałaganu i fałszywego poczucia stabilności.
 
 Ta lekcja uczy, że dane testowe mają cykl życia. Nie wystarczy je utworzyć. Trzeba jeszcze wiedzieć, kto za nie odpowiada, jak długo powinny żyć i czy istnieje bezpieczny sposób sprzątania po teście.
+
+![Problem danych pozostających po testach](images/l7-problem.webp)
 
 ## Ścieżka AI: agent jako narzędzie discovery
 
@@ -30,6 +37,8 @@ To podejście dobrze pasuje do Playwrighta, bo fixture może przygotować dane p
 
 Nazewnictwo ma tu duże znaczenie. `forgetUser` lepiej opisuje intencję niż techniczne `deleteUser`, jeśli endpoint realizuje "right to be forgotten". Dobre nazwy pomagają ludziom, ale pomagają też agentom, które później czytają kod i próbują dopasować się do stylu projektu.
 
+![Nazwy helperów opisujące intencję biznesową](images/l7-business-names.webp)
+
 Cleanup w fixture ma sens wtedy, gdy dane są tworzone przez fixture i każdy test powinien po nich posprzątać w ten sam sposób. Jeśli cleanup jest częścią zachowania, które testujesz, powinien być widoczny w scenariuszu. Jeśli cleanup się nie uda, zwykle lepiej zostawić wyraźny sygnał diagnostyczny niż cicho ukrywać problem. Przy środowiskach współdzielonych warto też ograniczać ryzyko usunięcia cudzych danych: używać unikalnych prefiksów, zapisywać właściciela danych testowych albo pracować w izolowanym tenantcie.
 
 ## Jak przenieść ten wzorzec do własnego projektu?
@@ -37,6 +46,8 @@ Cleanup w fixture ma sens wtedy, gdy dane są tworzone przez fixture i każdy te
 Przy każdym teście, który tworzy dane, zadaj pytanie: co stanie się z tym stanem po zakończeniu testu? Jeśli odpowiedź brzmi "zostanie w środowisku", świadomie oceń koszt. Czasem to akceptowalne. Często jednak prowadzi do spowolnienia, limitów, trudniejszego debugowania albo nieprzewidywalnych zależności między testami.
 
 Nie każdy cleanup musi oznaczać twarde usunięcie rekordu. Czasem lepsze jest oznaczenie danych prefixem, reset przez API administracyjne, izolowany tenant albo środowisko ephemeral. Najważniejsze jest to, żeby strategia była świadoma i zapisana w frameworku testowym, a nie zostawiona pamięci autora testu.
+
+![Najważniejsze wnioski o cleanupie](images/l7-recap.webp)
 
 ## Materiały z lekcji
 

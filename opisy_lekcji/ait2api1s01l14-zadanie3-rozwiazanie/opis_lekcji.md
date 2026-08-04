@@ -2,6 +2,11 @@
 
 ![Lekcja 14 - Zadanie 3 rozwiązanie](images/l14-title.webp)
 
+## Kod startowy i rezultat
+
+- **Stan przed rozwiązaniem:** [`l11`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l11).
+- **Rozwiązanie pokazane w lekcji:** [`l12`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l12).
+
 ## O co naprawdę chodzi w tej lekcji?
 
 Ta lekcja pokazuje rozwiązanie zadania z testowania Mocka LLM, ale najważniejszy

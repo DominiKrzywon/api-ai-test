@@ -2,6 +2,11 @@
 
 ![Lekcja 10 - Zadanie 2 rozwiązanie](images/l10-title.webp)
 
+## Kod startowy i rezultat
+
+- **Stan przed rozwiązaniem:** [`l8`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l8).
+- **Rozwiązanie pokazane w lekcji:** [`l9`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l9).
+
 ## O co naprawdę chodzi w tej lekcji?
 
 Ta lekcja pokazuje rozwiązanie zadania z poprzedniego filmu, ale jej najważniejszy temat jest szerszy niż samo dopisanie testów. Chodzi o sposób pracy, w którym agent AI nie zaczyna od produkowania kodu, tylko najpierw sprawdza aktualny stan projektu, czyta plan testów, eksploruje API i dopiero potem proponuje implementację.
@@ -48,10 +53,10 @@ Ta lekcja jest też dobrym momentem, żeby zauważyć zmianę w dynamice pracy. 
 
 ## Materiały z lekcji
 
-- `api-test-plan.md` w folderze lekcji `l10`
-- testy API w `l10/tests/api`
-- klienci HTTP w `l10/httpclients`
-- typy odpowiedzi w `l10/types`
+- [`api-test-plan.md` w rozwiązaniu `l9`](https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/l9/api-test-plan.md)
+- [testy API w `l9/tests/api`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l9/tests/api)
+- [klienci HTTP w `l9/httpclients`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l9/httpclients)
+- [typy odpowiedzi w `l9/types`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l9/types)
 
 ## Źródła i materiały dodatkowe
 

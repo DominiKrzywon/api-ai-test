@@ -8,21 +8,27 @@
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
 <strong>Prompty użyte w Codex</strong>
-<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 Użytkownik najpierw zapytał o cleanup danych tworzonych przez fixture:
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 I have a fixture which l6/fixtures creates a test data and returns it to each test. Is there a way to do cleanup? How do I remove such users? Analyse possible options, check README.md and api-docs.json
+</pre>
 
 Następnie poprosił o implementację:
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 New implement it and make sure it indeed worked
+</pre>
 
 Po implementacji użytkownik zlecił refaktoryzację fixture:
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 l6/fixtures/authenticated-user.ts maybe refactor it to sound more business-like, registerUser, loginUser, forgetUser, etc, split into smaller methods
+</pre>
 
 Na końcu użytkownik poprosił o obsługę kolejnej lekcji zgodnie z workflow:
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 $lesson-docs-pl LESSON_WORKFLOW.md handle next lesson, do not create opis_lekcji (I&#39;d like to do that once transcript is ready)
 </pre>
 
@@ -30,11 +36,22 @@ $lesson-docs-pl LESSON_WORKFLOW.md handle next lesson, do not create opis_lekcji
 <img class="aligncenter" src="imgpath/l7-title.webp" alt=""  />
 </div>
 
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Kod startowy i rezultat</h4>
+
+<ul>
+<li><strong>Zacznij od:</strong> <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l6" target="_blank" rel="noopener"><code>l6</code></a> - wersji z fixture zalogowanego użytkownika.</li>
+<li><strong>Rezultat po lekcji:</strong> <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l7" target="_blank" rel="noopener"><code>l7</code></a> - fixture rozszerzonego o kontrolowany cleanup danych testowych.</li>
+</ul>
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>O co naprawdę chodzi w tej lekcji?</h4>
 
 W poprzedniej lekcji fixture nauczył się tworzyć i logować użytkownika. To rozwiązało problem setupu, ale stworzyło nowy problem: testy zaczęły zostawiać po sobie dane. Na lokalnym środowisku można to czasem zignorować. Na środowisku współdzielonym szybko staje się to źródłem bałaganu i fałszywego poczucia stabilności.
 
 Ta lekcja uczy, że dane testowe mają cykl życia. Nie wystarczy je utworzyć. Trzeba jeszcze wiedzieć, kto za nie odpowiada, jak długo powinny żyć i czy istnieje bezpieczny sposób sprzątania po teście.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l7-problem.webp" alt=""  />
+</div>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka AI: agent jako narzędzie discovery</h4>
 
@@ -64,6 +81,10 @@ To podejście dobrze pasuje do Playwrighta, bo fixture może przygotować dane p
 
 Nazewnictwo ma tu duże znaczenie. <code>forgetUser</code> lepiej opisuje intencję niż techniczne <code>deleteUser</code>, jeśli endpoint realizuje &quot;right to be forgotten&quot;. Dobre nazwy pomagają ludziom, ale pomagają też agentom, które później czytają kod i próbują dopasować się do stylu projektu.
 
+<div align="center">
+<img class="aligncenter" src="imgpath/l7-business-names.webp" alt=""  />
+</div>
+
 Cleanup w fixture ma sens wtedy, gdy dane są tworzone przez fixture i każdy test powinien po nich posprzątać w ten sam sposób. Jeśli cleanup jest częścią zachowania, które testujesz, powinien być widoczny w scenariuszu. Jeśli cleanup się nie uda, zwykle lepiej zostawić wyraźny sygnał diagnostyczny niż cicho ukrywać problem. Przy środowiskach współdzielonych warto też ograniczać ryzyko usunięcia cudzych danych: używać unikalnych prefiksów, zapisywać właściciela danych testowych albo pracować w izolowanym tenantcie.
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Jak przenieść ten wzorzec do własnego projektu?</h4>
@@ -72,10 +93,14 @@ Przy każdym teście, który tworzy dane, zadaj pytanie: co stanie się z tym st
 
 Nie każdy cleanup musi oznaczać twarde usunięcie rekordu. Czasem lepsze jest oznaczenie danych prefixem, reset przez API administracyjne, izolowany tenant albo środowisko ephemeral. Najważniejsze jest to, żeby strategia była świadoma i zapisana w frameworku testowym, a nie zostawiona pamięci autora testu.
 
+<div align="center">
+<img class="aligncenter" src="imgpath/l7-recap.webp" alt=""  />
+</div>
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
 
 <ul>
-<li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
+<li><a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l07-test-data-cleanup/codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
 </ul>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła i materiały dodatkowe</h4>

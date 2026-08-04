@@ -10,6 +10,13 @@
 <img class="aligncenter" src="imgpath/l11-title.webp" alt=""  />
 </div>
 
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Kod startowy i rezultat</h4>
+
+<ul>
+<li><strong>Zacznij od:</strong> <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l9" target="_blank" rel="noopener"><code>l9</code></a> - rozwiązania poprzedniego zadania.</li>
+<li><strong>Rezultat pracy ze skillem:</strong> <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l10" target="_blank" rel="noopener"><code>l10</code></a> oraz repozytoryjny <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/.codex/skills/api-testing-skill/SKILL.md" target="_blank" rel="noopener"><code>API testing skill</code></a>.</li>
+</ul>
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>O co naprawdę chodzi w tej lekcji?</h4>
 
 Ta lekcja jest o przejściu od jednorazowego promptu do powtarzalnego sposobu pracy. W poprzednich lekcjach coraz częściej pojawiał się ten sam rytm: sprawdź plan testów, przeczytaj kontrakt API, obejrzyj istniejące testy, zrób eksplorację endpointu, dopiero potem pisz automatyzację i aktualizuj dokumentację. Skill pozwala zamienić taki rytm w trwały kontekst dla agenta.
@@ -25,6 +32,10 @@ Najważniejsza decyzja brzmi: kiedy w ogóle warto tworzyć skill? Odpowiedź je
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka AI: skill jako pamięć procesu</h4>
 
 W lekcji powstaje repozytoryjny skill do testów API. Jego zadaniem nie jest napisanie jednego konkretnego testu. Jego zadaniem jest pilnowanie procesu: najpierw eksploracja, potem plan, potem implementacja, potem testy i review. To ważne, bo w pracy z agentami największe ryzyko często nie polega na składni kodu, tylko na tym, że agent zaczyna zbyt szybko i automatyzuje założenie, którego jeszcze nie sprawdził.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l11-skill-creator-repo-local.webp" alt=""  />
+</div>
 
 Dobry skill opisuje nie tylko &quot;co zrobić&quot;, ale też &quot;kiedy zwolnić&quot;. W naszym przypadku oznacza to wymóg eksploracyjnych wywołań <code>curl</code> przed pisaniem testów regresyjnych. Agent ma najpierw zobaczyć realną odpowiedź API, porównać ją z dokumentacją i dopiero wtedy zdecydować, co jest stabilnym kontraktem, a co jest tylko obserwacją albo potencjalnym bugiem.
 
@@ -62,12 +73,12 @@ Najlepszy efekt pojawia się po kilku iteracjach. Używasz skilla w realnym zada
 
 To jest najważniejszy transfer z tej lekcji: nie automatyzujemy myślenia. Automatyzujemy powtarzalny proces pracy, żeby więcej uwagi zostawić na decyzje testerskie, review i interpretację ryzyka.
 
-Szczegółowe rozwinięcie tematu skilli znajdziesz w <a href="dodatek-skille-ai.md" target="_blank" rel="noopener">dodatku o AI Testing Skills</a>. Ten tekst szerzej pokazuje, jak skills wpisują się w ewolucję od tool callingu, przez RAG i MCP, do repozytoryjnych playbooków dla agentów testowych.
+Szczegółowe rozwinięcie tematu skilli znajdziesz w <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l11-skills/dodatek-skille-ai.md" target="_blank" rel="noopener">dodatku o AI Testing Skills</a>. Ten tekst szerzej pokazuje, jak skills wpisują się w ewolucję od tool callingu, przez RAG i MCP, do repozytoryjnych playbooków dla agentów testowych.
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
 
 <ul>
-<li><a href="dodatek-skille-ai.md" target="_blank" rel="noopener">Dodatek: AI Testing Skills - ewolucja poza RAG i MCP</a></li>
+<li><a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l11-skills/dodatek-skille-ai.md" target="_blank" rel="noopener">Dodatek: AI Testing Skills - ewolucja poza RAG i MCP</a></li>
 <li>skill repozytoryjny: <code>.codex/skills/api-testing-skill/SKILL.md</code></li>
 <li>konfiguracja interfejsu skilla: <code>.codex/skills/api-testing-skill/agents/openai.yaml</code></li>
 <li>plan testów API w folderze <code>l11</code>: <code>l11/api-test-plan.md</code></li>

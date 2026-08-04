@@ -42,6 +42,10 @@ Następnie zadbaj o trzy rzeczy: `.env.example`, jasny błąd przy braku konfigu
 
 ![Dwa nowe patterny pracy z AI](images/l2-recap.webp)
 
+## Kod startowy i rezultat lekcji
+
+Rozpocznij w folderze [l2](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l2), który zawiera rezultat lekcji o `signin`. Rezultat tej lekcji znajduje się w folderze [l3](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l3): credentiale są ładowane z lokalnego `.env`, a `.env.example` dokumentuje wymagane zmienne bez publikowania sekretów.
+
 ## Materiały z lekcji
 
 - [Wideo na Vimeo](https://vimeo.com/1190945293)

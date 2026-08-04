@@ -11,9 +11,13 @@
 <pre class="EnlighterJSRAW" data-enlighter-language="generic">
 l2/support/config.ts I have crentials harcoded in the repo   username: process.env.API_LOGIN_USERNAME ?? &#39;slaweczek&#39;,
   password: process.env.API_LOGIN_PASSWORD ?? &#39;slaweczek&#39;,. What are playwright best practices how to store them securely? What options do we have? What is your recommendation?
+</pre>
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 Ok, implement .env flow, install dotenev, etc.
+</pre>
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 Analyse current git diff changes, is it safe to commit them? Perform a code review. Can things be simplified?
 </pre>
 
@@ -71,10 +75,14 @@ Następnie zadbaj o trzy rzeczy: <code>.env.example</code>, jasny błąd przy br
 <img class="aligncenter" src="imgpath/l2-recap.webp" alt=""  />
 </div>
 
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Kod startowy i rezultat lekcji</h4>
+
+Rozpocznij w folderze <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l2" target="_blank" rel="noopener">l2</a>, który zawiera rezultat lekcji o <code>signin</code>. Rezultat tej lekcji znajduje się w folderze <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l3" target="_blank" rel="noopener">l3</a>: credentiale są ładowane z lokalnego <code>.env</code>, a <code>.env.example</code> dokumentuje wymagane zmienne bez publikowania sekretów.
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
 
 <ul>
-<li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
+<li><a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l02-dotenv/codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
 </ul>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła i materiały dodatkowe</h4>

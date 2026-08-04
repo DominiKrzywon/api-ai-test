@@ -2,6 +2,11 @@
 
 ![Lekcja 13 - Zadanie 3](images/l13-title.webp)
 
+## Kod startowy i rezultat
+
+- **Zacznij od:** [`l11`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l11).
+- **Po własnej próbie porównaj z:** [`l12`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l12). To oficjalne rozwiązanie i spoiler - najpierw wykonaj zadanie samodzielnie.
+
 ## Dlaczego to zadanie jest ważne?
 
 To zadanie przenosi testy API z klasycznych odpowiedzi JSON do świata strumieniowania. Endpointy Mocka LLM nie zwracają jednego gotowego obiektu, tylko sekwencję zdarzeń `text/event-stream`. Test musi więc rozumieć, jak zebrać odpowiedź z wielu fragmentów, jak znaleźć końcowe zdarzenie i jak odróżnić stabilny kontrakt od szczegółów, które mogą się zmieniać między uruchomieniami.

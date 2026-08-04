@@ -31,7 +31,13 @@ Sprawdza, że paths["/api/v1/users/signin"] istnieje.
 Sprawdza, że paths["/api/v1/users/password/forgot"] istnieje.
 Sprawdza, że endpointy chronione deklarują bearerAuth.
 Sprawdza, że endpointy publiczne, takie jak signin i forgot password, nie wymagają bearerAuth.
-This is unique project which has weird structure, see README.md. Work in l4. I wish to automated such tests. How would you approach it? Analyse the project and tell me how to do it in best way. Use English
+This is unique project which has weird structure, see README.md. Work in l4. I wish to automated such tests. How would you approach it? Analyse the project and tell me how to do it in best way.
+```
+
+Po przerwaniu odpowiedzi rozpoczętej po polsku użytkownik skorygował język osobnym promptem:
+
+```text
+Use English
 ```
 
 Następnie użytkownik poprosił o formalny plan:
@@ -50,6 +56,12 @@ Po implementacji użytkownik poprosił o review i refaktoryzację:
 
 ```text
 Now perform code review, feels like we can split this part of the code for short methods...
+```
+
+Następnie doprecyzował miejsce dla wydzielonego kodu:
+
+```text
+How about moving this code to some kind of utils.
 ```
 
 Na końcu dodano rozszerzenie:

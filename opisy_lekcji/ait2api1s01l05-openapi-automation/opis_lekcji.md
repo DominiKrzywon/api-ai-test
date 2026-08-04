@@ -25,6 +25,8 @@ To zmienia dynamikę pracy. Zamiast oceniać dopiero gotowy diff, człowiek moż
 
 `implementation-plan.md` pełni rolę checkpointu. Nie jest dokumentem dla samej formalności. Jest miejscem, w którym agent pokazuje, jakie pliki chce zmienić, jak podzieli odpowiedzialności i jak zweryfikuje wynik. W pracy z agentami taki checkpoint jest bardzo praktyczny, bo przenosi review z końca procesu bliżej początku.
 
+![Analiza rozwiązania przed implementacją](images/l5-analysis.webp)
+
 ![Plan implementacji przed zmianą](images/l5-plan.webp)
 
 ## Ścieżka API i Playwright: testowanie dokumentacji jako kontraktu
@@ -46,6 +48,12 @@ Gdy testujesz dokumentację API, najpierw zdecyduj, które elementy kontraktu s�
 W pracy z agentem użyj planu jako narzędzia kontroli. Poproś agenta o analizę istniejących testów i helperów, potem o plan, a dopiero później o implementację. Po wygenerowaniu kodu przeczytaj diff tak, jak czytałbyś kod junior developera: czy działa, czy pasuje do stylu projektu, czy jest prosty i czy nie zostawia trudnego długu.
 
 ![Review struktury testów](images/l5-review.webp)
+
+![Podsumowanie workflow rozwiązania](images/l5-recap.webp)
+
+## Kod startowy i rezultat lekcji
+
+Rozpocznij w folderze [l4](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l4), czyli na checkpointcie z testami `signin` i `signup`, ale bez rozwiązania zadania OpenAPI. Rezultat lekcji znajduje się w folderze [l5](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l5): zawiera test kontraktu OpenAPI, smoke test Swagger UI oraz helpery wydzielone po review.
 
 ## Materiały z lekcji
 

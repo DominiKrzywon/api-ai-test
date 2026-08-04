@@ -30,6 +30,8 @@ Testy API są bardzo wrażliwe na szczegóły środowiska. Potrzebują adresu ba
 
 README powinno pomóc odpowiedzieć na pytania, które pojawią się przed pierwszym testem: jak zainstalować zależności, jak uruchomić testy, gdzie znaleźć OpenAPI, jak odpytać API przez `curl`, jakiego stylu asercji oczekujemy i czego nie należy commitować. To są podstawowe elementy ergonomii projektu testowego.
 
+![Sprawdzenie dostępu agenta do curl](images/l0-terminal.webp)
+
 ![Checklist - zadania lekcji](images/l0-checklist.webp)
 
 W tej lekcji API i Playwright są jeszcze tłem, ale to ważne tło. Jeśli projekt od początku opisuje kontrakt API i sposób pracy z requestami, późniejsze lekcje mogą skupić się na jakości testów, a nie na odgadywaniu konfiguracji.
@@ -48,10 +50,15 @@ Nie chodzi o dokumentację idealną. Chodzi o dokumentację wystarczająco dobr�
 
 ![Podsumowanie lekcji](images/l0-recap.webp)
 
+## Kod startowy i rezultat lekcji
+
+W tej lekcji pracujemy na poziomie głównego repozytorium. Punktem odniesienia i rezultatem jest [główny README projektu](https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/README.md), który opisuje strukturę kursu, dokumentację API, publiczne środowisko, Swagger UI oraz możliwość użycia `curl`. Folder [l1](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l1) jest osobnym, minimalnym punktem startowym do pierwszej lekcji implementacyjnej.
+
 ## Materiały z lekcji
 
 - [Wideo na Vimeo](https://vimeo.com/1190943395)
 - [chatgpt-prompt.txt](chatgpt-prompt.txt)
+- [codex-podsumowanie-sesji.md](codex-podsumowanie-sesji.md)
 
 ## Źródła i materiały dodatkowe
 

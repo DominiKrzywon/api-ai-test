@@ -8,9 +8,9 @@
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
 <strong>Prompty użyte w Codex</strong>
-<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 Pierwszy prompt dotyczył analizy podejścia przed implementacją:
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 Napisz test API w Playwright, który:
 
 Wysyła GET /v3/api-docs.
@@ -23,22 +23,42 @@ Sprawdza, że paths[&quot;/api/v1/users/signin&quot;] istnieje.
 Sprawdza, że paths[&quot;/api/v1/users/password/forgot&quot;] istnieje.
 Sprawdza, że endpointy chronione deklarują bearerAuth.
 Sprawdza, że endpointy publiczne, takie jak signin i forgot password, nie wymagają bearerAuth.
-This is unique project which has weird structure, see README.md. Work in l4. I wish to automated such tests. How would you approach it? Analyse the project and tell me how to do it in best way. Use English
+This is unique project which has weird structure, see README.md. Work in l4. I wish to automated such tests. How would you approach it? Analyse the project and tell me how to do it in best way.
+</pre>
+
+Po przerwaniu odpowiedzi rozpoczętej po polsku użytkownik skorygował język osobnym promptem:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+Use English
+</pre>
 
 Następnie użytkownik poprosił o formalny plan:
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 Formalise this approach in some kind of formal implementation-plan.md I wish tor eview it first?
+</pre>
 
 Po akceptacji planu użytkownik zlecił implementację:
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 Now implement it
+</pre>
 
 Po implementacji użytkownik poprosił o review i refaktoryzację:
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 Now perform code review, feels like we can split this part of the code for short methods...
+</pre>
+
+Następnie doprecyzował miejsce dla wydzielonego kodu:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+How about moving this code to some kind of utils.
+</pre>
 
 Na końcu dodano rozszerzenie:
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 Opcjonalne rozszerzenie
 Dodaj osobny smoke test dla Swagger UI:
 
@@ -81,6 +101,10 @@ To zmienia dynamikę pracy. Zamiast oceniać dopiero gotowy diff, człowiek moż
 <code>implementation-plan.md</code> pełni rolę checkpointu. Nie jest dokumentem dla samej formalności. Jest miejscem, w którym agent pokazuje, jakie pliki chce zmienić, jak podzieli odpowiedzialności i jak zweryfikuje wynik. W pracy z agentami taki checkpoint jest bardzo praktyczny, bo przenosi review z końca procesu bliżej początku.
 
 <div align="center">
+<img class="aligncenter" src="imgpath/l5-analysis.webp" alt=""  />
+</div>
+
+<div align="center">
 <img class="aligncenter" src="imgpath/l5-plan.webp" alt=""  />
 </div>
 
@@ -108,11 +132,19 @@ W pracy z agentem użyj planu jako narzędzia kontroli. Poproś agenta o analiz�
 <img class="aligncenter" src="imgpath/l5-review.webp" alt=""  />
 </div>
 
+<div align="center">
+<img class="aligncenter" src="imgpath/l5-recap.webp" alt=""  />
+</div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Kod startowy i rezultat lekcji</h4>
+
+Rozpocznij w folderze <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l4" target="_blank" rel="noopener">l4</a>, czyli na checkpointcie z testami <code>signin</code> i <code>signup</code>, ale bez rozwiązania zadania OpenAPI. Rezultat lekcji znajduje się w folderze <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l5" target="_blank" rel="noopener">l5</a>: zawiera test kontraktu OpenAPI, smoke test Swagger UI oraz helpery wydzielone po review.
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
 
 <ul>
-<li><a href="implementation-plan.md" target="_blank" rel="noopener">implementation-plan.md</a></li>
-<li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
+<li><a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l05-openapi-automation/implementation-plan.md" target="_blank" rel="noopener">implementation-plan.md</a></li>
+<li><a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l05-openapi-automation/codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
 </ul>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła i materiały dodatkowe</h4>

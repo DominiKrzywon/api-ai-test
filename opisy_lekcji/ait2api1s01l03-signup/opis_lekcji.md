@@ -18,6 +18,8 @@ Dlatego przed implementacją warto poprosić agenta o eksplorację endpointu. Ni
 
 W tej lekcji pojawia się też dobry przykład kontroli nad agentem. Jeżeli agent dodaje zbyt dużo logowania, miesza helpery z testami albo tworzy niepotrzebne abstrakcje, review powinno to zatrzymać. AI ma przyspieszać pracę, ale nie powinno dyktować architektury projektu testowego bez kontroli.
 
+Jeśli w interfejsie agenta pojawia się komenda `/review`, oznacza ona prośbę o przejrzenie bieżących zmian lub diffu przed zaakceptowaniem wyniku. To nie zastępuje ludzkiego review. Pomaga szybko znaleźć niespójne nazwy, duplikację, brakujące testy i ryzykowne decyzje, które następnie ocenia autor projektu.
+
 ![Prompt dla agenta](images/l3-prompt.webp)
 
 ## Ścieżka API i Playwright: dane testowe jako część projektu
@@ -42,10 +44,15 @@ Unikalne dane rozwiązują problem ponownego uruchomienia testu, ale nie rozwią
 
 ![Workflow lekcji](images/l3-recap.webp)
 
+## Kod startowy i rezultat lekcji
+
+Rozpocznij w folderze [l3](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l3), który zawiera testy logowania i konfigurację `.env`. Rezultat lekcji znajduje się w folderze [l4](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l4): dochodzą testy `signup`, generator losowych użytkowników oraz rozszerzony klient autoryzacji.
+
 ## Materiały z lekcji
 
 - [Wideo na Vimeo](https://vimeo.com/1190946082)
 - [codex-podsumowanie-sesji.md](codex-podsumowanie-sesji.md)
+- [chatgpt-prompt.txt — rekonstrukcja dyktowanego prompta](chatgpt-prompt.txt)
 
 ## Źródła i materiały dodatkowe
 

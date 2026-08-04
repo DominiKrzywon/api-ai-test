@@ -2,6 +2,11 @@
 
 ![Lekcja 9 - Zadanie 2](images/l9-title.webp)
 
+## Kod startowy i rezultat
+
+- **Zacznij od:** [`l8`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l8).
+- **Po własnej próbie porównaj z:** [`l9`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l9). To oficjalne rozwiązanie i spoiler do zadania - otwórz je dopiero po wykonaniu własnej wersji.
+
 ## Dlaczego to zadanie jest ważne?
 
 To zadanie sprawdza, czy potrafisz samodzielnie użyć frameworku, który powstał w poprzednich lekcjach. Nie zaczynasz już od pustego projektu. Masz test plan, fixture zalogowanego użytkownika, cleanup, helpery, klientów API i kilka przykładów stylu testów.

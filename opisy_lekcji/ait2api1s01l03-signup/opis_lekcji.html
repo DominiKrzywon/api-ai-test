@@ -7,26 +7,54 @@
 <h3 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały dodatkowe</h3>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
+<strong>Prompt podyktowany lub użyty w ChatGPT</strong>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+Pracuję nad testami API w projekcie Playwright. Jestem w folderze L3 i chciałbym teraz pokryć testami endpoint do rejestracji. Agent ma dostęp do dokumentacji API, więc wie, jakie są schematy zapytań i jakie kody odpowiedzi może zwrócić endpoint. Napisz w prompcie, żeby agent najpierw to sprawdził.
+
+W przypadku rejestracji zadbaj o losowość danych. Użyj Faker.js i przygotuj generator danych testowych. Dane powinny być losowe, realistyczne i reprezentować użytkowników z różnych krajów, ponieważ jest to aplikacja międzynarodowa. Generator powinien powstać w folderze generators, być wysokiej jakości i dobrze napisany.
+
+Przygotuj również testy rejestracji, uruchom je i doprowadź do stanu, w którym przechodzą. Później sam wykonam review.
+
+Napisz mi po angielsku prompt do Codex. Prompt ma zawierać tylko to, co powiedziałem — nie dodawaj za wiele od siebie. W odpowiedzi zwróć wyłącznie gotowy prompt.
+</pre>
 <strong>Prompty użyte w Codex</strong>
 <pre class="EnlighterJSRAW" data-enlighter-language="generic">
 I wish to cover /users/signup tests now. Before I start please perform some exploratory tests, see README.md and api-docs.json on how to perform them
+</pre>
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 where there any bugs?
+</pre>
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 I’m working on API tests in a Playwright project. I want to cover the registration endpoint with tests. You have access to the API docs, so check the request schemas there. You also understand what response codes can be returned, so verify that as well based on the docs. For registration, make sure the test data is random. Use Faker.js. Create a high-quality test data generator in the Generators folder. The generator should be well written, produce realistic random data, and support users from different countries because this is an international application. Create the registration tests as well. Run the tests and make sure they pass. I’ll review everything afterwards.
+</pre>
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 Do we enforce that username is at least 4 chars?
+</pre>
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 Rename Generators folder to generators
+</pre>
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 rename generators to generator
+</pre>
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 Rename the method to generatorUser, not signup const user = UserGenerator.signupUser();
+</pre>
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 generateUser
+</pre>
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 do not cleanup the user yet
+</pre>
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 ok, update docs
 </pre>
 
@@ -51,6 +79,8 @@ Agent może napisać testy szybciej niż człowiek, ale tylko wtedy, gdy wie, co
 Dlatego przed implementacją warto poprosić agenta o eksplorację endpointu. Niech sprawdzi dokumentację, wykona przykładowe requesty i opisze obserwacje. W ten sposób agent sam buduje kontekst zadania, a człowiek może ocenić, czy proponowane przypadki testowe wynikają z realnego kontraktu API.
 
 W tej lekcji pojawia się też dobry przykład kontroli nad agentem. Jeżeli agent dodaje zbyt dużo logowania, miesza helpery z testami albo tworzy niepotrzebne abstrakcje, review powinno to zatrzymać. AI ma przyspieszać pracę, ale nie powinno dyktować architektury projektu testowego bez kontroli.
+
+Jeśli w interfejsie agenta pojawia się komenda <code>/review</code>, oznacza ona prośbę o przejrzenie bieżących zmian lub diffu przed zaakceptowaniem wyniku. To nie zastępuje ludzkiego review. Pomaga szybko znaleźć niespójne nazwy, duplikację, brakujące testy i ryzykowne decyzje, które następnie ocenia autor projektu.
 
 <div align="center">
 <img class="aligncenter" src="imgpath/l3-prompt.webp" alt=""  />
@@ -84,10 +114,15 @@ Unikalne dane rozwiązują problem ponownego uruchomienia testu, ale nie rozwią
 <img class="aligncenter" src="imgpath/l3-recap.webp" alt=""  />
 </div>
 
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Kod startowy i rezultat lekcji</h4>
+
+Rozpocznij w folderze <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l3" target="_blank" rel="noopener">l3</a>, który zawiera testy logowania i konfigurację <code>.env</code>. Rezultat lekcji znajduje się w folderze <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l4" target="_blank" rel="noopener">l4</a>: dochodzą testy <code>signup</code>, generator losowych użytkowników oraz rozszerzony klient autoryzacji.
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
 
 <ul>
-<li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
+<li><a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l03-signup/codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
+<li><a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l03-signup/chatgpt-prompt.txt" target="_blank" rel="noopener">chatgpt-prompt.txt — rekonstrukcja dyktowanego prompta</a></li>
 </ul>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła i materiały dodatkowe</h4>

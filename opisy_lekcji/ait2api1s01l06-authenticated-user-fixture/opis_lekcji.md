@@ -2,6 +2,11 @@
 
 ![Lekcja 6 - Fixture zalogowanego użytkownika](images/l6-title.webp)
 
+## Kod startowy i rezultat
+
+- **Zacznij od:** [`l5`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l5) - projektu po automatyzacji kontraktu OpenAPI.
+- **Rezultat po lekcji:** [`l6`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l6) - fixture `authenticatedUser`, klient użytkowników i test endpointu chronionego.
+
 ## O co naprawdę chodzi w tej lekcji?
 
 To jest moment, w którym projekt testowy zaczyna przypominać mały framework, a nie zbiór pojedynczych speców. Do tej pory test mógł sam przygotować request, wysłać go i sprawdzić odpowiedź. Przy endpointach chronionych taki styl szybko przestaje wystarczać, bo każdy test musiałby powtarzać rejestrację, logowanie, wyciąganie tokena i budowanie nagłówka `Authorization`.
@@ -11,6 +16,8 @@ Fixture zalogowanego użytkownika jest sposobem na oddzielenie technicznego setu
 ## Ścieżka AI: agent eksploruje zanim dotknie core frameworku
 
 Kod fixture będzie używany przez wiele kolejnych testów, więc nie warto zaczynać od szybkiej implementacji. W tej lekcji agent najpierw sprawdza, jak działa JWT flow w realnym API: czy login zwraca token, czy token działa w nagłówku Bearer, jak API reaguje na brak tokena i jak reaguje na token błędny.
+
+![Eksploracja działającego API przed implementacją](images/l6-exploration.webp)
 
 ![Flow JWT w testach API](images/l6-jwt-flow.webp)
 
@@ -41,6 +48,8 @@ Dobry fixture wystawia tylko to, czego test potrzebuje do wyrażenia intencji: t
 Gdy kilka testów powtarza ten sam setup, zastanów się, czy nie opisujesz ukrytego stanu domenowego. "Zalogowany użytkownik", "klient z koszykiem", "konto z aktywną subskrypcją" albo "projekt z uprawnieniami admina" często zasługują na własny fixture.
 
 Projektując taki fixture, nazwij stan językiem biznesowym, ale implementuj go technicznie jasno. Test powinien widzieć intencję, a helper powinien brać na siebie szczegóły requestów. Przy kodzie współdzielonym poproś agenta o plan i review, bo taki kod będzie później kształtował styl całego suite.
+
+![Najważniejsze wnioski z lekcji](images/l6-recap.webp)
 
 ## Materiały z lekcji
 

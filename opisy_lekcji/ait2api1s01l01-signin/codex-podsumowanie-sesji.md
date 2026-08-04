@@ -73,6 +73,24 @@ what curl exploration confirmed,
 and the final test run result.
 ```
 
+Korekta inicjalizacji klienta po pierwszym review:
+
+```text
+AuthClient can probably be initialized in before_each.
+```
+
+Przeniesienie klientów HTTP do osobnego katalogu:
+
+```text
+Move HTTP clients to L1 folder, rename to HTTP clients.
+```
+
+Uproszczenie położenia kodu pomocniczego:
+
+```text
+Maybe move support to root L1 folder.
+```
+
 ## Co wynika z jakości prompta?
 
 W tej sesji dobrze widać, że jakość polecenia ma bardzo duże znaczenie już na samym początku pracy z agentem.

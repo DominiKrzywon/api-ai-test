@@ -1,6 +1,6 @@
-# l5
+# l8
 
-This folder contains the level 5 Playwright API test suite.
+This folder contains the level 8 Playwright API test suite.
 
 ## Prerequisites
 
@@ -23,7 +23,7 @@ If your Node.js version is lower than `22`, upgrade it before continuing. If you
 From the repository root:
 
 ```bash
-cd l5
+cd l8
 npm install
 ```
 

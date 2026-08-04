@@ -7,34 +7,47 @@
 <h3 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały dodatkowe</h3>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
-<strong>Prompty użyte w Codex</strong>
+<strong>Prompt podyktowany lub użyty w ChatGPT</strong>
 <pre class="EnlighterJSRAW" data-enlighter-language="generic">
+Chciałbym, żebyś mi zrobił test plan, który jest trackowalny, który ma jasny status wszystkich endpointów. Chciałem, żebyś trackował pokrycie i jeżeli chodzi o to, co mam do tej pory zrobione, to mam pokryty endpoint do logowania i rejestracji. To są endpointy niezabezpieczone i mam też zrobiony jeden endpoint wymagający zalogowania się, czyli users me. Większość endpointów wymaga zalogowania się, dlatego zrobiłem też fixture. I prośba, żebyś mi wygenerował właśnie taki plan, najlepiej podzielony na fazy, żebym mógł taki plan dodać do projektu. No i tak jak mówię, niech to będzie trackowalne, niech będą ładne statusy. Jeśli chcesz, możesz dodać też emotki. Nie mam nic przeciwko. Także zrób mi plan i wspomnij w planie jedną rzecz, że każdy endpoint powinien mieć osobny plik z testami. Czyli jeżeli mamy puta i getta na z tym samym URL-em, no to niech to będą osobne pliki, zaznacz to wyraźnie w planie, żeby nie było niedopowiedzeń. Wygeneruj plan po angielsku teraz. Mention that api-docs.json were attached
+</pre>
+<strong>Prompty użyte w Codex</strong>
 Użytkownik najpierw poprosił o uporządkowanie planu testów i uwzględnienie backendu:
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 l7/api-test-plan.md Format the test plan nicely and perhaps you can take into account backend code (it is available in ../test-secure-backend). Perhaps you can help order me endpoints by difficulty. I wish to start with easiest. Modify the plan now. Feel free to shorten/modify/extend it if you believe such extension is useful
+</pre>
 
 Następnie zlecił implementację dwóch endpointów:
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 POST /api/v1/users/refresh
 POST /api/v1/users/logout. Now cover these endpoints, apply practices from the project
+</pre>
 
 Po implementacji użytkownik zapytał o zachowanie logout:
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 I’m going to update the auth client and shared auth types first, then add separate specs for refresh and logout. The cleanup fixture can keep using the access token after logout
   because the backend logout only removes refresh tokens. - isn&#39;t that a bug? Should I report that to the team? It sounds strange a bit
+</pre>
 
 Na końcu użytkownik poprosił o review i wygładzenie kodu:
 
-Now review the code, improve if needed, make it beautiful
-</pre>
-<strong>chatgpt-prompt.txt</strong>
 <pre class="EnlighterJSRAW" data-enlighter-language="generic">
-Chciałbym, żebyś mi zrobił test plan, który jest trackowalny, który ma jasny status wszystkich endpointów. Chciałem, żebyś trackował pokrycie i jeżeli chodzi o to, co mam do tej pory zrobione, to mam pokryty endpoint do logowania i rejestracji. To są endpointy niezabezpieczone i mam też zrobiony jeden endpoint wymagający zalogowania się, czyli users me. Większość endpointów wymaga zalogowania się, dlatego zrobiłem też fixture. I prośba, żebyś mi wygenerował właśnie taki plan, najlepiej podzielony na fazy, żebym mógł taki plan dodać do projektu. No i tak jak mówię, niech to będzie trackowalne, niech będą ładne statusy. Jeśli chcesz, możesz dodać też emotki. Nie mam nic przeciwko. Także zrób mi plan i wspomnij w planie jedną rzecz, że każdy endpoint powinien mieć osobny plik z testami. Czyli jeżeli mamy puta i getta na z tym samym URL-em, no to niech to będą osobne pliki, zaznacz to wyraźnie w planie, żeby nie było niedopowiedzeń. Wygeneruj plan po angielsku teraz. Mention that api-docs.json were attached
+Now review the code, improve if needed, make it beautiful
 </pre>
 
 <div align="center">
 <img class="aligncenter" src="imgpath/l8-title.webp" alt=""  />
 </div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Kod startowy i rezultat</h4>
+
+<ul>
+<li><strong>Zacznij od:</strong> <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l7" target="_blank" rel="noopener"><code>l7</code></a> - projektu z pełnym cyklem setupu i cleanupu użytkownika.</li>
+<li><strong>Rezultat po lekcji:</strong> <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l8" target="_blank" rel="noopener"><code>l8</code></a> - projektu z żywym <code>api-test-plan.md</code> oraz testami refresh tokena i logoutu.</li>
+</ul>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>O co naprawdę chodzi w tej lekcji?</h4>
 
@@ -88,8 +101,8 @@ Przy endpointach związanych z sesją zachowaj szczególną ostrożność. Testu
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
 
 <ul>
-<li><a href="chatgpt-prompt.txt" target="_blank" rel="noopener">chatgpt-prompt.txt</a></li>
-<li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
+<li><a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l08-testplan/chatgpt-prompt.txt" target="_blank" rel="noopener">chatgpt-prompt.txt</a></li>
+<li><a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l08-testplan/codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
 </ul>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła i materiały dodatkowe</h4>

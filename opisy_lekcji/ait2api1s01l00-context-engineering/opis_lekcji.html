@@ -7,9 +7,15 @@
 <h3 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały dodatkowe</h3>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
-<strong>chatgpt-prompt.txt</strong>
+<strong>Prompt podyktowany lub użyty w ChatGPT</strong>
 <pre class="EnlighterJSRAW" data-enlighter-language="generic">
 Pracuję nad projektem API i chciałbym, żebyś zrobił dla mnie readme. Readme powinno być w języku angielskim, powinno być krótkie, nie dodawaj nic od siebie. Nie chcę jakichś cudów wymyślanych przez AI. Wspomnij o tym, że dokumentacja jest w projekcie, w pliku api-pauza-docs.json. Wspomnij o tym, że testujemy stronę dostępną publicznie, awesome.byst.re. Wspomnij o tym, że kod źródłowy backendu jest dostępny publicznie, on jest jeden katalog wyżej w katalogu test-secure-backend. Wspomnij o tym, że Swagger jest dostępny też publicznie, więc można do niego zajrzeć w ramach potrzeby. No i koniecznie wspomnij o tym, że struktura projektu jest niestandardowa, ponieważ jest to projekt dla kursantów. Zadania będą w poszczególnych folderach, czyli projekt w folderze L1 powinien być niezależny od projektu w folderze L2. Więc robiąc kolejne zadanie, będę po prostu kopiował poprzednie. Koniecznie to opisz. No i myślę tyle, także wygeneruj mi teraz readme.
+</pre>
+<strong>Prompty użyte w Codex</strong>
+Sprawdzenie dostępu do endpointu logowania i zapisanie wyniku w README:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
+Can you check whether you can call login endpoint? Try to login as Slaweczek. Does it work for you? If yes, mention that you can use curl in readme.
 </pre>
 
 <div align="center">
@@ -40,13 +46,17 @@ W praktyce taki dokument staje się pierwszą warstwą pamięci projektu. Kolejn
 <img class="aligncenter" src="imgpath/l0-prompt.webp" alt=""  />
 </div>
 
-Prompt z tej lekcji znajduje się w pliku <a href="chatgpt-prompt.txt" target="_blank" rel="noopener">chatgpt-prompt.txt</a>. Warto zwrócić uwagę, że prompt nie prosi o kreatywne dopowiadanie. Prosi o uporządkowanie konkretnych faktów i przygotowanie krótkiej dokumentacji po angielsku.
+Prompt z tej lekcji znajduje się w pliku <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l00-context-engineering/chatgpt-prompt.txt" target="_blank" rel="noopener">chatgpt-prompt.txt</a>. Warto zwrócić uwagę, że prompt nie prosi o kreatywne dopowiadanie. Prosi o uporządkowanie konkretnych faktów i przygotowanie krótkiej dokumentacji po angielsku.
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka API i Playwright: projekt musi być uruchamialny</h4>
 
 Testy API są bardzo wrażliwe na szczegóły środowiska. Potrzebują adresu bazowego, wiedzy o endpointach, sposobu uruchomienia suite, a czasem także informacji o danych testowych i ograniczeniach backendu. Jeżeli te informacje są rozsypane po rozmowach, terminalu albo pamięci autora, projekt nie jest naprawdę gotowy do pracy zespołowej.
 
 README powinno pomóc odpowiedzieć na pytania, które pojawią się przed pierwszym testem: jak zainstalować zależności, jak uruchomić testy, gdzie znaleźć OpenAPI, jak odpytać API przez <code>curl</code>, jakiego stylu asercji oczekujemy i czego nie należy commitować. To są podstawowe elementy ergonomii projektu testowego.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l0-terminal.webp" alt=""  />
+</div>
 
 <div align="center">
 <img class="aligncenter" src="imgpath/l0-checklist.webp" alt=""  />
@@ -72,10 +82,15 @@ Nie chodzi o dokumentację idealną. Chodzi o dokumentację wystarczająco dobr�
 <img class="aligncenter" src="imgpath/l0-recap.webp" alt=""  />
 </div>
 
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Kod startowy i rezultat lekcji</h4>
+
+W tej lekcji pracujemy na poziomie głównego repozytorium. Punktem odniesienia i rezultatem jest <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/README.md" target="_blank" rel="noopener">główny README projektu</a>, który opisuje strukturę kursu, dokumentację API, publiczne środowisko, Swagger UI oraz możliwość użycia <code>curl</code>. Folder <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l1" target="_blank" rel="noopener">l1</a> jest osobnym, minimalnym punktem startowym do pierwszej lekcji implementacyjnej.
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
 
 <ul>
-<li><a href="chatgpt-prompt.txt" target="_blank" rel="noopener">chatgpt-prompt.txt</a></li>
+<li><a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l00-context-engineering/chatgpt-prompt.txt" target="_blank" rel="noopener">chatgpt-prompt.txt</a></li>
+<li><a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l00-context-engineering/codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
 </ul>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła i materiały dodatkowe</h4>

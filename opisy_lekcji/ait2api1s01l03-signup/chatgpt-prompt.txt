@@ -1,0 +1,7 @@
+Pracuję nad testami API w projekcie Playwright. Jestem w folderze L3 i chciałbym teraz pokryć testami endpoint do rejestracji. Agent ma dostęp do dokumentacji API, więc wie, jakie są schematy zapytań i jakie kody odpowiedzi może zwrócić endpoint. Napisz w prompcie, żeby agent najpierw to sprawdził.
+
+W przypadku rejestracji zadbaj o losowość danych. Użyj Faker.js i przygotuj generator danych testowych. Dane powinny być losowe, realistyczne i reprezentować użytkowników z różnych krajów, ponieważ jest to aplikacja międzynarodowa. Generator powinien powstać w folderze generators, być wysokiej jakości i dobrze napisany.
+
+Przygotuj również testy rejestracji, uruchom je i doprowadź do stanu, w którym przechodzą. Później sam wykonam review.
+
+Napisz mi po angielsku prompt do Codex. Prompt ma zawierać tylko to, co powiedziałem — nie dodawaj za wiele od siebie. W odpowiedzi zwróć wyłącznie gotowy prompt.

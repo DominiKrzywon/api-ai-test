@@ -2,6 +2,11 @@
 
 ![Lekcja 12 - Plan zrównoleglenia pracy](images/l12-title.webp)
 
+## Kod startowy i rezultat
+
+- **Zacznij od:** [`l10`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l10) - projektu po pracy z repozytoryjnym skillem.
+- **Rezultat po lekcji:** [`l11`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l11) - uporządkowanego planu z blokerami i niezależnymi strumieniami pracy.
+
 ## O co naprawdę chodzi w tej lekcji?
 
 Ta lekcja pokazuje moment, w którym praca z agentem przestaje być tylko sekwencyjnym "zrób kolejne zadanie". Gdy projekt rośnie, pojawia się pytanie: które części pracy można prowadzić równolegle, a które muszą czekać na wspólny fundament. W testach API takim fundamentem bywa fixture, typy klientów HTTP, uzgodniony kontrakt endpointu albo decyzja, jak tworzymy dane testowe.

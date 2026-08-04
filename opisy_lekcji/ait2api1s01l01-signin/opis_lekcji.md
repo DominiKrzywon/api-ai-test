@@ -38,6 +38,10 @@ Zacznij pierwszy test API od endpointu, który ma jasne znaczenie biznesowe i st
 
 Po wygenerowaniu kodu zrób review pod kątem stylu, nazw i struktury. Pierwszy test będzie później przykładem dla kolejnych testów. To jest moment, w którym warto być bardziej wymagającym niż zwykle, bo ten wzorzec zacznie się rozlewać po projekcie.
 
+## Kod startowy i rezultat lekcji
+
+Rozpocznij w folderze [l1](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l1). To celowo minimalny projekt startowy. Rezultat lekcji znajduje się w folderze [l2](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l2): zawiera testy `signin`, klienta HTTP, konfigurację, typy i wspólne asercje. Każdy folder lekcyjny jest niezależnym checkpointem, dlatego gotowy stan poprzedniej lekcji jest kopiowany do kolejnego folderu.
+
 ## Materiały z lekcji
 
 - [Wideo na Vimeo](https://vimeo.com/1190945294)

@@ -2,6 +2,11 @@
 
 ![Lekcja 8 - Testplan](images/l8-title.webp)
 
+## Kod startowy i rezultat
+
+- **Zacznij od:** [`l7`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l7) - projektu z pełnym cyklem setupu i cleanupu użytkownika.
+- **Rezultat po lekcji:** [`l8`](https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l8) - projektu z żywym `api-test-plan.md` oraz testami refresh tokena i logoutu.
+
 ## O co naprawdę chodzi w tej lekcji?
 
 Na początku projektu testowego można działać liniowo: wybieramy endpoint, piszemy test, robimy review. Po kilku lekcjach taki styl przestaje wystarczać. Mamy już `signin`, `signup`, OpenAPI, Swagger UI, fixture zalogowanego użytkownika i cleanup. Pojawia się pytanie: co dalej, w jakiej kolejności i skąd będziemy wiedzieć, że pokrycie rośnie w sensowny sposób?

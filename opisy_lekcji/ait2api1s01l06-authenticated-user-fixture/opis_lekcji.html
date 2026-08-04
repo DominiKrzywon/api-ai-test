@@ -8,21 +8,27 @@
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Użyte prompty</h4>
 <strong>Prompty użyte w Codex</strong>
-<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 Użytkownik najpierw poprosił o eksplorację JWT:
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 api-docs.json Explore how jwt flow works within an app using curl. Tell me if token returned by login requests indeed works for endpoints requiring security auth. Do an assessment on how jwt is implemented within app. Does it work as expected? I.e. as provided by docs
+</pre>
 
 Następnie poprosił o plan:
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 I wish to create reusable fixture which would first register a new user and then login it. The fixture should return generated user details (see l5/generator/user-generator.ts ) and jwt token which would be required for future tests. As a start cover /users/me endpoint. Create implementation-plan.md for this feature, I wish to review it first
+</pre>
 
 Po review planu użytkownik zaakceptował kierunek i doprecyzował zakres:
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 Ok, I like it except probably part. Check api-docs.json or explore live app for actual app behaviour. Now implement it, run it, make sure tests pass, cover 200 and 401 (both invalid and missing token) and summarise your findings
+</pre>
 
 Po implementacji użytkownik zlecił refaktoryzację testu:
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 initialize client in beforeEach, just like l5/tests/api. Move this to separate method assertGetMeResponse const body = (await response.json()) as UserResponse;
       expect(body).toMatchObject({
         username: authenticatedUser.user.username,
@@ -32,15 +38,24 @@ initialize client in beforeEach, just like l5/tests/api. Move this to separate m
         roles: [&#39;ROLE_CLIENT&#39;],
       });
       expect(body.id).toEqual(expect.any(Number));
+</pre>
 
 Na końcu użytkownik poprosił o materiały lekcyjne i utworzenie kolejnego folderu:
 
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">
 $lesson-docs-pl create lesson description (do not create opis-lekcji as we have no transcript yet). Once done follow the pattern from LESSON_WORKFLOW.md and create l6
 </pre>
 
 <div align="center">
 <img class="aligncenter" src="imgpath/l6-title.webp" alt=""  />
 </div>
+
+<h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Kod startowy i rezultat</h4>
+
+<ul>
+<li><strong>Zacznij od:</strong> <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l5" target="_blank" rel="noopener"><code>l5</code></a> - projektu po automatyzacji kontraktu OpenAPI.</li>
+<li><strong>Rezultat po lekcji:</strong> <a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/tree/master/l6" target="_blank" rel="noopener"><code>l6</code></a> - fixture <code>authenticatedUser</code>, klient użytkowników i test endpointu chronionego.</li>
+</ul>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>O co naprawdę chodzi w tej lekcji?</h4>
 
@@ -51,6 +66,10 @@ Fixture zalogowanego użytkownika jest sposobem na oddzielenie technicznego setu
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Ścieżka AI: agent eksploruje zanim dotknie core frameworku</h4>
 
 Kod fixture będzie używany przez wiele kolejnych testów, więc nie warto zaczynać od szybkiej implementacji. W tej lekcji agent najpierw sprawdza, jak działa JWT flow w realnym API: czy login zwraca token, czy token działa w nagłówku Bearer, jak API reaguje na brak tokena i jak reaguje na token błędny.
+
+<div align="center">
+<img class="aligncenter" src="imgpath/l6-exploration.webp" alt=""  />
+</div>
 
 <div align="center">
 <img class="aligncenter" src="imgpath/l6-jwt-flow.webp" alt=""  />
@@ -90,11 +109,15 @@ Gdy kilka testów powtarza ten sam setup, zastanów się, czy nie opisujesz ukry
 
 Projektując taki fixture, nazwij stan językiem biznesowym, ale implementuj go technicznie jasno. Test powinien widzieć intencję, a helper powinien brać na siebie szczegóły requestów. Przy kodzie współdzielonym poproś agenta o plan i review, bo taki kod będzie później kształtował styl całego suite.
 
+<div align="center">
+<img class="aligncenter" src="imgpath/l6-recap.webp" alt=""  />
+</div>
+
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Materiały z lekcji</h4>
 
 <ul>
-<li><a href="implementation-plan.md" target="_blank" rel="noopener">implementation-plan.md</a></li>
-<li><a href="codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
+<li><a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l06-authenticated-user-fixture/implementation-plan.md" target="_blank" rel="noopener">implementation-plan.md</a></li>
+<li><a href="https://github.com/AI-Testers-pl/ait2api1-api-ai/blob/master/opisy_lekcji/ait2api1s01l06-authenticated-user-fixture/codex-podsumowanie-sesji.md" target="_blank" rel="noopener">codex-podsumowanie-sesji.md</a></li>
 </ul>
 
 <h4 style='text-align: center;margin: 40px 0px 40px 0px;'>Źródła i materiały dodatkowe</h4>
