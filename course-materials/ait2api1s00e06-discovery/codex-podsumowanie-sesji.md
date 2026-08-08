@@ -71,4 +71,4 @@ Szacunek z discovery:
 
 ## Finalny rezultat
 
-Pełny wynik discovery znajduje się w [implementation-plan.md](implementation-plan.md). Sesja nie implementowała jeszcze testów. Jej rezultatem była uzasadniona decyzja technologiczna, mapa środowisk i ryzyk, proponowana struktura repozytorium, lista obszarów testowych oraz realistyczny plan dalszej pracy.
+Pełny wynik discovery zapisany przez Codex podczas nagrania znajduje się w [api-e2e-testing-discovery.md](api-e2e-testing-discovery.md). Sesja nie implementowała jeszcze testów. Jej rezultatem była uzasadniona decyzja technologiczna, mapa środowisk i ryzyk, proponowana struktura repozytorium, lista obszarów testowych oraz realistyczny plan dalszej pracy.
