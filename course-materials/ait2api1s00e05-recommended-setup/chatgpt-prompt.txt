@@ -1,0 +1,10 @@
+Pracujemy w katalogu przygotowanym dla kursu API. Użyj GitHub CLI (`gh`), które powinno być już zainstalowane i zalogowane.
+
+Sklonuj do tego katalogu następujące repozytoria:
+
+1. repozytorium kursowe dla kursantów: `AI-Testers-pl/ait2api1-api-ai`,
+2. backend aplikacji: `slawekradzyminski/test-secure-backend`,
+3. konfigurację środowiska i deploymentu: `slawekradzyminski/awesome-localstack`,
+4. mock LLM używany przez aplikację — znajdź jego aktualne repozytorium na podstawie konfiguracji `awesome-localstack` i najpierw pokaż mi znaleziony adres.
+
+Nie nadpisuj istniejących katalogów. Jeśli repozytorium już istnieje, sprawdź jego remote i zgłoś stan zamiast klonować je ponownie. Na końcu wyświetl listę sklonowanych katalogów i krótko wyjaśnij rolę każdego repozytorium. Nie modyfikuj kodu.
