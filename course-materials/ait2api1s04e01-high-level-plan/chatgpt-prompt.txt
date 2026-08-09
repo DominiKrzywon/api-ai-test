@@ -1,0 +1,43 @@
+PROMPT DO CHATGPT
+
+Napisz po angielsku prompt do Codexa. Chcę przebudować istniejący api-test-plan.md tak,
+aby był przygotowany do równoległej pracy. Plan powinien pokazywać zależności między
+strumieniami pracy, stan aktualny, kolejne iteracje i rekomendowaną kolejność dostarczania.
+
+Uwzględnij co najmniej:
+- endpointy wymagające dostępu administratora i blokujący je admin fixture,
+- endpointy LLM korzystające ze streamingu HTTP,
+- testy wymagające tworzenia i sprzątania danych testowych,
+- endpointy, które można pokrywać niezależnie od pracy nad dostępem administratora.
+
+Poproś Codexa o eksplorację repozytorium testów, repozytorium backendu oraz repozytorium
+mocka LLM. Wynik powinien zawierać prosty graf zależności i jasno wskazywać, które prace
+mogą być wykonywane równolegle bez konfliktów.
+
+
+PROMPT DO CODEXA
+
+Review the current API test plan and update it so that it can coordinate parallel work.
+
+Before editing the plan, explore the test repository, the backend repository, and the LLM
+mock repository. Use the code and existing documentation as the source of truth. Do not
+implement tests in this task.
+
+The revised plan should:
+
+1. Summarize what is already implemented and what remains.
+2. Identify blockers and dependencies between workstreams.
+3. Separate at least these areas where the repository evidence supports them:
+   - endpoints that do not require admin access,
+   - admin fixture and endpoints that depend on it,
+   - LLM endpoints using HTTP streaming,
+   - tests that require creating and cleaning up test data.
+4. Add a compact Mermaid dependency graph.
+5. Propose a recommended delivery order and the next small iterations.
+6. State which streams can safely run in parallel and where file or contract conflicts may
+   occur.
+7. Keep the main plan easy to understand at first glance. Move historical exploration notes
+   out of the main execution path instead of letting the document grow indefinitely.
+
+Return the updated plan together with a concise explanation of the decisions and any
+uncertainty that still requires human review.
