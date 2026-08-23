@@ -1,6 +1,6 @@
 # l1
 
-This folder is the training starting point. It intentionally contains only `package.json` and this README.
+This folder contains the level 1 Playwright API test suite.
 
 ## Prerequisites
 
@@ -25,19 +25,28 @@ From the repository root:
 ```bash
 cd l1
 npm install
-npm init playwright@latest
 ```
 
-## What To Do Next
+## Environment
 
-After installation, add the project files for the first revision:
+Copy the example file and fill in the credentials locally. Do not commit `.env` or `.env.local`.
 
-- Playwright configuration
-- test files
-- type definitions
-- optional `.gitignore`
+```bash
+Copy-Item .env.example .env.local
+```
 
-If you want to verify the setup after adding tests, run:
+Required variables:
+
+- `API_LOGIN_USERNAME`
+- `API_LOGIN_PASSWORD`
+
+Optional variables:
+
+- `API_BASE_URL` defaults to `https://awesome.byst.re`
+
+In CI, set the same variables through the platform's secret store rather than a file.
+
+## Test
 
 ```bash
 npm test
