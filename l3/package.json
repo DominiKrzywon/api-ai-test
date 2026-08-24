@@ -15,6 +15,7 @@
   "license": "ISC",
   "description": "Starter package for the Playwright training project",
   "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
     "@playwright/test": "^1.59.1",
     "@types/node": "^25.5.2",
     "dotenv": "^17.4.1"

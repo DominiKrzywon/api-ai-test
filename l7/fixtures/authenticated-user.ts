@@ -7,6 +7,7 @@ import type { LoginRequest, LoginResponse, SignupRequest } from '../types/auth';
 export interface AuthenticatedUser {
   user: SignupRequest;
   token: string;
+  refreshToken: string;
 }
 
 interface AuthenticatedUserFixtures {
@@ -28,6 +29,7 @@ const test = base.extend<AuthenticatedUserFixtures>({
     await use({
       user,
       token: loginResponse.token,
+      refreshToken: loginResponse.refreshToken,
     });
 
     await forgetUser(usersClient, user.username, loginResponse.token);

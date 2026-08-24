@@ -21,7 +21,18 @@ export interface LoginResponse {
   roles: string[];
 }
 
+export interface RefreshTokenRequest {
+  refreshToken: string;
+}
+
+export interface TokenRefreshResponse {
+  token: string;
+  refreshToken: string;
+}
+
 export type LoginValidationErrorResponse = Partial<Record<keyof LoginRequest, string>>;
+
+export type RefreshTokenValidationErrorResponse = Partial<Record<keyof RefreshTokenRequest, string>>;
 
 export type SignupValidationErrorResponse = Partial<Record<keyof SignupRequest, string>>;
 

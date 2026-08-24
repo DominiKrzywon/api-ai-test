@@ -1,4 +1,4 @@
-import type { LoginRequest } from '../types/auth';
+import type { LoginRequest } from "../types/auth";
 
 function requiredEnv(name: string): string {
   const value = process.env[name];
@@ -11,6 +11,8 @@ function requiredEnv(name: string): string {
 }
 
 export const validLoginCredentials: LoginRequest = {
-  username: requiredEnv('API_LOGIN_USERNAME'),
-  password: requiredEnv('API_LOGIN_PASSWORD'),
+  username: requiredEnv("API_LOGIN_USERNAME"),
+  password: requiredEnv("API_LOGIN_PASSWORD"),
 };
+
+export const validUserEmail: string = requiredEnv("API_USER_EMAIL");

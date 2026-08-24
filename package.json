@@ -1,0 +1,23 @@
+{
+  "name": "ait2api1-api-ai",
+  "version": "1.0.0",
+  "description": "This project is intended for course participants, so its structure is non-standard.",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://jaktestowac-workspace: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@github.com/AI-Testers-pl/ait2api1-api-ai.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/AI-Testers-pl/ait2api1-api-ai/issues"
+  },
+  "homepage": "https://github.com/AI-Testers-pl/ait2api1-api-ai#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.2.0"
+  }
+}
