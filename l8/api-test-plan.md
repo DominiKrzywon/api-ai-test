@@ -6,13 +6,18 @@ grow, easy to review, and ordered so the simplest endpoints come first.
 
 ## Current Baseline
 
-Already covered in `l7/tests/api`:
+Already covered in `l8/tests/api`:
 
 | Endpoint | Auth | Status | Notes |
 | --- | --- | --- | --- |
 | `POST /api/v1/users/signup` | Public | Done | Public registration flow. |
 | `POST /api/v1/users/signin` | Public | Done | Produces access and refresh tokens. |
+| `POST /api/v1/users/refresh` | Public | Done | Rotates refresh tokens and rejects invalid/reused tokens. |
+| `POST /api/v1/users/logout` | Bearer | Done | Invalidates the authenticated user's refresh tokens. |
 | `GET /api/v1/users/me` | Bearer | Done | Confirms authenticated fixture/client setup. |
+| Traffic info/logs reads | Public | Done | Covers stable info, structural pagination, and invalid pagination. |
+| Product list/single reads | Bearer | Done | Covers response structure, `401`, and missing product `404`. |
+| Chat/tool prompt reads and updates | Bearer | Done | Covers persistence, validation, and `401`. |
 | OpenAPI smoke checks | Public | Done | `api-docs` and Swagger UI checks exist. |
 
 ## Working Rules
@@ -53,14 +58,14 @@ Start with these, in order. This keeps early work small and builds reusable clie
 | --- | --- | ---: | --- |
 | 1 | `POST /api/v1/users/refresh` | 2 | Done. Reuses existing signin flow and validates token plumbing. |
 | 2 | `POST /api/v1/users/logout` | 2 | Done. Reuses auth fixture; pairs naturally with refresh token tests. |
-| 3 | `GET /api/v1/traffic/info` | 1 | Public, deterministic response. |
-| 4 | `GET /api/v1/traffic/logs` | 1 | Public paginated read; keep assertions structural. |
-| 5 | `GET /api/v1/products` | 2 | Authenticated read-only endpoint. |
-| 6 | `GET /api/v1/products/{id}` | 2 | Authenticated read plus straightforward `404`. |
-| 7 | `GET /api/v1/users/chat-system-prompt` | 2 | Authenticated current-user read. |
-| 8 | `PUT /api/v1/users/chat-system-prompt` | 2 | Authenticated current-user update with simple payload. |
-| 9 | `GET /api/v1/users/tool-system-prompt` | 2 | Same pattern as chat prompt. |
-| 10 | `PUT /api/v1/users/tool-system-prompt` | 2 | Same pattern as chat prompt update. |
+| 3 | `GET /api/v1/traffic/info` | 1 | Done. Public, deterministic response. |
+| 4 | `GET /api/v1/traffic/logs` | 1 | Done. Public paginated read with structural assertions and invalid pagination coverage. |
+| 5 | `GET /api/v1/products` | 2 | Done. Authenticated read-only endpoint with `401`. |
+| 6 | `GET /api/v1/products/{id}` | 2 | Done. Authenticated read plus `401` and `404`. |
+| 7 | `GET /api/v1/users/chat-system-prompt` | 2 | Done. Authenticated current-user read with `401`. |
+| 8 | `PUT /api/v1/users/chat-system-prompt` | 2 | Done. Update/persistence plus `400` and `401`. |
+| 9 | `GET /api/v1/users/tool-system-prompt` | 2 | Done. Authenticated current-user read with `401`. |
+| 10 | `PUT /api/v1/users/tool-system-prompt` | 2 | Done. Update/persistence plus `400` and `401`. |
 | 11 | `GET /api/v1/users` | 2 | Authenticated list endpoint; backend has no admin `@PreAuthorize`. |
 | 12 | `GET /api/v1/users/{username}` | 2 | Authenticated lookup plus `404`. |
 | 13 | `GET /api/v1/cart` | 2 | Authenticated current-user state; empty cart is easy to assert. |
@@ -109,11 +114,75 @@ Role checks are mostly method-level:
 
 Important implementation detail: some user endpoints combine existence checks inside `@PreAuthorize`, for example `PUT /api/v1/users/{username}` and `DELETE /api/v1/users/{username}/right-to-be-forgotten`. If a user does not exist, Spring Security may return `403` before controller logic can produce the documented `404`. Verify against the live app before locking expected status codes.
 
+## Exploratory Results - 2026-08-24
+
+The eight operations planned for the traffic, product-read, and prompt batch were
+checked with `curl` against `https://awesome.byst.re`. A temporary client was
+created (`201`), authenticated (`200`), and removed with the right-to-be-forgotten
+endpoint after the checks (`204`). These results were used to implement the
+regression coverage recorded below.
+
+The repository-level `../api-docs.json` is older than the current live
+`/v3/api-docs` contract for all eight operations. Use the live contract as the
+source of truth when implementing this batch. Notable contract changes are:
+
+- `GET /api/v1/traffic/info` now documents the optional
+  `X-Client-Session-Id` header.
+- `GET /api/v1/traffic/logs` now documents `400` and the optional
+  `X-Client-Session-Id` header.
+- `GET /api/v1/products` now documents `404` in addition to `200` and `401`.
+- `GET /api/v1/products/{id}` now documents `400` in addition to `200`, `401`,
+  and `404`.
+- Both prompt `PUT` operations now document `400` in addition to `200` and
+  `401`.
+
+Observed live behavior:
+
+| Endpoint / Case | Status | Stable Assertions / Notes |
+| --- | ---: | --- |
+| `GET /api/v1/traffic/info` | `200` | Exact stable fields: `webSocketEndpoint=/api/v1/ws-traffic`, `topic=/topic/traffic`, plus the documented description. |
+| `GET /api/v1/traffic/logs?page=0&size=2` | `200` | Page fields are `content`, `pageNumber`, `pageSize`, `totalElements`, and `totalPages`; log contents and totals are dynamic. |
+| `GET /api/v1/traffic/logs?page=-1&size=0` | `400` | Actual body was `{ "error": "Page index must not be less than zero" }`. Live OpenAPI currently describes this response with the page DTO, so do not assert that documented error schema. |
+| `GET /api/v1/products` with JWT | `200` | Non-empty array (8 seeded products observed); each item had `id`, `name`, `description`, `price`, `stockQuantity`, `category`, `imageUrl`, `createdAt`, and `updatedAt`. |
+| `GET /api/v1/products/{id}` with an existing id | `200` | Returned the requested id and the same product fields as the list. |
+| `GET /api/v1/products/9223372036854775807` | `404` | Exact body field observed: `message=Product not found`. |
+| `GET /api/v1/users/chat-system-prompt` with JWT | `200` | Body field is `chatSystemPrompt`; its value is user-specific and should be asserted structurally. |
+| `PUT /api/v1/users/chat-system-prompt` with a valid body | `200` | Response returned the submitted `chatSystemPrompt` and the value persisted. |
+| Chat prompt longer than 5000 characters | `400` | Exact field error: `chatSystemPrompt=Chat system prompt must be at most 5000 characters`. |
+| `GET /api/v1/users/tool-system-prompt` with JWT | `200` | Body field is `toolSystemPrompt`; its value is user-specific and should be asserted structurally. |
+| `PUT /api/v1/users/tool-system-prompt` with a valid body | `200` | Response returned the submitted `toolSystemPrompt` and the value persisted. |
+| Tool prompt longer than 5000 characters | `400` | Exact field error: `toolSystemPrompt=Tool system prompt must be at most 5000 characters`. |
+| Any of the six protected operations without JWT | `401` | Exact body observed: `{ "message": "Unauthorized" }`. |
+
+The live OpenAPI response schemas for several error statuses reuse success DTOs
+(for example prompt `400`/`401` and product `400`/`401`), while the live API
+returns error objects. Base negative assertions on the observed bodies above,
+not those generated response schemas.
+
+## Implementation and Validation - 2026-08-24
+
+Added:
+
+- `httpclients/traffic-client.ts` and `types/traffic.ts`.
+- `httpclients/products-client.ts` and `types/products.ts`.
+- Prompt operations and prompt DTO/error types in the existing users client and
+  users types.
+- Eight dedicated operation specs under `tests/api/traffic`,
+  `tests/api/products`, and `tests/api/users`.
+
+Validation commands:
+
+- The first focused run could not start because local dependencies were absent
+  (`Cannot find module 'dotenv'`). `npm ci` then completed successfully with no
+  reported vulnerabilities.
+- Focused command covering the eight new spec files: `18 passed`.
+- Full `l8` command, `npm test`: `37 passed`.
+
 ## Endpoint Matrix
 
 | Area | Endpoint | Auth | Role | Difficulty | Status | First Useful Coverage |
 | --- | --- | --- | --- | ---: | --- | --- |
-| Auth | `POST /api/v1/users/signup` | Public | n/a | 2 | Done | `200`, `400`/validation, duplicate user if supported. |
+| Auth | `POST /api/v1/users/signup` | Public | n/a | 2 | Done | `201`, `400`/validation, duplicate user if supported. |
 | Auth | `POST /api/v1/users/signin` | Public | n/a | 2 | Done | `200`, invalid credentials, validation. |
 | Auth | `POST /api/v1/users/refresh` | Public | n/a | 2 | Done | `200`, `400`, invalid/reused refresh token. |
 | Auth | `POST /api/v1/users/logout` | Bearer | Any | 2 | Done | `200`, `401`, refresh token no longer usable. |
@@ -123,14 +192,14 @@ Important implementation detail: some user endpoints combine existence checks in
 | Users | `PUT /api/v1/users/{username}` | Bearer | Owner/Admin | 3 | Not started | `200`, `400`, `401`, `403`, verified missing-user behavior. |
 | Users | `DELETE /api/v1/users/{username}` | Bearer | Admin | 4 | Not started | `204`, `401`, `403`, `404`. |
 | Users | `DELETE /api/v1/users/{username}/right-to-be-forgotten` | Bearer | Owner/Admin | 4 | Not started | `204`, `401`, `403`, verified missing-user behavior. |
-| Prompts | `GET /api/v1/users/chat-system-prompt` | Bearer | Any | 2 | Not started | `200`, `401`, response field. |
-| Prompts | `PUT /api/v1/users/chat-system-prompt` | Bearer | Any | 2 | Not started | `200`, `400`, `401`, persisted value. |
-| Prompts | `GET /api/v1/users/tool-system-prompt` | Bearer | Any | 2 | Not started | `200`, `401`, response field. |
-| Prompts | `PUT /api/v1/users/tool-system-prompt` | Bearer | Any | 2 | Not started | `200`, `400`, `401`, persisted value. |
+| Prompts | `GET /api/v1/users/chat-system-prompt` | Bearer | Any | 2 | Done | `200`, `401`, response field. |
+| Prompts | `PUT /api/v1/users/chat-system-prompt` | Bearer | Any | 2 | Done | `200`, `400`, `401`, persisted value. |
+| Prompts | `GET /api/v1/users/tool-system-prompt` | Bearer | Any | 2 | Done | `200`, `401`, response field. |
+| Prompts | `PUT /api/v1/users/tool-system-prompt` | Bearer | Any | 2 | Done | `200`, `400`, `401`, persisted value. |
 | Password | `POST /api/v1/users/password/forgot` | Public | n/a | 3 | Not started | `202`, validation, no user enumeration. |
 | Password | `POST /api/v1/users/password/reset` | Public | n/a | 4 | Not started | `200`, invalid token, password mismatch/validation. |
-| Products | `GET /api/v1/products` | Bearer | Any | 2 | Not started | `200`, `401`, array shape. |
-| Products | `GET /api/v1/products/{id}` | Bearer | Any | 2 | Not started | `200`, `401`, `404`. |
+| Products | `GET /api/v1/products` | Bearer | Any | 2 | Done | `200`, `401`, array shape. |
+| Products | `GET /api/v1/products/{id}` | Bearer | Any | 2 | Done | `200`, `401`, `404`. |
 | Products | `POST /api/v1/products` | Bearer | Admin | 3 | Not started | `201`, `400`, `401`, `403`. |
 | Products | `PUT /api/v1/products/{id}` | Bearer | Admin | 3 | Not started | `200`, `400`, `401`, `403`, `404`. |
 | Products | `DELETE /api/v1/products/{id}` | Bearer | Admin | 3 | Not started | `204`, `401`, `403`, `404`. |
@@ -148,8 +217,8 @@ Important implementation detail: some user endpoints combine existence checks in
 | Email | `POST /api/v1/email` | Bearer | Any | 4 | Not started | `200`, `400`, `401`; side effect only if stable. |
 | Email | `GET /api/v1/users/me/email-events` | Bearer | Any | 3 | Not started | `200`, `401`, events isolated to current user. |
 | QR | `POST /api/v1/qr/create` | Bearer | Any | 3 | Not started | `200` with `image/png`, `400`, `401`. |
-| Traffic | `GET /api/v1/traffic/info` | Public | n/a | 1 | Not started | `200`, stable fields. |
-| Traffic | `GET /api/v1/traffic/logs` | Public | n/a | 1 | Not started | `200`, pagination fields, filters. |
+| Traffic | `GET /api/v1/traffic/info` | Public | n/a | 1 | Done | `200`, stable fields. |
+| Traffic | `GET /api/v1/traffic/logs` | Public | n/a | 1 | Done | `200`, `400`, structural pagination fields. |
 | Traffic | `GET /api/v1/traffic/logs/{correlationId}` | Public | n/a | 3 | Not started | `200` with known id or `404` with unknown id. |
 | Ollama | `GET /api/v1/ollama/chat/tools/definitions` | Bearer | Any | 2 | Not started | `200`, `401`, schema shape. |
 | Ollama | `POST /api/v1/ollama/generate` | Bearer | Any | 5 | Not started | `200` stream, `400`, `401`, `404` model. |
@@ -182,17 +251,16 @@ An endpoint is done when:
 - `403` is covered for role/ownership restrictions.
 - Status code and key response body/content are asserted.
 - Newly added tests pass on their own.
-- The full `l7` suite passes after the new tests pass.
+- The full `l8` suite passes after the new tests pass.
 
 ## Practical Next Step
 
 Implement the next batch in this exact order:
 
-1. `GET /api/v1/traffic/info`
-2. `GET /api/v1/traffic/logs`
-3. `GET /api/v1/products`
-4. `GET /api/v1/products/{id}`
-5. `GET /api/v1/users/chat-system-prompt`
-6. `PUT /api/v1/users/chat-system-prompt`
+1. `GET /api/v1/users`
+2. `GET /api/v1/users/{username}`
+3. `GET /api/v1/cart`
+4. `DELETE /api/v1/cart`
 
-This gives quick progress, adds read-only clients, and creates useful coverage before the suite moves into mutable product, cart, and order flows.
+This continues with authenticated reads and current-user state before the suite
+moves into product mutations and multi-step cart/order flows.

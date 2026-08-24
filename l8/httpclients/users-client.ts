@@ -2,6 +2,8 @@ import type { APIRequestContext, APIResponse } from '@playwright/test';
 
 const USERS_ME_ENDPOINT = '/api/v1/users/me';
 const USERS_ENDPOINT = '/api/v1/users';
+const CHAT_SYSTEM_PROMPT_ENDPOINT = '/api/v1/users/chat-system-prompt';
+const TOOL_SYSTEM_PROMPT_ENDPOINT = '/api/v1/users/tool-system-prompt';
 
 export class UsersClient {
   constructor(private readonly request: APIRequestContext) {}
@@ -24,6 +26,76 @@ export class UsersClient {
 
   async getMeWithoutAuth(): Promise<APIResponse> {
     return this.request.get(USERS_ME_ENDPOINT);
+  }
+
+  async getChatSystemPrompt(token: string): Promise<APIResponse> {
+    return this.request.get(CHAT_SYSTEM_PROMPT_ENDPOINT, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
+
+  async getChatSystemPromptWithoutAuth(): Promise<APIResponse> {
+    return this.request.get(CHAT_SYSTEM_PROMPT_ENDPOINT);
+  }
+
+  async updateChatSystemPrompt(chatSystemPrompt: string, token: string): Promise<APIResponse> {
+    return this.request.put(CHAT_SYSTEM_PROMPT_ENDPOINT, {
+      data: {
+        chatSystemPrompt,
+      },
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+    });
+  }
+
+  async updateChatSystemPromptWithoutAuth(chatSystemPrompt: string): Promise<APIResponse> {
+    return this.request.put(CHAT_SYSTEM_PROMPT_ENDPOINT, {
+      data: {
+        chatSystemPrompt,
+      },
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+  }
+
+  async getToolSystemPrompt(token: string): Promise<APIResponse> {
+    return this.request.get(TOOL_SYSTEM_PROMPT_ENDPOINT, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
+
+  async getToolSystemPromptWithoutAuth(): Promise<APIResponse> {
+    return this.request.get(TOOL_SYSTEM_PROMPT_ENDPOINT);
+  }
+
+  async updateToolSystemPrompt(toolSystemPrompt: string, token: string): Promise<APIResponse> {
+    return this.request.put(TOOL_SYSTEM_PROMPT_ENDPOINT, {
+      data: {
+        toolSystemPrompt,
+      },
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+    });
+  }
+
+  async updateToolSystemPromptWithoutAuth(toolSystemPrompt: string): Promise<APIResponse> {
+    return this.request.put(TOOL_SYSTEM_PROMPT_ENDPOINT, {
+      data: {
+        toolSystemPrompt,
+      },
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
   }
 
   async forgetUser(username: string, token: string): Promise<APIResponse> {
