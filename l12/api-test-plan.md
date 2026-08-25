@@ -33,11 +33,9 @@ Can start now with the existing `authenticatedUser` fixture.
 Do next:
 
 1. `GET /api/v1/users/me/email-events`
-2. `GET /api/v1/ollama/chat/tools/definitions`
-3. `GET /api/v1/traffic/logs/{correlationId}`
-4. Explore `POST /api/v1/users/password/forgot`
-5. Explore `POST /api/v1/users/password/reset`
-6. Spike an Ollama streaming helper for `generate`, `chat`, and `chat/tools`
+2. `GET /api/v1/traffic/logs/{correlationId}`
+3. Explore `POST /api/v1/users/password/forgot`
+4. Explore `POST /api/v1/users/password/reset`
 
 Wait on cart/order mutations until product test data is decided.
 
@@ -71,7 +69,6 @@ Then continue:
 | Order detail/cancel/admin tests | Created-order helper. |
 | Password reset assertions | Reset token or local outbox visibility. |
 | Email-event assertions | Async email/event polling helper. |
-| Ollama streaming tests | Streaming response collector and mock availability check. |
 | Traffic correlation lookup | Controlled request with unique `X-Client-Session-Id`. |
 
 ## Shared Decisions
@@ -141,6 +138,15 @@ Second exploration pass on 2026-05-23:
 - `POST /api/v1/ollama/chat/tools`: prompt `What Beauty products do we have available?` returns `200 text/event-stream`, 47 SSE JSON events, two `done=true` chunks across backend tool loop; first assistant event contains dynamic `toolcall-*` id and `list_products` arguments `{ category: "beauty", inStockOnly: true, limit: 25 }`; stream includes a backend `role=tool`, `tool_name=list_products` message and deterministic final assistant content.
 - `POST /api/v1/ollama/chat/tools`: empty or missing `tools` returns `400 application/json` with `{ "error": "At least one tool definition is required" }`; no JWT returns `401`.
 
+Third exploration pass on 2026-08-25 against `https://awesome.byst.re`:
+
+- PowerShell must pass JSON to `curl.exe` through stdin with `--data-binary '@-'`; passing JSON directly as a native command argument can strip its quotes and cause a misleading `401` during signin.
+- `GET /api/v1/ollama/chat/tools/definitions`: `200 application/json`, tools `get_product_snapshot` and `list_products`.
+- `POST /api/v1/ollama/generate`: `200 text/event-stream`, 16 SSE events, one `done=true`, and the last event is terminal.
+- `POST /api/v1/ollama/chat`: `200 text/event-stream`, 54 SSE events, one `done=true`, and the last event is terminal.
+- `POST /api/v1/ollama/chat/tools`: `200 text/event-stream`, 47 SSE events, two `done=true` events across the tool loop, and the last event is terminal.
+- Spring emits one pretty-printed JSON payload across multiple `data:` lines. Event boundaries are blank lines, not individual `data:` lines.
+
 ## Ollama Implementation Status
 
 Implemented on 2026-05-23.
@@ -156,7 +162,9 @@ Implemented on 2026-05-23.
 
 3. Added focused SSE helper `l12/support/sse.ts`.
    - Parse Spring SSE output by grouping events on blank lines, stripping each `data:` prefix, joining the JSON payload, and `JSON.parse`-ing each event.
-   - Add small aggregation helpers in tests or support: join `GenerateResponseDto.response` tokens; join assistant `ChatResponseDto.message.content` tokens; find terminal `done=true`; find first tool call.
+   - Report malformed JSON with the SSE event number and payload.
+   - `findDoneEvents` returns every completed model round; `findFinalDoneEvent` requires the last event to have `done=true`.
+   - `l12/tests/support/sse.spec.ts` covers multiline data, CRLF, UTF-8 buffers, ignored SSE metadata, malformed JSON, multiple tool-loop completions, and incomplete streams.
 
 4. Added shared test support.
    - `l12/support/assertions/http.ts`: `expectEventStreamResponse` for repeated `200 text/event-stream` + no-store checks.
@@ -186,12 +194,20 @@ Implemented on 2026-05-23.
    - `401`: unauthenticated request returns `message: Unauthorized`.
 
 9. Validation completed.
+   - Added `l12/tsconfig.json` with `types: ["node"]` so the TypeScript language service resolves the installed `@types/node` declarations used by `Buffer` in SSE and QR tests.
+   - TypeScript configuration validation on 2026-08-25: targeted `tests/support/sse.spec.ts` -> 9 passed; full l12 suite -> 67 passed, with the same pre-existing signin profile mismatch as the only failure (`Dusiek Puchatek` live versus `Slawek Slaweczek` expected).
    - Installed l12 dependencies with `npm ci` because `playwright` was missing locally.
    - New tests first: `npm test -- tests/api/ollama/chat-tools-definitions.get.spec.ts tests/api/ollama/generate.post.spec.ts tests/api/ollama/chat.post.spec.ts tests/api/ollama/chat-tools.post.spec.ts` -> 11 passed.
    - Full l12 suite: `npm test` -> 59 passed.
    - After refactoring shared event-stream assertions and static Ollama mock data, reran new tests -> 11 passed; reran full suite -> 59 passed.
    - After extracting long tool-chat and tool-definition assertions behind business-named helpers, reran new tests -> 11 passed; reran full suite -> 59 passed.
    - After deploying backend `v3.7.7` on 2026-07-14, updated the deterministic chat expectation to the production `ollama-mock:1.0.5` response; targeted chat tests -> 3 passed, full l12 suite -> 59 passed.
+   - On 2026-08-25, baseline full suite before the SSE helper extension -> 58 passed, 1 unrelated signin assertion failed because Live API now returns `firstName=Dusiek`, `lastName=Puchatek` instead of the expected `Slawek`, `Slaweczek`.
+   - New SSE helper tests -> 9 passed.
+   - Changed `generate`, `chat`, and `chat/tools` endpoint tests -> 9 passed.
+   - Full suite after the SSE helper extension -> 67 passed, with the same pre-existing signin profile assertion as the only failure.
+   - Extracted detailed Ollama stream, tool-call, and tool-definition assertions from specs to `l12/support/assertions/ollama.ts`, leaving specs focused on given/when/then scenarios.
+   - After assertion-helper extraction, changed Ollama endpoint tests -> 11 passed; full l12 suite -> 67 passed, with the same pre-existing signin profile assertion as the only failure.
 
 ## Dependency Map
 

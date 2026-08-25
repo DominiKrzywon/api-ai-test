@@ -1,6 +1,7 @@
 import { OllamaClient } from '../../../httpclients/ollama-client';
 import { expectEventStreamResponse, expectJsonResponse, expectNoStoreCaching } from '../../../support/assertions/http';
-import { OLLAMA_CHAT_STATUS_PROMPT, OLLAMA_CHAT_STATUS_RESPONSE, OLLAMA_MODEL } from '../../../support/ollama-test-data';
+import { expectAssistantChatStream } from '../../../support/assertions/ollama';
+import { OLLAMA_CHAT_STATUS_PROMPT, OLLAMA_MODEL } from '../../../support/ollama-test-data';
 import { parseSseJsonEvents } from '../../../support/sse';
 import type { ApiErrorResponse } from '../../../types/auth';
 import type { ChatResponse, ChatValidationErrorResponse } from '../../../types/ollama';
@@ -29,12 +30,7 @@ test.describe('POST /api/v1/ollama/chat', () => {
       expectEventStreamResponse(response);
 
       const events = parseSseJsonEvents<ChatResponse>(await response.body());
-      expect(events.length).toBeGreaterThan(1);
-      expect(events.every((event) => event.model === OLLAMA_MODEL)).toBe(true);
-      expect(events.filter((event) => event.done)).toHaveLength(1);
-      expect(events.at(-1)).toEqual(expect.objectContaining({ done: true }));
-      expect(events.map((event) => event.message?.content ?? '').join('')).toBe(OLLAMA_CHAT_STATUS_RESPONSE);
-      expect(events.filter((event) => event.message?.content).every((event) => event.message?.role === 'assistant')).toBe(true);
+      expectAssistantChatStream(events);
     });
   });
 
