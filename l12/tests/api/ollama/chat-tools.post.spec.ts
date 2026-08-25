@@ -1,9 +1,10 @@
 import { OllamaClient } from '../../../httpclients/ollama-client';
 import { expectEventStreamResponse, expectJsonResponse, expectNoStoreCaching } from '../../../support/assertions/http';
-import { listProductsTool, OLLAMA_BEAUTY_PROMPT, OLLAMA_BEAUTY_RESPONSE, OLLAMA_MODEL } from '../../../support/ollama-test-data';
+import { expectToolChatStreamForBeautyProducts } from '../../../support/assertions/ollama';
+import { listProductsTool, OLLAMA_BEAUTY_PROMPT, OLLAMA_MODEL } from '../../../support/ollama-test-data';
 import { parseSseJsonEvents } from '../../../support/sse';
 import type { ApiErrorResponse } from '../../../types/auth';
-import type { ChatResponse, OllamaToolValidationErrorResponse, ToolCall } from '../../../types/ollama';
+import type { ChatResponse, OllamaToolValidationErrorResponse } from '../../../types/ollama';
 import { expect, test } from '../../../fixtures/authenticated-user';
 
 test.describe('POST /api/v1/ollama/chat/tools', () => {
@@ -79,58 +80,3 @@ test.describe('POST /api/v1/ollama/chat/tools', () => {
     });
   });
 });
-
-function expectToolChatStreamForBeautyProducts(events: ChatResponse[]): void {
-  expectCompletedStreamForModel(events);
-  expectListProductsToolCall(events);
-  expectListProductsToolResult(events);
-  expectFinalBeautyProductsAnswer(events);
-}
-
-function expectCompletedStreamForModel(events: ChatResponse[]): void {
-  expect(events.length).toBeGreaterThan(1);
-  expect(events.every((event) => event.model === OLLAMA_MODEL)).toBe(true);
-  expect(events.filter((event) => event.done).length).toBeGreaterThanOrEqual(1);
-}
-
-function expectListProductsToolCall(events: ChatResponse[]): void {
-  const toolCall = findFirstToolCall(events);
-
-  expect(toolCall.id).toMatch(/^toolcall-[0-9a-f-]+$/);
-  expect(toolCall.function).toEqual({
-    name: 'list_products',
-    arguments: {
-      category: 'beauty',
-      inStockOnly: true,
-      limit: 25,
-    },
-  });
-}
-
-function expectListProductsToolResult(events: ChatResponse[]): void {
-  const toolResult = events.find((event) => event.message?.role === 'tool' && event.message.tool_name === 'list_products');
-
-  expect(toolResult?.message?.content).toBeTruthy();
-  expect(JSON.parse(toolResult?.message?.content ?? '{}')).toEqual(
-    expect.objectContaining({
-      page: expect.any(Number),
-      products: expect.any(Array),
-      size: expect.any(Number),
-      total: expect.any(Number),
-    }),
-  );
-}
-
-function expectFinalBeautyProductsAnswer(events: ChatResponse[]): void {
-  const answer = events.map((event) => (event.message?.role === 'assistant' ? event.message.content ?? '' : '')).join('');
-
-  expect(answer).toBe(OLLAMA_BEAUTY_RESPONSE);
-}
-
-function findFirstToolCall(events: ChatResponse[]): ToolCall {
-  const toolCall = events.flatMap((event) => event.message?.tool_calls ?? [])[0];
-
-  expect(toolCall).toBeDefined();
-
-  return toolCall;
-}
