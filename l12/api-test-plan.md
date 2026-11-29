@@ -8,7 +8,7 @@ Historical notes live in `api-test-plan-history.md`.
 Current `l12` coverage already includes:
 
 - Auth: signup, signin, refresh, logout.
-- Users: me, users list, user detail.
+- Users: me, users list, user detail, owner profile update and invalid-email rejection.
 - Prompts: chat prompt get/update, tool prompt get/update.
 - Products: list, detail.
 - Cart: get, clear.
@@ -28,7 +28,8 @@ Use two main threads.
 
 ### Thread A: Non-Admin
 
-Can start now with the existing `authenticatedUser` fixture.
+Use Playwright project `api` and the existing `authenticatedUser` fixture.
+The default environment is `https://awesome.byst.re`.
 
 Do next:
 
@@ -37,36 +38,58 @@ Do next:
 3. Explore `POST /api/v1/users/password/forgot`
 4. Explore `POST /api/v1/users/password/reset`
 
-Wait on cart/order mutations until product test data is decided.
+Cart item mutation coverage on the course API still needs a stable product data strategy.
 
 ### Thread B: Admin
 
-Can start once admin login is verified for the active backend profile.
+Use Playwright project `admin` and the test-scoped `adminToken` fixture.
+The default environment is the daily-reset staging instance at `https://aitesters.byst.re`.
+Live discovery confirmed two concurrent sign-ins returned `200` with `ROLE_ADMIN`,
+and both access tokens could read the paginated admin order list.
 
-Do next:
+Implemented:
 
-1. Verify admin sign-in.
-2. Add admin auth fixture/client.
-3. `POST /api/v1/products`
-4. `PUT /api/v1/products/{id}`
-5. `DELETE /api/v1/products/{id}`
-6. Decide product test data strategy for Thread A.
+1. `GET /api/v1/orders/admin` returns a page of orders (`200`).
+2. `POST /api/v1/products` creates a uniquely named product (`201`), verifies it
+   by ID (`200`), and deletes it during cleanup (`204`).
+3. `PUT /api/v1/products/{id}` updates a disposable product (`200`) and verifies
+   the persisted changes with a GET (`200`). A client update receives `403`.
+4. `DELETE /api/v1/products/{id}` returns `204` with an empty body. A subsequent
+   GET and repeated DELETE return `404`. Product creation also validates name and price (`400`).
+5. `PUT /api/v1/users/{username}` persists an administrator edit to a Faker-generated client
+   and rejects an edit from a different client (`403`).
+6. `DELETE /api/v1/users/{username}` returns an empty `204` and GET returns `404`.
+   A client calling the admin deletion endpoint receives `403`.
+7. A client can create an order from a cart (`201`), read its list and detail
+   (`200`), and cancel it (`200`). Checkout clears the cart and cancellation
+   remains visible in order history.
+8. `PUT /api/v1/orders/{id}/status` persists an admin update (`200`) and rejects
+   the client who owns the order (`403`).
+
+Checkout runs on staging with a disposable product and a client generated with
+Faker. The product is created first so user cleanup can remove dependent orders
+before the product fixture deletes the product. The client token is used for
+cart, checkout, order reads and cancellation.
+
+Verification on 2026-11-29: 19 focused tests and all 87 L12 tests passed
+against the course and staging APIs. The Windows runner returned `spawn EPERM`
+with subprocess workers, so verification used a temporary worker-thread adapter.
+
+The five catalog CRUD operations have dedicated tests across the two projects.
+Live OpenAPI also lists search, reviews and admin import/export. Coverage for
+those operations remains open. Verify a stable product data strategy on the
+course API for Thread A.
 
 Then continue:
 
-1. `PUT /api/v1/users/{username}` owner/admin/forbidden cases.
-2. `DELETE /api/v1/users/{username}`.
-3. `GET /api/v1/orders/admin`.
-4. `PUT /api/v1/orders/{id}/status`.
+1. `PUT /api/v1/users/{username}` missing user and duplicate email cases.
+2. Order access across client accounts and invalid status transitions.
 
 ## Blocked Until
 
 | Work | Blocker |
 | --- | --- |
-| Admin product/user/order tests | Admin fixture/client. |
 | Cart item tests | Stable product test data. |
-| Order tests | Product data plus cart item setup. |
-| Order detail/cancel/admin tests | Created-order helper. |
 | Password reset assertions | Reset token or local outbox visibility. |
 | Email-event assertions | Async email/event polling helper. |
 | Traffic correlation lookup | Controlled request with unique `X-Client-Session-Id`. |
@@ -75,7 +98,7 @@ Then continue:
 
 Decide these early:
 
-- Product data: prefer disposable admin-created products with cleanup. If that is not reliable, use seeded products read-only.
+- Product data: admin cases create disposable products on staging and clean them up by ID. Course API cases need product data from the course environment.
 - Cleanup: generated names only; never delete seeded users/products.
 - Email/password reset: use exposed local token, local outbox, or email-event polling only after live verification.
 - Ollama: mock accepts deterministic prompts; model `404` behavior is Needs verification.
@@ -85,12 +108,10 @@ Decide these early:
 
 1. Confirm baseline: `npm test`.
 2. Thread A and Thread B start in parallel.
-3. Thread B unblocks product data.
+3. Verify a stable product in the course environment.
 4. Thread A picks up cart item tests.
-5. Cart setup unblocks order creation.
-6. Created orders unblock order detail, cancel, admin list, and status tests.
-7. Finish high-risk work: password reset, email side effects, traffic correlation, Ollama streaming/tool-calling.
-8. Run narrow new tests, then full `npm test`.
+5. Finish password reset, email side effects and traffic correlation coverage.
+6. Run narrow new tests, then full `npm test`.
 
 ## Test Rules
 

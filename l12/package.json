@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:admin": "playwright test --project=admin"
   },
   "keywords": [
     "playwright",

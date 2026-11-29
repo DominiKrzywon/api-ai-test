@@ -45,10 +45,21 @@ Optional variables:
 
 - `API_BASE_URL` defaults to `https://awesome.byst.re`
 
+The `admin` project uses a separate staging API. Set `ADMIN_API_LOGIN_USERNAME`
+and `ADMIN_API_LOGIN_PASSWORD` in your local `.env` or CI environment.
+`ADMIN_API_BASE_URL` defaults to `https://aitesters.byst.re`. The fixture signs in
+for each test and verifies the account has `ROLE_ADMIN`.
+
+The staging project also runs checkout with a generated client and disposable product.
+It uses the client token for shopping and the administrator token for status changes
+and fixture cleanup.
+
 ## Test
 
-Run the suite:
+Run both Playwright projects with two workers, or select one:
 
 ```bash
 npm test
+npm run test:api
+npm run test:admin
 ```
