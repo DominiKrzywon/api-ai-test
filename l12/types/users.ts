@@ -1,3 +1,9 @@
+export interface UpdateUserRequest {
+  email: string;
+  firstName?: string;
+  lastName?: string;
+}
+
 export interface UserResponse {
   id: number;
   username: string;

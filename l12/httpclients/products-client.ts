@@ -1,4 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test';
+import type { CreateProductRequest } from '../types/products';
 
 const PRODUCTS_ENDPOINT = '/api/v1/products';
 
@@ -27,5 +28,29 @@ export class ProductsClient {
 
   async getProductWithoutAuth(id: number): Promise<APIResponse> {
     return this.request.get(`${PRODUCTS_ENDPOINT}/${id}`);
+  }
+
+  async createProduct(product: CreateProductRequest, token: string): Promise<APIResponse> {
+    return this.request.post(PRODUCTS_ENDPOINT, {
+      data: product,
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  }
+
+  async deleteProduct(id: number, token: string): Promise<APIResponse> {
+    return this.request.delete(`${PRODUCTS_ENDPOINT}/${id}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  }
+
+  async updateProduct(
+    id: number,
+    changes: Partial<CreateProductRequest>,
+    token: string,
+  ): Promise<APIResponse> {
+    return this.request.put(`${PRODUCTS_ENDPOINT}/${id}`, {
+      data: changes,
+      headers: { Authorization: `Bearer ${token}` },
+    });
   }
 }

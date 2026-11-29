@@ -17,6 +17,13 @@ export class CartClient {
     return this.request.get(CART_ENDPOINT);
   }
 
+  async addItem(productId: number, quantity: number, token: string): Promise<APIResponse> {
+    return this.request.post(`${CART_ENDPOINT}/items`, {
+      data: { productId, quantity },
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  }
+
   async clearCart(token: string): Promise<APIResponse> {
     return this.request.delete(CART_ENDPOINT, {
       headers: {

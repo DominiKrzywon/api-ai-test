@@ -1,4 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test';
+import type { UpdateUserRequest } from '../types/users';
 
 const USERS_ME_ENDPOINT = '/api/v1/users/me';
 const USERS_ENDPOINT = '/api/v1/users';
@@ -50,6 +51,19 @@ export class UsersClient {
 
   async getUserWithoutAuth(username: string): Promise<APIResponse> {
     return this.request.get(`${USERS_ENDPOINT}/${username}`);
+  }
+
+  async updateUser(username: string, data: UpdateUserRequest, token: string): Promise<APIResponse> {
+    return this.request.put(`${USERS_ENDPOINT}/${username}`, {
+      data,
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  }
+
+  async deleteUser(username: string, token: string): Promise<APIResponse> {
+    return this.request.delete(`${USERS_ENDPOINT}/${username}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
   }
 
   async getChatSystemPrompt(token: string): Promise<APIResponse> {

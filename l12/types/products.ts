@@ -9,3 +9,5 @@ export interface ProductResponse {
   createdAt: string;
   updatedAt: string;
 }
+
+export type CreateProductRequest = Omit<ProductResponse, 'id' | 'createdAt' | 'updatedAt'>;

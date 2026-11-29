@@ -13,7 +13,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  workers: 2,
   reporter: 'list',
   use: {
     baseURL: process.env.API_BASE_URL ?? 'https://awesome.byst.re',
@@ -25,6 +25,15 @@ export default defineConfig({
   projects: [
     {
       name: 'api',
+      testIgnore: '**/tests/admin/**',
+    },
+    {
+      name: 'admin',
+      testDir: './tests/admin',
+      use: {
+        baseURL: process.env.ADMIN_API_BASE_URL ?? 'https://aitesters.byst.re',
+        trace: 'off',
+      },
     },
   ],
 });
