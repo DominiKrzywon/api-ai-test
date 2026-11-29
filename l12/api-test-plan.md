@@ -82,7 +82,22 @@ course API for Thread A.
 
 Then continue:
 
-1. `PUT /api/v1/users/{username}` missing user and duplicate email cases.
+1. `PUT /api/v1/users/{username}` missing user and duplicate email cases are
+   still open. The staging spec covers the administrator update (`200`) and a
+   cross-account client update (`403`). OpenAPI documents `404` for a missing
+   user. The backend edit calls the user lookup before saving and maps a missing
+   user to `404`. The duplicate-email handling in the service applies to signup.
+   Verify the edit response on staging before choosing its expected status.
+   Reuse both disposable-user fixtures and verify the target retains its
+   original email after rejection. The fixtures delete the generated accounts
+   in teardown even when assertions fail.
+   Staging OpenAPI was reachable (`200`), but the authenticated probes require
+   `ADMIN_API_LOGIN_USERNAME` and `ADMIN_API_LOGIN_PASSWORD` in the existing L12
+   configuration. Both were unavailable in this checkout.
+   The focused spec and admin suite initially hit runner-level `spawn EPERM`.
+   With workers enabled, 2 focused tests and 17 admin tests stopped in the
+   admin fixture because credentials were missing. Full `npm test` stopped
+   during test discovery because `API_LOGIN_USERNAME` was missing.
 2. Order access across client accounts and invalid status transitions.
 
 ## Blocked Until
