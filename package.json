@@ -5,7 +5,8 @@
   "scripts": {
     "test": "playwright test",
     "test:api": "playwright test --project=api",
-    "test:admin": "playwright test --project=admin"
+    "test:admin": "playwright test --project=admin",
+    "test:mfa": "node l18/run-mfa.mjs"
   },
   "keywords": [
     "playwright",

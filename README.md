@@ -1,6 +1,6 @@
 # Playwright API tests
 
-The repository root contains the current Playwright API test suite for the course and staging APIs. Earlier lesson snapshots are available in Git history. See [the API test plan](api-test-plan.md) and [the lesson workflow](LESSON_WORKFLOW.md).
+The repository root contains the current Playwright API test suite for the course and staging APIs. Earlier lesson snapshots are available in Git history. See the [API coverage and status report](api-coverage-status.md), the [stakeholder summary](api-coverage-summary.html), and the [lesson workflow](LESSON_WORKFLOW.md).
 
 ## Prerequisites
 
@@ -62,3 +62,11 @@ npm run test:admin
 
 The GitHub Actions workflow can be started manually after setting the five
 credentials and email values listed above as repository secrets.
+
+### Scenariusz MFA bez workera Playwright
+
+```powershell
+npm run test:mfa
+```
+
+Polecenie uruchamia cykl MFA przez klienta HTTP Playwrighta w jednym procesie. Domyślnie korzysta ze stagingu `https://aitesters.byst.re`, tworzy jednorazowe konto i usuwa je po przebiegu. Lokalny backend można wskazać przez `npm run test:mfa -- http://127.0.0.1:4001`.
