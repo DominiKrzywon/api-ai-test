@@ -1,9 +1,6 @@
 name: Playwright Tests
 on:
-  # push:
-  #   branches: [ main, master ]
-  # pull_request:
-  #   branches: [ main, master ]
+  workflow_dispatch:
 jobs:
   test:
     timeout-minutes: 60
@@ -15,10 +12,14 @@ jobs:
           node-version: lts/*
       - name: Install dependencies
         run: npm ci
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
       - name: Run Playwright tests
-        run: npx playwright test
+        run: npm test -- --reporter=list,html
+        env:
+          API_LOGIN_USERNAME: ${{ secrets.API_LOGIN_USERNAME }}
+          API_LOGIN_PASSWORD: ${{ secrets.API_LOGIN_PASSWORD }}
+          API_USER_EMAIL: ${{ secrets.API_USER_EMAIL }}
+          ADMIN_API_LOGIN_USERNAME: ${{ secrets.ADMIN_API_LOGIN_USERNAME }}
+          ADMIN_API_LOGIN_PASSWORD: ${{ secrets.ADMIN_API_LOGIN_PASSWORD }}
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
