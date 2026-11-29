@@ -57,7 +57,9 @@ Implemented:
 4. `DELETE /api/v1/products/{id}` returns `204` with an empty body. A subsequent
    GET and repeated DELETE return `404`. Product creation also validates name and price (`400`).
 5. `PUT /api/v1/users/{username}` persists an administrator edit to a Faker-generated client
-   and rejects an edit from a different client (`403`).
+   (`200`), rejects an occupied email while preserving the target's original email
+   (`400`), rejects an edit from a different client (`403`), and returns `404`
+   when an administrator edits a missing user.
 6. `DELETE /api/v1/users/{username}` returns an empty `204` and GET returns `404`.
    A client calling the admin deletion endpoint receives `403`.
 7. A client can create an order from a cart (`201`), read its list and detail
@@ -82,23 +84,18 @@ course API for Thread A.
 
 Then continue:
 
-1. `PUT /api/v1/users/{username}` missing user and duplicate email cases are
-   still open. The staging spec covers the administrator update (`200`) and a
-   cross-account client update (`403`). OpenAPI documents `404` for a missing
-   user. The backend edit calls the user lookup before saving and maps a missing
-   user to `404`. The duplicate-email handling in the service applies to signup.
-   Verify the edit response on staging before choosing its expected status.
-   Reuse both disposable-user fixtures and verify the target retains its
-   original email after rejection. The fixtures delete the generated accounts
-   in teardown even when assertions fail.
-   Staging OpenAPI was reachable (`200`), but the authenticated probes require
-   `ADMIN_API_LOGIN_USERNAME` and `ADMIN_API_LOGIN_PASSWORD` in the existing L12
-   configuration. Both were unavailable in this checkout.
-   The focused spec and admin suite initially hit runner-level `spawn EPERM`.
-   With workers enabled, 2 focused tests and 17 admin tests stopped in the
-   admin fixture because credentials were missing. Full `npm test` stopped
-   during test discovery because `API_LOGIN_USERNAME` was missing.
-2. Order access across client accounts and invalid status transitions.
+1. Order access across client accounts and invalid status transitions.
+
+Staging curl verification on 2026-11-29 confirmed `200` for a valid admin
+edit, `400` with `Email is already in use` for an occupied email, and `404`
+with `The user doesn't exist` for a missing username. The follow-up GET
+returned the original email. Both accounts were deleted with `204`.
+The regression spec uses the existing disposable-user fixtures, which
+clean up both accounts even when an assertion fails.
+
+Validation from `l12`: the focused admin PUT spec passed all 4 tests and
+`npm run test:admin` passed all 19 tests. Full `npm test` stopped during
+discovery because `API_LOGIN_USERNAME` was missing.
 
 ## Blocked Until
 
