@@ -3,6 +3,38 @@
 This is the working plan for `l12`. Keep it short and action-oriented.
 Historical notes live in `api-test-plan-history.md`.
 
+## E-commerce coverage audit
+
+Compared the existing specs, the repository snapshot, and live OpenAPI on both
+course and staging on 2026-11-29. The live contract adds operations absent from
+the snapshot.
+
+| Area | Coverage at baseline | Coverage added |
+| --- | --- | --- |
+| Catalog | Five CRUD operations across the two projects | In-stock search, review lifecycle, moderation and publication, CSV export, import and dry run |
+| Cart | Get and clear an empty cart | Clear a populated cart, add/update/remove items, VAT preview, apply/remove coupon, gift card and points |
+| Client orders | Checkout, own list/detail and cancellation on staging | Empty cart, idempotent checkout, filtered and isolated history, rejection of cancellation after shipment |
+| Admin orders | List and status change | Filtered pagination, detail and cancellation of client orders, terminal status validation and reservation expiry with stock restoration |
+
+The current matrix covers 16 catalog and review, 12 cart, and 7 order
+operations. The course project uses an in-stock catalog product for search,
+cart items and VAT. Staging uses disposable products and clients for checkout,
+stock reservation, reviews and successful cart benefit scenarios. Tests send
+client tokens for client operations even when staging provides the fixtures.
+Coupon and gift-card administration used by cart fixtures is setup and cleanup.
+
+The repository snapshot contains 16 of these operations under the cart,
+products and orders paths. The live comparison also includes the admin
+catalog, review moderation and reservation expiry paths.
+
+Verification on 2026-11-29: live OpenAPI matched 35/35 spec descriptions on each
+environment. The focused cart and order suites passed 24/24 and 21/21. Two
+catalog tests failed during review fixture setup while the focused runs were
+running concurrently. Both passed on an isolated rerun. The subsequent full
+L12 run passed 135/135 with two workers in 3.2 minutes. The Windows runner
+returned `spawn EPERM` with subprocess workers, so these runs used a temporary
+worker-thread adapter.
+
 ## Baseline
 
 Current `l12` coverage already includes:
@@ -10,8 +42,7 @@ Current `l12` coverage already includes:
 - Auth: signup, signin, refresh, logout.
 - Users: me, users list, user detail, owner profile update and invalid-email rejection.
 - Prompts: chat prompt get/update, tool prompt get/update.
-- Products: list, detail.
-- Cart: get, clear.
+- E-commerce: see the coverage audit above.
 - QR: create PNG, blank-text validation, unauthenticated rejection.
 - Traffic: info, paginated logs.
 - OpenAPI: docs and Swagger UI smoke checks.
@@ -38,8 +69,6 @@ Do next:
 3. Explore `POST /api/v1/users/password/forgot`
 4. Explore `POST /api/v1/users/password/reset`
 
-Cart item mutation coverage on the course API still needs a stable product data strategy.
-
 ### Thread B: Admin
 
 Use Playwright project `admin` and the test-scoped `adminToken` fixture.
@@ -57,14 +86,16 @@ Implemented:
 4. `DELETE /api/v1/products/{id}` returns `204` with an empty body. A subsequent
    GET and repeated DELETE return `404`. Product creation also validates name and price (`400`).
 5. `PUT /api/v1/users/{username}` persists an administrator edit to a Faker-generated client
-   (`200`), rejects an occupied email while preserving the target's original email
+   (`200`), rejects an occupied email while preserving the target's login, email, and names
    (`400`), rejects an edit from a different client (`403`), and returns `404`
    when an administrator edits a missing user.
 6. `DELETE /api/v1/users/{username}` returns an empty `204` and GET returns `404`.
    A client calling the admin deletion endpoint receives `403`.
 7. A client can create an order from a cart (`201`), read its list and detail
    (`200`), and cancel it (`200`). Checkout clears the cart and cancellation
-   remains visible in order history.
+   remains visible in order history. Order detail returns `404` for a missing
+   ID with a valid client token and `401` without authentication. Both
+   statuses were confirmed on the course API and staging on 2026-11-29.
 8. `PUT /api/v1/orders/{id}/status` persists an admin update (`200`) and rejects
    the client who owns the order (`403`).
 
@@ -77,15 +108,6 @@ Verification on 2026-11-29: 19 focused tests and all 87 L12 tests passed
 against the course and staging APIs. The Windows runner returned `spawn EPERM`
 with subprocess workers, so verification used a temporary worker-thread adapter.
 
-The five catalog CRUD operations have dedicated tests across the two projects.
-Live OpenAPI also lists search, reviews and admin import/export. Coverage for
-those operations remains open. Verify a stable product data strategy on the
-course API for Thread A.
-
-Then continue:
-
-1. Order access across client accounts and invalid status transitions.
-
 Staging curl verification on 2026-11-29 confirmed `200` for a valid admin
 edit, `400` with `Email is already in use` for an occupied email, and `404`
 with `The user doesn't exist` for a missing username. The follow-up GET
@@ -94,14 +116,14 @@ The regression spec uses the existing disposable-user fixtures, which
 clean up both accounts even when an assertion fails.
 
 Validation from `l12`: the focused admin PUT spec passed all 4 tests and
-`npm run test:admin` passed all 19 tests. Full `npm test` stopped during
-discovery because `API_LOGIN_USERNAME` was missing.
+`npm run test:admin` passed all 19 tests. After restoring the course client
+configuration and aligning the signin assertions with it, the signin spec
+passed all 3 tests and full `npm test` passed all 89 tests.
 
 ## Blocked Until
 
 | Work | Blocker |
 | --- | --- |
-| Cart item tests | Stable product test data. |
 | Password reset assertions | Reset token or local outbox visibility. |
 | Email-event assertions | Async email/event polling helper. |
 | Traffic correlation lookup | Controlled request with unique `X-Client-Session-Id`. |
@@ -110,7 +132,7 @@ discovery because `API_LOGIN_USERNAME` was missing.
 
 Decide these early:
 
-- Product data: admin cases create disposable products on staging and clean them up by ID. Course API cases need product data from the course environment.
+- Product data: staging cases create disposable products and clean them up by ID. Course cart tests select a product with at least two in-stock units per test.
 - Cleanup: generated names only; never delete seeded users/products.
 - Email/password reset: use exposed local token, local outbox, or email-event polling only after live verification.
 - Ollama: mock accepts deterministic prompts; model `404` behavior is Needs verification.
@@ -120,10 +142,8 @@ Decide these early:
 
 1. Confirm baseline: `npm test`.
 2. Thread A and Thread B start in parallel.
-3. Verify a stable product in the course environment.
-4. Thread A picks up cart item tests.
-5. Finish password reset, email side effects and traffic correlation coverage.
-6. Run narrow new tests, then full `npm test`.
+3. Finish password reset, email side effects and traffic correlation coverage.
+4. Run narrow new tests, then full `npm test`.
 
 ## Test Rules
 

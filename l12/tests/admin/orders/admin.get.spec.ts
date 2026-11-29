@@ -1,4 +1,4 @@
-import { expect, test } from '../../../fixtures/authenticated-admin';
+import { expect, test } from '../../../fixtures/checkout';
 import { OrdersClient } from '../../../httpclients/orders-client';
 
 test.describe('GET /api/v1/orders/admin', () => {
@@ -23,5 +23,34 @@ test.describe('GET /api/v1/orders/admin', () => {
       totalElements: expect.any(Number),
       totalPages: expect.any(Number),
     });
+  });
+
+  test('filters and paginates the admin list by order status', async ({ adminToken, pendingOrder }) => {
+    // given
+    expect(pendingOrder.status).toBe('PENDING');
+
+    // when
+    const response = await ordersClient.getAdminOrders(adminToken, { status: 'PENDING', page: 0, size: 1 });
+
+    // then
+    expect(response.status()).toBe(200);
+    const page = await response.json();
+    expect(page).toMatchObject({
+      pageNumber: 0,
+      pageSize: 1,
+      content: [expect.objectContaining({ status: 'PENDING' })],
+    });
+    expect(page.totalElements).toBeGreaterThanOrEqual(1);
+  });
+
+  test('rejects the admin listing for a client', async ({ disposableUser }) => {
+    // given
+    const { token } = disposableUser;
+
+    // when
+    const response = await ordersClient.getAdminOrders(token);
+
+    // then
+    expect(response.status()).toBe(403);
   });
 });

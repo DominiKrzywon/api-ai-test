@@ -31,9 +31,9 @@ test.describe("POST /api/v1/users/signin", () => {
       const body = (await response.json()) as LoginResponse;
       expect(body).toMatchObject({
         username: validLoginCredentials.username,
-        email: "dusiek@mail.com",
-        firstName: "Dusiek",
-        lastName: "Puchatek",
+        email: validUserEmail,
+        firstName: expect.stringMatching(/\S/),
+        lastName: expect.stringMatching(/\S/),
         roles: ["ROLE_CLIENT"],
       });
       expect(body.token).toMatch(

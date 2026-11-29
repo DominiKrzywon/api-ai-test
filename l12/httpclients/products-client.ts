@@ -18,6 +18,27 @@ export class ProductsClient {
     return this.request.get(PRODUCTS_ENDPOINT);
   }
 
+  async searchProducts(params: { q: string; inStock: boolean }, token: string): Promise<APIResponse> {
+    return this.request.get(`${PRODUCTS_ENDPOINT}/search`, {
+      params,
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  }
+
+  async exportCsv(token: string): Promise<APIResponse> {
+    return this.request.get('/api/v1/admin/products/export', {
+      headers: { Authorization: `Bearer ${token}`, Accept: 'text/csv' },
+    });
+  }
+
+  async importCsv(csv: string, dryRun: boolean, token: string): Promise<APIResponse> {
+    return this.request.post('/api/v1/admin/products/import', {
+      params: { dryRun },
+      multipart: { file: { name: 'products.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) } },
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  }
+
   async getProduct(id: number, token: string): Promise<APIResponse> {
     return this.request.get(`${PRODUCTS_ENDPOINT}/${id}`, {
       headers: {

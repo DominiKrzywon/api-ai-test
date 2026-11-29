@@ -25,9 +25,9 @@ test.describe('PUT /api/v1/users/{username} on staging', () => {
     expect(await saved.json()).toMatchObject({ username, ...changes });
   });
 
-  test('rejects an occupied email and preserves the original email', async ({ adminToken, disposableUser, otherDisposableUser }) => {
+  test('rejects an occupied email and preserves the original profile', async ({ adminToken, disposableUser, otherDisposableUser }) => {
     // given
-    const { username, email } = disposableUser.user;
+    const { username, email, firstName, lastName } = disposableUser.user;
     const changes = { email: otherDisposableUser.user.email };
 
     // when
@@ -38,7 +38,7 @@ test.describe('PUT /api/v1/users/{username} on staging', () => {
     expect(await response.json()).toMatchObject({ message: 'Email is already in use' });
     const saved = await users.getUser(username, disposableUser.token);
     expect(saved.status()).toBe(200);
-    expect(await saved.json()).toMatchObject({ username, email });
+    expect(await saved.json()).toMatchObject({ username, email, firstName, lastName });
   });
 
   test('rejects changes to another client profile', async ({ disposableUser, otherDisposableUser }) => {
