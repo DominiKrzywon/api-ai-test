@@ -1,6 +1,8 @@
 # Lesson Workflow
 
-Each lesson folder is an independent project. A new lesson should start from the completed state of the previous lesson.
+The current test project lives at the repository root. The numbered lesson
+projects are available in Git history. Update the root suite as new coverage is
+added.
 
 ## Lesson descriptions and images
 
@@ -26,7 +28,7 @@ cd ../visuals-ai-testers
 ./sync-opisy-do-ai-testers-api.sh l1-signin
 ```
 
-## Promote a Lesson
+## Historical workflow for numbered lesson folders
 
 When a lesson is finished and the next lesson should continue from it:
 

@@ -3,6 +3,6 @@
 - order tests by response code ascending (200 -> 400 -> 401 -> 404)
 - use given (test setup), when (tested action), then (assertions)
 - while creating a plan never assume anything. In case of doubt, check `api-docs.json` file, explore live app or ask me
-- initialize httpClients in test setup (see example in `l5/tests/api/users/me.spec.ts`)
-- keep updating api-test-plan.md file to reflect the current state of the API (each folder will have its own api-test-plan.md file)
-- treat `https://awesome.byst.re` as the authoritative course API contract: preserve compatibility with its documented and live behavior, verify uncertain expectations against that environment, and keep every affected lesson suite green when the contract changes
+- initialize httpClients in test setup (see example in `tests/api/users/me.spec.ts`)
+- keep updating `api-test-plan.md` to reflect the current state of the API
+- treat `https://awesome.byst.re` as the authoritative course API contract: preserve compatibility with its documented and live behavior, verify uncertain expectations against that environment, and keep the affected suites green when the contract changes

@@ -1,6 +1,6 @@
 # API Test Plan
 
-This is the working plan for `l12`. Keep it short and action-oriented.
+This is the working plan for the root Playwright API suite, promoted from `l12`.
 Historical notes live in `api-test-plan-history.md`.
 
 ## E-commerce coverage audit
@@ -35,9 +35,12 @@ L12 run passed 135/135 with two workers in 3.2 minutes. The Windows runner
 returned `spawn EPERM` with subprocess workers, so these runs used a temporary
 worker-thread adapter.
 
+After moving the suite to the repository root, Playwright discovered 135 tests
+in 65 files and the full run passed 135/135 with the same temporary adapter.
+
 ## Baseline
 
-Current `l12` coverage already includes:
+Current coverage already includes:
 
 - Auth: signup, signin, refresh, logout.
 - Users: me, users list, user detail, owner profile update and invalid-email rejection.
@@ -204,42 +207,42 @@ Third exploration pass on 2026-08-25 against `https://awesome.byst.re`:
 
 Implemented on 2026-05-23.
 
-1. Added `l12/types/ollama.ts`.
+1. Added `types/ollama.ts`.
    - Define request/response DTOs for generate, chat messages, chat responses, tool definitions, and tool calls.
    - Model dynamic fields structurally: `created_at`, tool call `id`, timestamps, and optional `thinking`.
 
-2. Added `l12/httpclients/ollama-client.ts`.
+2. Added `httpclients/ollama-client.ts`.
    - Initialize in each spec `test.beforeEach`, matching existing l12 client pattern.
    - Methods: `getToolDefinitions`, `getToolDefinitionsWithoutAuth`, `generateText`, `generateTextWithoutAuth`, `chat`, `chatWithoutAuth`, `chatWithTools`, `chatWithToolsWithoutAuth`.
    - POST methods send `Accept: text/event-stream` and `Content-Type: application/json`.
 
-3. Added focused SSE helper `l12/support/sse.ts`.
+3. Added focused SSE helper `support/sse.ts`.
    - Parse Spring SSE output by grouping events on blank lines, stripping each `data:` prefix, joining the JSON payload, and `JSON.parse`-ing each event.
    - Report malformed JSON with the SSE event number and payload.
    - `findDoneEvents` returns every completed model round; `findFinalDoneEvent` requires the last event to have `done=true`.
-   - `l12/tests/support/sse.spec.ts` covers multiline data, CRLF, UTF-8 buffers, ignored SSE metadata, malformed JSON, multiple tool-loop completions, and incomplete streams.
+   - `tests/support/sse.spec.ts` covers multiline data, CRLF, UTF-8 buffers, ignored SSE metadata, malformed JSON, multiple tool-loop completions, and incomplete streams.
 
 4. Added shared test support.
-   - `l12/support/assertions/http.ts`: `expectEventStreamResponse` for repeated `200 text/event-stream` + no-store checks.
-   - `l12/support/ollama-test-data.ts`: controlled mock model, prompts, expected responses, and `list_products` tool definition.
+   - `support/assertions/http.ts`: `expectEventStreamResponse` for repeated `200 text/event-stream` + no-store checks.
+   - `support/ollama-test-data.ts`: controlled mock model, prompts, expected responses, and `list_products` tool definition.
 
-5. Added `l12/tests/api/ollama/chat-tools-definitions.get.spec.ts`.
+5. Added `tests/api/ollama/chat-tools-definitions.get.spec.ts`.
    - `200`: authenticated request returns JSON, no-store cache headers, exactly the two tool names, function type, and expected parameter keys.
    - `401`: unauthenticated request returns JSON no-store response with `message: Unauthorized`.
 
-6. Added `l12/tests/api/ollama/generate.post.spec.ts`.
+6. Added `tests/api/ollama/generate.post.spec.ts`.
    - `200`: authenticated deterministic prompt streams multiple events, `text/event-stream`, no-store cache headers, terminal `done=true`, all model fields match request model, aggregate response matches stable mock text.
    - `400`: blank model/prompt returns exact validation object.
    - `401`: unauthenticated request returns `message: Unauthorized`.
    - Do not add `404` yet: controlled mock currently returns `200` for unknown model despite OpenAPI documenting `404`.
 
-7. Added `l12/tests/api/ollama/chat.post.spec.ts`.
+7. Added `tests/api/ollama/chat.post.spec.ts`.
    - `200`: authenticated deterministic prompt streams multiple assistant content events, terminal `done=true`, aggregate content matches stable mock text.
    - `400`: empty messages returns exact validation object.
    - `401`: unauthenticated request returns `message: Unauthorized`.
    - Do not add `404` yet for the same controlled-mock discrepancy.
 
-8. Added `l12/tests/api/ollama/chat-tools.post.spec.ts`.
+8. Added `tests/api/ollama/chat-tools.post.spec.ts`.
    - `200`: authenticated deterministic beauty prompt streams a tool call, backend tool result, and final assistant content.
    - Assert tool call structurally: dynamic `toolcall-*` id, function `list_products`, arguments `category=beauty`, `inStockOnly=true`, `limit=25`.
    - Assert backend tool message structurally: `role=tool`, `tool_name=list_products`, JSON content parseable as catalog payload.
@@ -247,7 +250,7 @@ Implemented on 2026-05-23.
    - `401`: unauthenticated request returns `message: Unauthorized`.
 
 9. Validation completed.
-   - Added `l12/tsconfig.json` with `types: ["node"]` so the TypeScript language service resolves the installed `@types/node` declarations used by `Buffer` in SSE and QR tests.
+   - Added `tsconfig.json` with `types: ["node"]` so the TypeScript language service resolves the installed `@types/node` declarations used by `Buffer` in SSE and QR tests.
    - TypeScript configuration validation on 2026-08-25: targeted `tests/support/sse.spec.ts` -> 9 passed; full l12 suite -> 67 passed, with the same pre-existing signin profile mismatch as the only failure (`Dusiek Puchatek` live versus `Slawek Slaweczek` expected).
    - Installed l12 dependencies with `npm ci` because `playwright` was missing locally.
    - New tests first: `npm test -- tests/api/ollama/chat-tools-definitions.get.spec.ts tests/api/ollama/generate.post.spec.ts tests/api/ollama/chat.post.spec.ts tests/api/ollama/chat-tools.post.spec.ts` -> 11 passed.
@@ -259,7 +262,7 @@ Implemented on 2026-05-23.
    - New SSE helper tests -> 9 passed.
    - Changed `generate`, `chat`, and `chat/tools` endpoint tests -> 9 passed.
    - Full suite after the SSE helper extension -> 67 passed, with the same pre-existing signin profile assertion as the only failure.
-   - Extracted detailed Ollama stream, tool-call, and tool-definition assertions from specs to `l12/support/assertions/ollama.ts`, leaving specs focused on given/when/then scenarios.
+   - Extracted detailed Ollama stream, tool-call, and tool-definition assertions from specs to `support/assertions/ollama.ts`, leaving specs focused on given/when/then scenarios.
    - After assertion-helper extraction, changed Ollama endpoint tests -> 11 passed; full l12 suite -> 67 passed, with the same pre-existing signin profile assertion as the only failure.
 
 ## Dependency Map
