@@ -1,23 +1,25 @@
 {
-  "name": "ait2api1-api-ai",
+  "name": "test-automation-in-practice-2025",
   "version": "1.0.0",
-  "description": "This project is intended for course participants, so its structure is non-standard.",
   "main": "index.js",
-  "scripts": {},
-  "repository": {
-    "type": "git",
-    "url": "git+https://jaktestowac-workspace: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@github.com/AI-Testers-pl/ait2api1-api-ai.git"
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:admin": "playwright test --project=admin"
   },
-  "keywords": [],
+  "keywords": [
+    "playwright",
+    "testing",
+    "typescript",
+    "automation"
+  ],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/AI-Testers-pl/ait2api1-api-ai/issues"
-  },
-  "homepage": "https://github.com/AI-Testers-pl/ait2api1-api-ai#readme",
+  "description": "Starter package for the Playwright training project",
   "devDependencies": {
-    "@playwright/test": "^1.62.1",
-    "@types/node": "^26.2.0"
+    "@faker-js/faker": "^10.4.0",
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.9.5",
+    "dotenv": "^17.4.1"
   }
 }

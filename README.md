@@ -1,45 +1,64 @@
-# README
+# Playwright API tests
 
-This project is intended for course participants, so its structure is non-standard.
+The repository root contains the current Playwright API test suite for the course and staging APIs. Earlier lesson snapshots are available in Git history. See [the API test plan](api-test-plan.md) and [the lesson workflow](LESSON_WORKFLOW.md).
 
-Tasks are organised in separate folders. Each project in the `l1`, `l2`, and subsequent folders should be treated as independent. When working on a new task, the previous one is copied and used as the starting point for the next folder.
+## Prerequisites
 
-## Lesson description flow
+For this project to work, you need a working Node.js installation.
 
-Lesson descriptions in `opisy_lekcji/` are not the authoring source of truth for this repository.
-
-They are authored and maintained in the sibling repository:
-
-```text
-../visuals-ai-testers/opisy_lekcji/
-```
-
-That repository also contains the Remotion source used to generate lesson images.
-
-This repository should treat `opisy_lekcji/` as a published copy for course participants:
-- read it here
-- ship it here
-- do not manually edit it here unless you are intentionally making a temporary local adjustment that will also be applied in `visuals-ai-testers`
-
-To update lesson descriptions here, sync them from the source repository:
+- Minimum supported version: Node.js `22`
+- Recommended version: current LTS, Node.js `24`
 
 ```bash
-cd ../visuals-ai-testers
-./sync-opisy-do-ai-testers-api.sh
+node --version
 ```
 
-The API documentation is included in this project in the `api-docs.json` file.
+If your Node.js version is lower than `22`, upgrade it before continuing. If you can use Node.js `24`, use that.
 
-We test the publicly available website: [https://awesome.byst.re](https://awesome.byst.re).
+## Install
 
-The backend source code is also publicly available one directory above, in the `test-secure-backend` folder.
-
-Swagger is publicly available as well, so it can be checked when needed. [https://awesome.byst.re/swagger-ui/index.html](https://awesome.byst.re/swagger-ui/index.html)
-
-The login endpoint can be checked with `curl`:
+From the repository root:
 
 ```bash
-curl -X POST 'https://awesome.byst.re/api/v1/users/signin' \
-  -H 'Content-Type: application/json' \
-  --data '{"username":"slaweczek","password":"slaweczek"}'
+npm ci
 ```
+
+## Environment
+
+Copy the example environment file and fill in the credentials locally:
+
+```bash
+cp .env.example .env
+```
+
+Required variables:
+
+- `API_LOGIN_USERNAME`
+- `API_LOGIN_PASSWORD`
+- `API_USER_EMAIL` email address for the configured login user
+
+Optional variables:
+
+- `API_BASE_URL` defaults to `https://awesome.byst.re`
+
+The `admin` project uses a separate staging API. Set `ADMIN_API_LOGIN_USERNAME`
+and `ADMIN_API_LOGIN_PASSWORD` in your local `.env` or CI environment.
+`ADMIN_API_BASE_URL` defaults to `https://aitesters.byst.re`. The fixture signs in
+for each test and verifies the account has `ROLE_ADMIN`.
+
+The staging project also runs checkout with a generated client and disposable product.
+It uses the client token for shopping and the administrator token for status changes
+and fixture cleanup.
+
+## Test
+
+Run both Playwright projects with two workers, or select one:
+
+```bash
+npm test
+npm run test:api
+npm run test:admin
+```
+
+The GitHub Actions workflow can be started manually after setting the five
+credentials and email values listed above as repository secrets.
