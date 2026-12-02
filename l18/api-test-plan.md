@@ -44,5 +44,7 @@ Dodano jeden scenariusz przekrojowy w `tests/admin/users/mfa-lifecycle.spec.ts`.
 
 - `npm run test:mfa` przeszedł w pojedynczym procesie z klientem HTTP Playwrighta. Wszystkie sześć operacji MFA zwróciło 200, ponowne logowanie po wyłączeniu MFA zwróciło 200, a usunięcie konta zwróciło 204.
 - OpenAPI stagingu pobrane przez Node zwróciło 200 i zawierało sześć operacji MFA. cURL w tej sesji nadal zatrzymywał się na proxy.
+
+2 grudnia 2026. Dodano deklarację typów modułu `mfa-playwright.mjs` i sprawdzenie konfiguracji `baseURL` w specu. `npm test -- tests/admin/users/mfa-lifecycle.spec.ts` ponownie zwrócił `spawn EPERM` w sandboxie. Po uruchomieniu poza sandboxem scenariusz przeszedł na `https://aitesters.byst.re` (1/1), a usunięcie konta testowego zwróciło 204.
 - Minimalny test Node potwierdził `EPERM` przy uruchamianiu procesu z potokiem lub IPC zarówno na Node 24.19.0, jak i 24.15.0. Proces z dziedziczonym standardowym wyjściem wystartował poprawnie. Pojedynczy spec i pełne `npm test` zakończyły się przed startem workerów.
 - Jedna pośrednia próba zarejestrowała konto przed błędem w kodzie obsługi sprzątania. Błąd poprawiono. Identyfikator konta nie został zapisany, więc usunięcia tego konta nie potwierdzono.
